@@ -1,8 +1,8 @@
-# KernelGuard (working title): which verification test is worth the next GPU-second?
+# Kolonel: which verification test is worth the next GPU-second?
 
 **Phase 0 decision:** study the verifier, not the kernel generator. Freeze an operator contract, candidate population, test menu and decision rule; vary which admissible test runs next. The useful artifact is a trace showing what evidence was obtained, what was missed, and what it cost on each device. A speed leaderboard is not the research product. The only executable deliverable in this phase is a trusted hardware-probe notebook, not a submission runner.
 
-**Naming conflict:** [Sinatras' KernelGuard](https://sinatras.dev/articles/kernelguard/) is already a GPU hack detector and distributes a `kernelguard` CLI. [MingASA/KernelGuard](https://github.com/MingASA/KernelGuard) is a separate reward-hardened KernelBench fork. Keep the requested name as a private working title; choose a distinct release/package name before publishing. Do not install `kernelguard` to run this project.
+**Naming conflict:** [Sinatras' KernelGuard](https://sinatras.dev/articles/kernelguard/) is already a GPU hack detector and distributes a `kernelguard` CLI. [MingASA/KernelGuard](https://github.com/MingASA/KernelGuard) is a separate reward-hardened KernelBench fork. This project is published as Kolonel. Do not install `kernelguard` to run this project.
 
 ## What prior work establishes
 

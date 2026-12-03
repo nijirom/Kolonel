@@ -52,7 +52,7 @@ def work(store: Store, config: dict, once: bool):
 
 def dashboard(data: dict) -> str:
     counts = data['counts_by_state']
-    rows = ['KernelGuard | verification jobs', ' '.join(f'{k}={v}' for k, v in counts.items())]
+    rows = ['Kolonel | verification jobs', ' '.join(f'{k}={v}' for k, v in counts.items())]
     duration = data['duration_seconds']
     rows.append(f"Observed worker wall: {duration['total']:.3f}s for {duration['count']} closed attempts"
                 f" | unknown cost: {data['unknown_cost_attempts']}")

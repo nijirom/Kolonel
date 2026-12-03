@@ -1,6 +1,6 @@
-# Kernel Verification Lab
+# Kolonel
 
-How many tests does it take to catch a wrong GPU kernel? This research project (working title: *KernelGuard*) compares fixed-order, exhaustive and adaptive verification policies, then tests what benchmark-shaped inputs miss in real agent-generated CUDA code.
+How many tests does it take to catch a wrong GPU kernel? Kolonel compares fixed-order, exhaustive and adaptive verification policies, then tests what benchmark-shaped inputs miss in real agent-generated CUDA code.
 
 ## What the experiments found
 

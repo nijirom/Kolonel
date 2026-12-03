@@ -1,1 +1,1 @@
-"""KernelGuard research protocol for first-party CPU fixtures."""
+"""Kolonel research protocol for first-party CPU fixtures."""

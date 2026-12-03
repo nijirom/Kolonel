@@ -1,5 +1,5 @@
 [Unit]
-Description=KernelGuard immutable CUDA guest worker
+Description=Kolonel immutable CUDA guest worker
 Requires=kgcuda-devices.service
 After=kgcuda-devices.service
 SuccessAction=poweroff-force

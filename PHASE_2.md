@@ -4,7 +4,7 @@
 
 ## Reproduce on a local NVIDIA GPU
 
-Use a Python 3.11–3.13 virtual environment, one visible NVIDIA GPU (SM 8.0+), a driver compatible with the PyTorch CUDA build and Triton toolchain, and `nvidia-smi` in PATH. From the `KernelGuard` project root:
+Use a Python 3.11–3.13 virtual environment, one visible NVIDIA GPU (SM 8.0+), a driver compatible with the PyTorch CUDA build and Triton toolchain, and `nvidia-smi` in PATH. From the `Kolonel` project root:
 
 ```sh
 python -m pip install --index-url https://download.pytorch.org/whl/cu126 torch==2.7.0+cu126

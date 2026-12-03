@@ -41,7 +41,7 @@ With unlimited budget, adaptive and manual each detected all ten defects, accept
 
 ## Reproduce and inspect
 
-From `KernelGuard/` in the Phase 3 environment:
+From `Kolonel/` in the Phase 3 environment:
 
 ```sh
 python -m pytest -q -x tests/test_adaptive_policy.py tests/test_adaptive_panel.py tests/test_adaptive_study.py

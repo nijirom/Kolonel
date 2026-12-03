@@ -35,7 +35,7 @@ _TOOLS = (
 def create_server(store, principal, config):
     if not re.fullmatch(r'[A-Za-z0-9_.:-]{1,80}', principal):
         raise ValueError('invalid configured principal')
-    server = Server('kgverify-isolated', version='1')
+    server = Server('kolonel-isolated', version='1')
 
     @server.list_tools()
     async def tools():

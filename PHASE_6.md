@@ -11,7 +11,7 @@ These are different contracts. CPU observations are not GPU observations. Arbitr
 
 ## Run locally
 
-Install from `KernelGuard/` into a service-owned environment:
+Install from `Kolonel/` into a service-owned environment:
 
 ```sh
 python -m pip install -e ".[service,test]"

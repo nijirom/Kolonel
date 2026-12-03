@@ -17,7 +17,7 @@ Wire v1 is little-endian, not object serialization. Guest sends `KGCUDA1\n`; hos
 1. Use a clean, offline-capable **builder guest**, never an existing workstation disk or a downloaded candidate VM. Create a raw, BIOS-bootable x86-64 Ubuntu 24.04 systemd disk with GRUB for `i386-pc`, ext4 root, virtio-blk, virtio-pci and virtio-console. Use verified distribution/NVIDIA packages from retained signed package snapshots. Do not copy host homes, SSH keys, tokens, cloud-init data, private enrollment keys or production datasets into this disk, even temporarily: deleted disk blocks are still readable. Keep package/disk provenance outside the worker.
 2. The guest build target is [CUDA Toolkit 12.9 Update 1](https://docs.nvidia.com/cuda/archive/12.9.1/cuda-toolkit-release-notes/index.html): NVRTC **12.9.86**, matching builtins, headers and driver stubs in `/usr/local/cuda-12.9`. Use a supported, security-maintained NVIDIA driver compatible with this toolkit and GPU, including the matching kernel module, UVM, `libcuda.so.1` and `/usr/bin/nvidia-modprobe`; the release's corresponding Linux driver is 575.57.08. Freeze the exact approved driver/kernel package revisions in the image manifest. No Python CUDA binding is needed. With `build-essential`, guest headers and driver installed, copy these trusted `guest/` sources into the builder and run `sh guest/provision.sh` there as root. The script compiles the worker, installs the two units and udev port rule, and records the installed package versions and worker hashes under `/usr/local/share/kgcuda/`. It does not install an OS or fetch packages.
 3. Configure GRUB to boot without a prompt, mount root by UUID with `ro rootflags=noload`, and rebuild GRUB/initramfs with virtio block support. Mount root `ro,noload` in `/etc/fstab`, no fsck writes or swap. Use bounded tmpfs for writable runtime locations (e.g. `/tmp` 128M mode 1777, `/var/tmp` 16M mode 1777, `/var/log` 16M; `/run` already tmpfs). Use volatile journald. Disable cloud-init, wait-online, SSH, guest agents, login services and unattended upgrades. `kgcuda.service` starts when the named virtio port appears; it runs as a capability-free non-login user with only the GPU nodes and port admitted. Runtime image must already contain a working matching kernel module and NVRTC libraries. Shut down the builder cleanly, leaving the ext4 journal clean.
-4. On the dedicated host install the raw disk as e.g. `/opt/kernelguard/images/cuda.raw`, root-owned and non-writable by the service. Put it on a local fs-verity-enabled filesystem (e.g. ext4 with the `verity` feature). As root run `fsverity enable --hash-alg sha256 /opt/kernelguard/images/cuda.raw` and `fsverity measure /opt/kernelguard/images/cuda.raw`. Record the 64 lowercase hex characters after `sha256:`. This is the **fs-verity file digest**, not `sha256sum` of the disk. QEMU receives the already measured open descriptor read-only with explicit raw format; there is no qcow backing chain, temporary disk overlay or writable EFI variables.
+4. On the dedicated host install the raw disk as e.g. `/opt/kolonel/images/cuda.raw`, root-owned and non-writable by the service. Put it on a local fs-verity-enabled filesystem (e.g. ext4 with the `verity` feature). As root run `fsverity enable --hash-alg sha256 /opt/kolonel/images/cuda.raw` and `fsverity measure /opt/kolonel/images/cuda.raw`. Record the 64 lowercase hex characters after `sha256:`. This is the **fs-verity file digest**, not `sha256sum` of the disk. QEMU receives the already measured open descriptor read-only with explicit raw format; there is no qcow backing chain, temporary disk overlay or writable EFI variables.
 
 ## Prepare one dedicated host and device
 
@@ -35,7 +35,7 @@ printf '%s\n' flr > "$dev/reset_method"
 chown root:kgvm "/dev/vfio/$group" "$dev/reset"
 chmod 0660 "/dev/vfio/$group"
 chmod 0620 "$dev/reset"
-install -d -o root -g root -m 0755 /etc/kernelguard /var/lib/kernelguard/vfio
+install -d -o root -g root -m 0755 /etc/kolonel /var/lib/kernelguard/vfio
 install -d -o kgvm -g kgvm -m 0700 "/var/lib/kernelguard/vfio/$bdf"
 (set -C; umask 077; : > "/var/lib/kernelguard/vfio/$bdf/lock") &&
   chown kgvm:kgvm "/var/lib/kernelguard/vfio/$bdf/lock"
@@ -43,15 +43,15 @@ install -d -o kgvm -g kgvm -m 0700 "/var/lib/kernelguard/vfio/$bdf"
 
 Keep the state directory on local persistent storage with working `flock` and directory `fsync`, never `/tmp`, NFS or rollback/snapshot storage. No extended device access ACLs; group membership must be exclusive. `/dev/kvm` normally uses the `kvm` group and `/dev/vfio/vfio` is the VFIO control node. The GPU group (not the control node) authorizes physical device access.
 
-The operator supplies exactly these JSON fields in a root-owned, non-group/world-writable `/etc/kernelguard/vm.json`, all paths absolute, symlink-free and under trusted parents:
+The operator supplies exactly these JSON fields in a root-owned, non-group/world-writable `/etc/kolonel/vm.json`, all paths absolute, symlink-free and under trusted parents:
 
 ```json
 {
-  "image": "/opt/kernelguard/images/cuda.raw",
+  "image": "/opt/kolonel/images/cuda.raw",
   "image_sha256": "<64 lowercase hex from fsverity measure>",
   "gpu_bdf": "0000:03:00.0",
   "state_dir": "/var/lib/kernelguard/vfio/0000:03:00.0",
-  "acceptance": "/etc/kernelguard/vm.accepted.json"
+  "acceptance": "/etc/kolonel/vm.accepted.json"
 }
 ```
 
@@ -74,10 +74,10 @@ as_worker() {
     -p 'DeviceAllow=/dev/vfio/vfio rw' -p "DeviceAllow=/dev/vfio/$group rw" \
     "$@"
 }
-python=/opt/kernelguard/venv/bin/python
-gate=/opt/kernelguard/guest/commission.py
-cfg=/etc/kernelguard/vm.json
-receipt=/etc/kernelguard/vm.accepted.json
+python=/opt/kolonel/venv/bin/python
+gate=/opt/kolonel/guest/commission.py
+cfg=/etc/kolonel/vm.json
+receipt=/etc/kolonel/vm.accepted.json
 ```
 
 `as_worker "$python" -I "$gate" commission "$cfg"` can only send a built-in reviewed addition kernel. It checks full readbacks on offset/strided A–B–A inputs; reaps the guest and FLRs the device; then boots again with a shorter absolute deadline based on the observed control duration. It leaves QEMU holding a live CUDA context without further requests. The production watchdog must SIGKILL it at the deadline, with confirmed process exit within a two-second observation grace. The gate checks the admission marker denies reuse; then resets, checks a fresh guest/control, tears it down and resets again. Any failure after arming leaves quarantine in place and produces no approval. No deliberately hung or untrusted kernel is necessary.
@@ -86,7 +86,7 @@ After physical checks, run the gate and install its output **only on exit 0**. R
 
 ```bash
 umask 077
-tmp=$(mktemp /etc/kernelguard/.vm-gate.XXXXXX)
+tmp=$(mktemp /etc/kolonel/.vm-gate.XXXXXX)
 if as_worker "$python" -I "$gate" commission "$cfg" > "$tmp"; then
   chmod 0644 "$tmp" && mv -T "$tmp" "$receipt"
 else

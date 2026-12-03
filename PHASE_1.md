@@ -4,7 +4,7 @@
 
 ## Run, inspect, replay
 
-Run from `KernelGuard/` using Python 3.11–3.13 in a virtual environment. For a fresh Linux/Windows CPU-only environment, install the CPU wheel first:
+Run from `Kolonel/` using Python 3.11–3.13 in a virtual environment. For a fresh Linux/Windows CPU-only environment, install the CPU wheel first:
 
 ```sh
 python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.0

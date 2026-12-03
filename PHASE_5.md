@@ -43,7 +43,7 @@ Early exit gave the same candidate-level decisions, saving **5.44 ms** in this r
 
 ## Reproduce
 
-Use the project environment with CUDA-enabled PyTorch, one visible CUDA device, compatible NVRTC and the `archive-gpu` and `test` extras. From `KernelGuard/`:
+Use the project environment with CUDA-enabled PyTorch, one visible CUDA device, compatible NVRTC and the `archive-gpu` and `test` extras. From `Kolonel/`:
 
 ```sh
 python -m pip install -e ".[archive-gpu,test]"
