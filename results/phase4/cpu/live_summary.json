@@ -1,0 +1,68 @@
+[
+  {
+    "budget": "half",
+    "policy": "adaptive",
+    "episodes": 15,
+    "detected": 9,
+    "valid_accepted": 0,
+    "deferred": 6,
+    "evidence_drift_cells": 0,
+    "probe_wall_ns": 23845000,
+    "episode_wall_ns": 27677300
+  },
+  {
+    "budget": "half",
+    "policy": "manual",
+    "episodes": 15,
+    "detected": 9,
+    "valid_accepted": 0,
+    "deferred": 6,
+    "evidence_drift_cells": 0,
+    "probe_wall_ns": 23650800,
+    "episode_wall_ns": 26040500
+  },
+  {
+    "budget": "half",
+    "policy": "status_only",
+    "episodes": 15,
+    "detected": 9,
+    "valid_accepted": 0,
+    "deferred": 6,
+    "evidence_drift_cells": 0,
+    "probe_wall_ns": 24342000,
+    "episode_wall_ns": 28097800
+  },
+  {
+    "budget": "unlimited",
+    "policy": "adaptive",
+    "episodes": 15,
+    "detected": 10,
+    "valid_accepted": 5,
+    "deferred": 0,
+    "evidence_drift_cells": 0,
+    "probe_wall_ns": 30956300,
+    "episode_wall_ns": 35704700
+  },
+  {
+    "budget": "unlimited",
+    "policy": "manual",
+    "episodes": 15,
+    "detected": 10,
+    "valid_accepted": 5,
+    "deferred": 0,
+    "evidence_drift_cells": 0,
+    "probe_wall_ns": 30017900,
+    "episode_wall_ns": 32723000
+  },
+  {
+    "budget": "unlimited",
+    "policy": "status_only",
+    "episodes": 15,
+    "detected": 10,
+    "valid_accepted": 5,
+    "deferred": 0,
+    "evidence_drift_cells": 0,
+    "probe_wall_ns": 29508600,
+    "episode_wall_ns": 33791800
+  }
+]

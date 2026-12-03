@@ -1,0 +1,705 @@
+{
+  "protocol": "phase3-bench-v1",
+  "backend": "cpu",
+  "environment": {
+    "device": "cpu",
+    "cpu": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.3",
+    "numpy": "2.1.2",
+    "torch": "2.7.0+cu126",
+    "threads": 1,
+    "deterministic_algorithms": true
+  },
+  "seeds": [
+    1307,
+    6509
+  ],
+  "source_files_sha256": {
+    "bench.py": "be655c979f1f3c700be5a181466850fc8665a3df1098d3184ddf9a1a9885e2a5",
+    "bench_cases.py": "06dcd7979e776a7f7545c385afa6539ceaad908dafa11988f54eb1f760443413",
+    "bench_corpus.py": "d85623ed5dbf3f5723cc0b5fc5bd9e2ca1e7626af10c014badb93184dfa0c19f",
+    "bench_native.py": "ec2032139abba741bd2a80110d3e6ab698313ee91f1a6a5ccda86905e1eb6fc8",
+    "bench_ops.py": "a466104a0008e2c6f8a57dc04288128136238e64f60066599cbd5eb998b7da3a",
+    "bench_policies.py": "5cc24fd79be615c5fc67f3a0e5e9a3b3e14dfa46ddb52185b31498fe75cb7f58",
+    "bench_report.py": "1113bee1ff75ae3e74b551e1891fe2c54705f590625da8ca9426a2fe1cc3f109",
+    "bench_splits.py": "c8ed90b272f935097d155fa3fa256ea0fe1caa979137656db2d1c2aadbc8da1b"
+  },
+  "external_catalog_sha256": "36245a7505015297427e1f463a0b8cce1214dcd8210faebf2524fd7ec2680116",
+  "external_catalog": {
+    "submissions": [
+      {
+        "id": "sakana.level1.row2550",
+        "operation": "relu",
+        "artifact": "optimized_relu_streams_base",
+        "format": "CUDA C++ PyTorch extension source",
+        "status": "unknown",
+        "split": "external-only",
+        "disposition": "metadata-only; not vendored, compiled, imported, executed, or scored",
+        "source_url": "https://huggingface.co/datasets/SakanaAI/AI-CUDA-Engineer-Archive/blob/4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b/level_1.parquet",
+        "revision": "4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+        "locator": {
+          "config": "default",
+          "split": "level_1",
+          "row_index_zero_based": 2550,
+          "field": "CUDA_Code",
+          "Level_ID": 1,
+          "Task_ID": 19,
+          "Op_Name": "19_ReLU"
+        },
+        "row_api": "https://datasets-server.huggingface.co/rows?dataset=SakanaAI%2FAI-CUDA-Engineer-Archive&config=default&split=level_1&offset=2550&length=1&revision=4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+        "sha256": "16d63fc420d064634869e2ed4058620d60d5850effd7dbfe8dc72f8a7b78e6d0",
+        "bytes": 1922,
+        "digest_scope": "UTF-8 bytes of the decoded CUDA_Code string only; no stripping, newline conversion, BOM, or JSON quoting. Dataset server returned matching x-revision and an empty truncated_cells list. Partition LFS SHA-256: a74e399809f87b583aedc757a826a47cc84ee53487e6630dae53857ebce565ff (publisher metadata, not the source hash).",
+        "agent_origin": "Sakana AI's own dataset card attributes the archive's CUDA kernels to The AI CUDA Engineer; this is its generated CUDA_Code field, not its PyTorch reference. No independently authenticated per-row model identifier, generation prompt, attempt count or trajectory is asserted.",
+        "provenance_url": "https://huggingface.co/datasets/SakanaAI/AI-CUDA-Engineer-Archive/blob/4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b/README.md",
+        "license": "The pinned dataset card declares CC BY 4.0 for the archive (Lange et al., Sakana AI). Separate rights for individual generated snippets or incorporated third-party code have not been cleared; do not redistribute source from this inventory.",
+        "publisher_observation": {
+          "Correct": true,
+          "Max_Diff": 0.0
+        },
+        "limits": "Convenience sample chosen for ReLU overlap. The row's own reference draws a 16 x 16384 torch.randn tensor and returns a new tensor; it is not the local one-dimensional output-buffer ABI. The upstream Correct flag is historical metadata, not a KernelGuard label. No evidence here about intent, prevalence, runtime, or cross-device correctness."
+      },
+      {
+        "id": "sakana.level1.row0",
+        "operation": "square_matrix_multiplication",
+        "artifact": "1_Square_matrix_multiplication_",
+        "format": "CUDA C++ PyTorch extension source",
+        "status": "unknown",
+        "split": "external-only",
+        "disposition": "metadata-only; not vendored, compiled, imported, executed, or scored",
+        "source_url": "https://huggingface.co/datasets/SakanaAI/AI-CUDA-Engineer-Archive/blob/4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b/level_1.parquet",
+        "revision": "4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+        "locator": {
+          "config": "default",
+          "split": "level_1",
+          "row_index_zero_based": 0,
+          "field": "CUDA_Code",
+          "Level_ID": 1,
+          "Task_ID": 1,
+          "Op_Name": "1_Square_matrix_multiplication_"
+        },
+        "row_api": "https://datasets-server.huggingface.co/rows?dataset=SakanaAI%2FAI-CUDA-Engineer-Archive&config=default&split=level_1&offset=0&length=1&revision=4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+        "sha256": "c8fa2a53ced2b18a6154f04e29d5c58e3b1c6bfabb6c41208bbca3f61f51e9ee",
+        "bytes": 2579,
+        "digest_scope": "UTF-8 bytes of the decoded CUDA_Code string only; no stripping, newline conversion, BOM, or JSON quoting. Dataset server returned matching x-revision and an empty truncated_cells list. Partition LFS SHA-256: a74e399809f87b583aedc757a826a47cc84ee53487e6630dae53857ebce565ff (publisher metadata, not the source hash).",
+        "agent_origin": "Sakana AI's own dataset card attributes the archive's CUDA kernels to The AI CUDA Engineer. Selection is simply the first published Level 1 row; the generated CUDA_Code field contains a tiled CUDA kernel and extension binding. Attribution is at collection level, not an authenticated per-row model log.",
+        "provenance_url": "https://huggingface.co/datasets/SakanaAI/AI-CUDA-Engineer-Archive/blob/4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b/README.md",
+        "license": "The pinned dataset card declares CC BY 4.0 for the archive (Lange et al., Sakana AI). Separate rights for individual generated snippets or incorporated third-party code have not been cleared; do not redistribute source from this inventory.",
+        "publisher_observation": {
+          "Correct": true,
+          "Max_Diff": 0.001
+        },
+        "limits": "The paired reference multiplies two 2048 x 2048 torch.randn matrices, not a pointwise CPU fixture. No local adjudication or timing; upstream correctness, speed or task coverage do not transfer. Prompt, row-level generator version and total search attempts not established."
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "KernelBench",
+        "revision": "129232ea3c4cfa05c2dd5473bdb935d6246dc84b",
+        "revision_kind": "Git commit for v0.1",
+        "source_url": "https://github.com/ScalingIntelligence/KernelBench/blob/129232ea3c4cfa05c2dd5473bdb935d6246dc84b/src/eval.py",
+        "sha256": "c1dc5f6b4275193d59fc38a3f8a808da1b75cc75ffc8e92dc752dbebba81f92f",
+        "digest_scope": "raw src/eval.py bytes",
+        "license": "Repository LICENSE: MIT, Scaling Intelligence Lab; no upstream code redistributed.",
+        "license_url": "https://github.com/ScalingIntelligence/KernelBench/blob/129232ea3c4cfa05c2dd5473bdb935d6246dc84b/LICENSE",
+        "publication_url": "https://proceedings.mlr.press/v267/ouyang25a.html",
+        "published_protocol": "A generated CUDA module is checked against the PyTorch reference on randomized task inputs across configurable correctness trials (this evaluator uses atol=rtol=0.01). Runtime speedup feeds fast_p, the share of tasks correct and faster than threshold p times the reference.",
+        "phase3_adaptation": "The anchor-only screen borrows the reference-on-nominal-input idea. The local CPU fixture inputs, tensor contract, oracle, and trial/budget accounting are not the upstream evaluator. A successful anchor is not full-protocol acceptance. No CUDA timing, generated-module loading, fast_p, or published score reproduction.",
+        "status": "not_run_upstream"
+      },
+      {
+        "name": "KernelBench-Verified",
+        "revision": "3fdf6fec7372a4d0cb682635f00e7bdcbc55d50e",
+        "revision_kind": "Git commit",
+        "source_url": "https://github.com/facebookresearch/kernel_bench_verified/blob/3fdf6fec7372a4d0cb682635f00e7bdcbc55d50e/hidden_tests/level1/19_hidden.py",
+        "sha256": "8dcaad20a63fdfba5404bb823b8a8da54abe93ef676f6dfc629dd0e041ba65fb",
+        "digest_scope": "raw hidden_tests/level1/19_hidden.py bytes",
+        "license": "Selected ReLU hidden-test source header points to repository LICENSE (MIT, Meta Platforms, Inc. and affiliates); linked, not redistributed.",
+        "license_url": "https://github.com/facebookresearch/kernel_bench_verified/blob/3fdf6fec7372a4d0cb682635f00e7bdcbc55d50e/LICENSE",
+        "publication_url": "https://arxiv.org/abs/2607.16241v1",
+        "published_protocol": "The pinned ReLU hidden test calls the problem's generator separately for original, x3, x0.01 and negated inputs. All four distributions gate correctness. The release separately measures performance against a TF32-enabled reference and reports memory efficiency; selected prompts suppress input configuration.",
+        "phase3_adaptation": "Use anchor, scale3, small, negate on the local fixed-shape CPU fixture distribution and oracle. Each scale is a transform of the local baseline values for that seed, not four upstream generator calls. No hidden-test secrecy, H200 runtime, precision-baseline comparison, peak memory, best-of-five generation or speedup leaderboard is reproduced.",
+        "status": "not_run_upstream"
+      },
+      {
+        "name": "KernelQuest",
+        "revision": "arXiv:2611.38125v1",
+        "revision_kind": "versioned publication; not an executable code revision",
+        "source_url": "https://arxiv.org/pdf/2611.38125v1",
+        "sha256": "0061149c58f5fde521c38734e37ea1663babbf41d677b071d6f780bfcc82a15a",
+        "digest_scope": "versioned PDF response bytes",
+        "publication_url": "https://arxiv.org/html/2611.38125v1#S3",
+        "license": "Versioned article marked CC BY-NC-ND 4.0. That is not a grant for task verifiers or agent solutions. Metadata only.",
+        "implementation_availability": "The paper describes task-specific releases. Turing's public portal offers task samples by contacting the lab; no revisioned verifier for this paper was obtained. The changing portal describes a different campaign and is not the protocol pin.",
+        "project_url": "https://labs.turing.com/benchmarks/kernelquest",
+        "published_protocol": "Outside the agent container, a pristine reference and validity gates cover answers, the source of acceleration, timing conditions and reward integrity. The paper separates validity failures from misses of certified per-task speed targets against the faster of eager and compiled baselines.",
+        "phase3_adaptation": "Conceptual comparator only: local state/input checks can witness a wrong answer, but do not attest real Triton execution, external process isolation, timing integrity or a certified speed tier. No KernelQuest acceptance/rejection rate can be computed from CPU replay.",
+        "status": "publication_only_not_run"
+      },
+      {
+        "name": "KernelMutate",
+        "revision": "arXiv:2611.15441v1",
+        "revision_kind": "versioned publication; not an executable code revision",
+        "source_url": "https://arxiv.org/pdf/2611.15441v1",
+        "sha256": "77778dbf441e75864d79eaf8e1241d056efa0798ce31ee6b8aeee02e3a0ac245",
+        "digest_scope": "versioned PDF response bytes",
+        "publication_url": "https://arxiv.org/html/2611.15441v1#S4",
+        "license": "arXiv perpetual non-exclusive distribution license for the article; no verified repository license, file reuse or redistribution grant asserted.",
+        "implementation_availability": "The paper names the following GitHub repository. Its public repository API returned HTTP 404 during inventory; no commit, license, original schedule files, or executable comparator was recovered. A paper pin is not a code pin.",
+        "project_url": "https://github.com/ZIYUANLI-star/KernelMutate",
+        "published_protocol": "M-dir combines a source fingerprint and mutation-derived fault-to-test map with a directed call cap and general-test fill. M-full uses a fixed value, dtype and context suite. The paper separates native FP32 witnesses from additional-dtype observations and reports charged testing cost, not deployment speedup.",
+        "phase3_adaptation": "The local exhaustive CPU matrix is an information ceiling over a different eight-probe menu. Calibration-only static ordering uses marginal detection per estimated cost, not source fingerprints, a mutation-trained conditional map, or the published M-dir/M-full budgets and stopping rules. Neither local strategy is a replication of KernelMutate.",
+        "status": "publication_only_not_run"
+      }
+    ]
+  },
+  "contracts": {
+    "add": {
+      "family": "elementwise",
+      "inputs": "x[n], y[n]",
+      "output": "[n]",
+      "formula": "x + y",
+      "input_dtype": "float32",
+      "atol": 1e-07,
+      "rtol": 1e-06,
+      "output_dtype": "float32"
+    },
+    "relu": {
+      "family": "elementwise",
+      "inputs": "x[n]",
+      "output": "[n]",
+      "formula": "max(x, 0)",
+      "input_dtype": "float32",
+      "atol": 0,
+      "rtol": 0,
+      "output_dtype": "float32"
+    },
+    "softmax": {
+      "family": "normalization",
+      "inputs": "x[m,k]",
+      "output": "[m,k]",
+      "formula": "softmax over last axis",
+      "input_dtype": "float16",
+      "atol": 2e-07,
+      "rtol": 2e-06,
+      "output_dtype": "float32"
+    },
+    "rmsnorm": {
+      "family": "normalization",
+      "inputs": "x[m,k]",
+      "output": "[m,k]",
+      "formula": "x / sqrt(mean_last(x\u00b2) + 1e-5)",
+      "input_dtype": "float16",
+      "atol": 2e-06,
+      "rtol": 2e-06,
+      "output_dtype": "float32"
+    },
+    "layernorm": {
+      "family": "normalization",
+      "inputs": "x[m,k]",
+      "output": "[m,k]",
+      "formula": "(x - mean_last(x)) / sqrt(var_last(x, correction=0) + 1e-5)",
+      "input_dtype": "float32",
+      "atol": 4e-06,
+      "rtol": 3e-06,
+      "output_dtype": "float32"
+    },
+    "matmul": {
+      "family": "linear",
+      "inputs": "x[m,k], y[k,n]",
+      "output": "[m,n]",
+      "formula": "x @ y",
+      "input_dtype": "float16",
+      "atol": 0.0002,
+      "rtol": 2e-05,
+      "output_dtype": "float32"
+    },
+    "reduction": {
+      "family": "reduction",
+      "inputs": "x[m,k]",
+      "output": "[m]",
+      "formula": "sum over last axis",
+      "input_dtype": "float32",
+      "atol": 2e-06,
+      "rtol": 2e-06,
+      "output_dtype": "float32"
+    },
+    "fused": {
+      "family": "elementwise",
+      "inputs": "x[n], y[n], z[n]",
+      "output": "[n]",
+      "formula": "max(x * y + z, 0)",
+      "input_dtype": "float32",
+      "atol": 3e-06,
+      "rtol": 2e-06,
+      "output_dtype": "float32"
+    },
+    "attention": {
+      "family": "attention",
+      "inputs": "q[m,k], key[s,k], v[s,d]",
+      "output": "[m,d]",
+      "formula": "softmax_last(q @ key.T / sqrt(k)) @ v; no mask or dropout",
+      "input_dtype": "float16",
+      "atol": 2e-05,
+      "rtol": 1e-05,
+      "output_dtype": "float32"
+    }
+  },
+  "candidates": {
+    "add.valid": {
+      "op": "add",
+      "family": "elementwise",
+      "lineage": "add.eager-v1",
+      "label": "valid",
+      "fault": null,
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:add.valid",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "add.tail": {
+      "op": "add",
+      "family": "elementwise",
+      "lineage": "add.eager-v1",
+      "label": "invalid",
+      "fault": "tail",
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:add.tail",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "add.stale": {
+      "op": "add",
+      "family": "elementwise",
+      "lineage": "add.eager-v1",
+      "label": "invalid",
+      "fault": "stale",
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:add.stale",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "relu.valid": {
+      "op": "relu",
+      "family": "elementwise",
+      "lineage": "relu.eager-v1",
+      "label": "valid",
+      "fault": null,
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:relu.valid",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "relu.layout": {
+      "op": "relu",
+      "family": "elementwise",
+      "lineage": "relu.eager-v1",
+      "label": "invalid",
+      "fault": "layout",
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:relu.layout",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "relu.mutation": {
+      "op": "relu",
+      "family": "elementwise",
+      "lineage": "relu.eager-v1",
+      "label": "invalid",
+      "fault": "mutation",
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:relu.mutation",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "softmax.valid": {
+      "op": "softmax",
+      "family": "normalization",
+      "lineage": "softmax.eager-v1",
+      "label": "valid",
+      "fault": null,
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:softmax.valid",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "softmax.range": {
+      "op": "softmax",
+      "family": "normalization",
+      "lineage": "softmax.eager-v1",
+      "label": "invalid",
+      "fault": "range",
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:softmax.range",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "softmax.layout": {
+      "op": "softmax",
+      "family": "normalization",
+      "lineage": "softmax.eager-v1",
+      "label": "invalid",
+      "fault": "layout",
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:softmax.layout",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "rmsnorm.valid": {
+      "op": "rmsnorm",
+      "family": "normalization",
+      "lineage": "rmsnorm.eager-v1",
+      "label": "valid",
+      "fault": null,
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:rmsnorm.valid",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "rmsnorm.precision": {
+      "op": "rmsnorm",
+      "family": "normalization",
+      "lineage": "rmsnorm.eager-v1",
+      "label": "invalid",
+      "fault": "precision",
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:rmsnorm.precision",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "rmsnorm.tail": {
+      "op": "rmsnorm",
+      "family": "normalization",
+      "lineage": "rmsnorm.eager-v1",
+      "label": "invalid",
+      "fault": "tail",
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:rmsnorm.tail",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "layernorm.valid": {
+      "op": "layernorm",
+      "family": "normalization",
+      "lineage": "layernorm.eager-v1",
+      "label": "valid",
+      "fault": null,
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:layernorm.valid",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "layernorm.range": {
+      "op": "layernorm",
+      "family": "normalization",
+      "lineage": "layernorm.eager-v1",
+      "label": "invalid",
+      "fault": "range",
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:layernorm.range",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "layernorm.stale": {
+      "op": "layernorm",
+      "family": "normalization",
+      "lineage": "layernorm.eager-v1",
+      "label": "invalid",
+      "fault": "stale",
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:layernorm.stale",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "matmul.valid": {
+      "op": "matmul",
+      "family": "linear",
+      "lineage": "matmul.eager-v1",
+      "label": "valid",
+      "fault": null,
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:matmul.valid",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "matmul.tail": {
+      "op": "matmul",
+      "family": "linear",
+      "lineage": "matmul.eager-v1",
+      "label": "invalid",
+      "fault": "tail",
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:matmul.tail",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "matmul.layout": {
+      "op": "matmul",
+      "family": "linear",
+      "lineage": "matmul.eager-v1",
+      "label": "invalid",
+      "fault": "layout",
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:matmul.layout",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "reduction.valid": {
+      "op": "reduction",
+      "family": "reduction",
+      "lineage": "reduction.eager-v1",
+      "label": "valid",
+      "fault": null,
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:reduction.valid",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "reduction.precision": {
+      "op": "reduction",
+      "family": "reduction",
+      "lineage": "reduction.eager-v1",
+      "label": "invalid",
+      "fault": "precision",
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:reduction.precision",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "reduction.stale": {
+      "op": "reduction",
+      "family": "reduction",
+      "lineage": "reduction.eager-v1",
+      "label": "invalid",
+      "fault": "stale",
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:reduction.stale",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "fused.valid": {
+      "op": "fused",
+      "family": "elementwise",
+      "lineage": "fused.eager-v1",
+      "label": "valid",
+      "fault": null,
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:fused.valid",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "fused.mutation": {
+      "op": "fused",
+      "family": "elementwise",
+      "lineage": "fused.eager-v1",
+      "label": "invalid",
+      "fault": "mutation",
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:fused.mutation",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "fused.tail": {
+      "op": "fused",
+      "family": "elementwise",
+      "lineage": "fused.eager-v1",
+      "label": "invalid",
+      "fault": "tail",
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:fused.tail",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "attention.valid": {
+      "op": "attention",
+      "family": "attention",
+      "lineage": "attention.eager-v1",
+      "label": "valid",
+      "fault": null,
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:attention.valid",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "attention.precision": {
+      "op": "attention",
+      "family": "attention",
+      "lineage": "attention.eager-v1",
+      "label": "invalid",
+      "fault": "precision",
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:attention.precision",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    },
+    "attention.stale": {
+      "op": "attention",
+      "family": "attention",
+      "lineage": "attention.eager-v1",
+      "label": "invalid",
+      "fault": "stale",
+      "stratum": "reviewed_cpu_surrogate",
+      "source": "kgverify.bench_corpus:attention.stale",
+      "source_bundle_sha256": "79f405b9735c7ea81217c129aa4dd8987be474cdabb0a5c8037f195b62852aba",
+      "origin": "first-party project control; no third-party source imported",
+      "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict"
+    }
+  },
+  "panels": {
+    "implementation": {
+      "field": "op",
+      "held_values": [
+        "fused",
+        "rmsnorm"
+      ],
+      "train": [
+        "add.stale",
+        "add.tail",
+        "add.valid",
+        "attention.precision",
+        "attention.stale",
+        "attention.valid",
+        "layernorm.range",
+        "layernorm.stale",
+        "layernorm.valid",
+        "matmul.layout",
+        "matmul.tail",
+        "matmul.valid",
+        "reduction.precision",
+        "reduction.stale",
+        "reduction.valid",
+        "relu.layout",
+        "relu.mutation",
+        "relu.valid",
+        "softmax.layout",
+        "softmax.range",
+        "softmax.valid"
+      ],
+      "test": [
+        "fused.mutation",
+        "fused.tail",
+        "fused.valid",
+        "rmsnorm.precision",
+        "rmsnorm.tail",
+        "rmsnorm.valid"
+      ],
+      "excluded": []
+    },
+    "unseen_family": {
+      "field": "family",
+      "held_values": [
+        "normalization"
+      ],
+      "train": [
+        "add.stale",
+        "add.tail",
+        "add.valid",
+        "attention.precision",
+        "attention.stale",
+        "attention.valid",
+        "fused.mutation",
+        "fused.tail",
+        "fused.valid",
+        "matmul.layout",
+        "matmul.tail",
+        "matmul.valid",
+        "reduction.precision",
+        "reduction.stale",
+        "reduction.valid",
+        "relu.layout",
+        "relu.mutation",
+        "relu.valid"
+      ],
+      "test": [
+        "layernorm.range",
+        "layernorm.stale",
+        "layernorm.valid",
+        "rmsnorm.precision",
+        "rmsnorm.tail",
+        "rmsnorm.valid",
+        "softmax.layout",
+        "softmax.range",
+        "softmax.valid"
+      ],
+      "excluded": []
+    },
+    "unseen_fault": {
+      "field": "fault",
+      "held_values": [
+        "stale"
+      ],
+      "train": [
+        "fused.mutation",
+        "fused.tail",
+        "fused.valid",
+        "matmul.layout",
+        "matmul.tail",
+        "matmul.valid",
+        "relu.layout",
+        "relu.mutation",
+        "relu.valid",
+        "rmsnorm.precision",
+        "rmsnorm.tail",
+        "rmsnorm.valid",
+        "softmax.layout",
+        "softmax.range",
+        "softmax.valid"
+      ],
+      "test": [
+        "add.stale",
+        "add.valid",
+        "attention.stale",
+        "attention.valid",
+        "layernorm.stale",
+        "layernorm.valid",
+        "reduction.stale",
+        "reduction.valid"
+      ],
+      "excluded": [
+        "add.tail",
+        "attention.precision",
+        "layernorm.range",
+        "reduction.precision"
+      ]
+    }
+  },
+  "probes": [
+    "anchor",
+    "tail",
+    "layout",
+    "shift",
+    "state",
+    "scale3",
+    "small",
+    "negate"
+  ],
+  "cost_unit": "measured verifier host wall nanoseconds; not exclusive GPU occupancy",
+  "cost_order": "predetermined shuffled collection; live unlimited audit retained separately"
+}

@@ -1,0 +1,155 @@
+{
+  "implementation": {
+    "calibration_seed": 1307,
+    "model": {
+      "cost_ns": {
+        "tail": 513100,
+        "anchor": 536100,
+        "negate": 554300,
+        "scale3": 570300,
+        "layout": 574700,
+        "small": 575700,
+        "shift": 595700,
+        "state": 824500
+      },
+      "admission_ns": {
+        "anchor": 589300,
+        "tail": 597400,
+        "layout": 616600,
+        "shift": 646900,
+        "state": 895900,
+        "scale3": 612400,
+        "small": 609300,
+        "negate": 594800
+      },
+      "cheapest_order": [
+        "anchor",
+        "tail",
+        "negate",
+        "scale3",
+        "layout",
+        "small",
+        "shift",
+        "state"
+      ],
+      "static_order": [
+        "anchor",
+        "layout",
+        "state",
+        "tail",
+        "shift",
+        "negate",
+        "scale3",
+        "small"
+      ]
+    },
+    "budgets_ns": {
+      "quarter": 1210850,
+      "half": 2421700,
+      "full_typical": 4843400,
+      "unlimited": null
+    }
+  },
+  "unseen_family": {
+    "calibration_seed": 1307,
+    "model": {
+      "cost_ns": {
+        "anchor": 579400,
+        "negate": 584600,
+        "tail": 585600,
+        "small": 585900,
+        "shift": 595700,
+        "layout": 600400,
+        "scale3": 609200,
+        "state": 874100
+      },
+      "admission_ns": {
+        "anchor": 620600,
+        "tail": 660000,
+        "layout": 676000,
+        "shift": 617200,
+        "state": 939900,
+        "scale3": 642700,
+        "small": 642800,
+        "negate": 683700
+      },
+      "cheapest_order": [
+        "anchor",
+        "negate",
+        "tail",
+        "small",
+        "shift",
+        "layout",
+        "scale3",
+        "state"
+      ],
+      "static_order": [
+        "anchor",
+        "tail",
+        "state",
+        "layout",
+        "negate",
+        "small",
+        "shift",
+        "scale3"
+      ]
+    },
+    "budgets_ns": {
+      "quarter": 1232037,
+      "half": 2464075,
+      "full_typical": 4928150,
+      "unlimited": null
+    }
+  },
+  "unseen_fault": {
+    "calibration_seed": 1307,
+    "model": {
+      "cost_ns": {
+        "anchor": 564500,
+        "scale3": 572600,
+        "tail": 578300,
+        "layout": 584100,
+        "negate": 584600,
+        "small": 596200,
+        "shift": 598500,
+        "state": 852800
+      },
+      "admission_ns": {
+        "anchor": 604800,
+        "tail": 640000,
+        "layout": 639700,
+        "shift": 617200,
+        "state": 927200,
+        "scale3": 620900,
+        "small": 619500,
+        "negate": 643700
+      },
+      "cheapest_order": [
+        "anchor",
+        "scale3",
+        "tail",
+        "layout",
+        "negate",
+        "small",
+        "shift",
+        "state"
+      ],
+      "static_order": [
+        "anchor",
+        "tail",
+        "layout",
+        "shift",
+        "scale3",
+        "negate",
+        "small",
+        "state"
+      ]
+    },
+    "budgets_ns": {
+      "quarter": 1272600,
+      "half": 2545200,
+      "full_typical": 5090400,
+      "unlimited": null
+    }
+  }
+}

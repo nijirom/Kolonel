@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+/private/
+.env
+.env.*
+*.sqlite3-wal
+*.sqlite3-shm
+*.worker-lock

@@ -1,0 +1,10 @@
+[Unit]
+Description=Initialize dedicated NVIDIA device nodes before the unprivileged worker
+After=systemd-modules-load.service
+Before=kgcuda.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/nvidia-modprobe -c 0
+ExecStart=/usr/bin/nvidia-modprobe -u
+RemainAfterExit=true

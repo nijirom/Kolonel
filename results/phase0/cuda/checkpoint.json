@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "run_key": "4702d86b11242fc19139aa97c1d0c3884d0870398825ae5b97841b5f43a27c22",
+  "identity": {
+    "environment": {
+      "backend": "cuda",
+      "os": "Windows",
+      "os_release": "11",
+      "arch": "AMD64",
+      "cpu_model": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+      "cpu_capability": "AVX2",
+      "python": "3.13.3",
+      "torch": "2.7.0+cu126",
+      "torch_build_sha256": "9369fad4667daafcc01042ad6089425fc5f0ac36ad402464afb9b509b671e159",
+      "cuda_wheel_runtime": "12.6",
+      "cpu_threads": 1,
+      "interop_threads": 8,
+      "matmul_precision": "highest",
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "compute_capability": [
+          8,
+          6
+        ],
+        "total_bytes": 4294443008,
+        "sm_count": 16,
+        "driver": "576.02",
+        "cudnn_version": 90701,
+        "tf32_matmul": false
+      }
+    },
+    "protocol": {
+      "revision": 1,
+      "dtype": "float32",
+      "seed": 1307,
+      "warmup_calls": 3,
+      "calls_per_batch": 8,
+      "repeats": 7,
+      "cases": [
+        [
+          "add",
+          [
+            32768
+          ]
+        ],
+        [
+          "softmax",
+          [
+            64,
+            256
+          ]
+        ],
+        [
+          "mm",
+          [
+            128,
+            128
+          ]
+        ]
+      ]
+    },
+    "measure_code_sha256": "519d4dfaefa90f711483dee12f2cbabb376f193a233c51bdabc9354bcca78fa5"
+  },
+  "created_utc": "2026-12-03T17:50:08.118442+00:00",
+  "budgets": [
+    {
+      "utc": "2026-12-03T17:50:08.118454+00:00",
+      "limit_s": 15.0
+    }
+  ],
+  "attempts": [
+    {
+      "id": 1,
+      "case": "add",
+      "started_utc": "2026-12-03T17:50:08.121413+00:00",
+      "status": "complete",
+      "reserved_s": 15.0,
+      "charged_s": 0.20726879999983794,
+      "charge_basis": "observed_host_wall",
+      "measured_wall_s": 0.20726879999983794,
+      "samples": [
+        {
+          "host_ms_per_call": 0.019625,
+          "stream_ms_per_call": 0.017023999243974686
+        },
+        {
+          "host_ms_per_call": 0.017975,
+          "stream_ms_per_call": 0.015615999698638916
+        },
+        {
+          "host_ms_per_call": 0.0188875,
+          "stream_ms_per_call": 0.015092000365257263
+        },
+        {
+          "host_ms_per_call": 0.014,
+          "stream_ms_per_call": 0.01190400030463934
+        },
+        {
+          "host_ms_per_call": 0.025475,
+          "stream_ms_per_call": 0.023423999547958374
+        },
+        {
+          "host_ms_per_call": 0.0144,
+          "stream_ms_per_call": 0.012284000404179096
+        },
+        {
+          "host_ms_per_call": 0.02155,
+          "stream_ms_per_call": 0.019471999257802963
+        }
+      ],
+      "result": {
+        "first_output": 2.755274772644043,
+        "peak_extra_pytorch_allocated_bytes": 393216
+      },
+      "ended_utc": "2026-12-03T17:50:08.331912+00:00"
+    },
+    {
+      "id": 2,
+      "case": "softmax",
+      "started_utc": "2026-12-03T17:50:08.335165+00:00",
+      "status": "complete",
+      "reserved_s": 14.792731200000162,
+      "charged_s": 0.030105400000138616,
+      "charge_basis": "observed_host_wall",
+      "measured_wall_s": 0.030105400000138616,
+      "samples": [
+        {
+          "host_ms_per_call": 0.0431125,
+          "stream_ms_per_call": 0.04095999896526337
+        },
+        {
+          "host_ms_per_call": 0.0225375,
+          "stream_ms_per_call": 0.018303999677300453
+        },
+        {
+          "host_ms_per_call": 0.013325,
+          "stream_ms_per_call": 0.011136000044643879
+        },
+        {
+          "host_ms_per_call": 0.0204875,
+          "stream_ms_per_call": 0.01534000039100647
+        },
+        {
+          "host_ms_per_call": 0.0199125,
+          "stream_ms_per_call": 0.01664000004529953
+        },
+        {
+          "host_ms_per_call": 0.0192125,
+          "stream_ms_per_call": 0.014976000413298607
+        },
+        {
+          "host_ms_per_call": 0.0167875,
+          "stream_ms_per_call": 0.014336000196635723
+        }
+      ],
+      "result": {
+        "first_output": 0.005847641732543707,
+        "peak_extra_pytorch_allocated_bytes": 131072
+      },
+      "ended_utc": "2026-12-03T17:50:08.368418+00:00"
+    },
+    {
+      "id": 3,
+      "case": "mm",
+      "started_utc": "2026-12-03T17:50:08.371689+00:00",
+      "status": "complete",
+      "reserved_s": 14.762625800000023,
+      "charged_s": 0.17269080000005488,
+      "charge_basis": "observed_host_wall",
+      "measured_wall_s": 0.17269080000005488,
+      "samples": [
+        {
+          "host_ms_per_call": 0.0381625,
+          "stream_ms_per_call": 0.03404799848794937
+        },
+        {
+          "host_ms_per_call": 0.0347875,
+          "stream_ms_per_call": 0.03149599954485893
+        },
+        {
+          "host_ms_per_call": 0.025625,
+          "stream_ms_per_call": 0.023552000522613525
+        },
+        {
+          "host_ms_per_call": 0.02225,
+          "stream_ms_per_call": 0.020096000283956528
+        },
+        {
+          "host_ms_per_call": 0.02035,
+          "stream_ms_per_call": 0.01817600056529045
+        },
+        {
+          "host_ms_per_call": 0.020575,
+          "stream_ms_per_call": 0.018672000616788864
+        },
+        {
+          "host_ms_per_call": 0.0256125,
+          "stream_ms_per_call": 0.021376000717282295
+        }
+      ],
+      "result": {
+        "first_output": -4.6496500968933105,
+        "peak_extra_pytorch_allocated_bytes": 8716288
+      },
+      "ended_utc": "2026-12-03T17:50:08.547320+00:00"
+    }
+  ]
+}

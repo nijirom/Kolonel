@@ -1,0 +1,4 @@
+id,case,status,charge_basis,charged_s,measured_wall_s,finished_batches,median_host_ms_per_call,median_stream_ms_per_call,peak_extra_pytorch_allocated_bytes
+1,add,complete,observed_host_wall,0.018526100000144652,0.018526100000144652,7,0.007875,,
+2,softmax,complete,observed_host_wall,0.006467700000030163,0.006467700000030163,7,0.0238125,,
+3,mm,complete,observed_host_wall,0.010889799999858951,0.010889799999858951,7,0.0460875,,

@@ -1,0 +1,2010 @@
+{
+  "manifest": {
+    "protocol": "trusted-triton-vector-fp32-v1",
+    "seed": 1307,
+    "environment": {
+      "available": true,
+      "reasons": [],
+      "trust": "reviewed_builtin_only",
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "sm": [
+          8,
+          6
+        ],
+        "sm_count": 16,
+        "total_bytes": 4294443008,
+        "driver_version": "576.02",
+        "uuid": "31407747-7c9c-567f-e7a0-36933e1b8e6b"
+      },
+      "os": "Windows-11-10.0.26200-SP0",
+      "cpu": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+      "python": "3.13.3",
+      "torch": "2.7.0+cu126",
+      "cuda_runtime": "12.6",
+      "triton_distribution": "triton-windows",
+      "triton_version": "3.3.0.post19",
+      "numpy": "2.1.2",
+      "cpu_threads": 1,
+      "deterministic_algorithms": true,
+      "runtime_flags": {
+        "CUDA_LAUNCH_BLOCKING": null,
+        "CUDA_MODULE_LOADING": "LAZY",
+        "TRITON_ALWAYS_COMPILE": null,
+        "TRITON_DEBUG": null
+      }
+    },
+    "operations": [
+      "add",
+      "relu"
+    ],
+    "probes": [
+      "baseline",
+      "tail",
+      "layout",
+      "state",
+      "metamorphic",
+      "outside_domain"
+    ],
+    "sha256": {
+      "triton_kernels.py": "538c906e2ac7f5af1898ed4a8c0332e7cb0cea2fa6765707775a3f1f7d19b333",
+      "gpu_verify.py": "4f400de5b88b6102ae142caba4d73f118a522f6f25d5d96590b02dcef05cb661",
+      "gpu_measure.py": "e7e645954eda1a1fce72bc5ddd3af42c4827b422358e7eea0c20dc7e593fcb51",
+      "gpu_backend.py": "0cb66d1ec61c901c4e9daf029bc93186fb6e26d584c77bfa3a65129d97f256ea",
+      "gpu_campaign.py": "3e965979a809a7ca08f328d18134979bc230ce476a0b04a106b7dedbcc51bbca",
+      "gpu.py": "48497e4c54759a0b0737ea099ce3dced65b1c16501542a086bf05467f99010ec",
+      "_cold_measure.py": "dcdb1cdbfa1d3270bc8bdb7d8cf0fc6fdf6719ee8057fe438f06b4504f7ad2aa",
+      "engine.py": "e338869959a2c6e0fb31a635c7d25219e8a7c5531bdc1b1cbcd273fb085180e7",
+      "oracle.py": "519976fdc7ebde8763922d8d4eab3c1cba94082bf0bc06f4f9eab3f05ef1bd76"
+    }
+  },
+  "created_utc": "2026-12-03T18:08:04.630827+00:00",
+  "budgets": [
+    {
+      "utc": "2026-12-03T18:08:04.631236+00:00",
+      "limit_ns": 90000000000
+    }
+  ],
+  "attempts": [
+    {
+      "op": "add",
+      "action": "baseline",
+      "started_utc": "2026-12-03T18:08:04.634655+00:00",
+      "state": "complete",
+      "charged_ns": 346373100,
+      "action_wall_ns": 346373100,
+      "charge_basis": "observed_host_wall",
+      "receipt": {
+        "fixture": "triton.add",
+        "probe": "baseline",
+        "status": "pass",
+        "steps": [
+          {
+            "index": 0,
+            "called": true,
+            "findings": [],
+            "inputs": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              },
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "3a554325372267791e7f9aef8d73dbf1295a01bbfffd7c1eb6fdc79a597e8f4f"
+              }
+            ],
+            "out_before": {
+              "shape": [
+                32
+              ],
+              "stride": [
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "sha256": "91cbc219c51540a5b8e6e9854ea8507dea7db764a3281692fce04134d3773a3b"
+            },
+            "inputs_after": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              },
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "3a554325372267791e7f9aef8d73dbf1295a01bbfffd7c1eb6fdc79a597e8f4f"
+              }
+            ],
+            "output_sha256": "45888f648782aedb5f2012ac9a1d0b9116f8182a74dfa3bedee9a648bd913110",
+            "mismatch_count": 0,
+            "nonfinite_count": 0,
+            "max_abs_finite_error": 0.0
+          }
+        ],
+        "wall_ns": 344492300
+      },
+      "ended_utc": "2026-12-03T18:08:04.982964+00:00"
+    },
+    {
+      "op": "add",
+      "action": "tail",
+      "started_utc": "2026-12-03T18:08:04.985481+00:00",
+      "state": "complete",
+      "charged_ns": 14069100,
+      "action_wall_ns": 14069100,
+      "charge_basis": "observed_host_wall",
+      "receipt": {
+        "fixture": "triton.add",
+        "probe": "tail",
+        "status": "pass",
+        "steps": [
+          {
+            "index": 0,
+            "called": true,
+            "findings": [],
+            "inputs": [
+              {
+                "shape": [
+                  35
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "68d23b4aafc679102f5e04a689d115552b544dd52a1bbc2306283d8e5de40252"
+              },
+              {
+                "shape": [
+                  35
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "72c09be51967f29b4837ed3ea7d050f4abaf0da3c325c2b3a290e3acab808f1a"
+              }
+            ],
+            "out_before": {
+              "shape": [
+                35
+              ],
+              "stride": [
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "sha256": "7d9d9899315d52a0bc8f68b49aae23a6dec303ad0112aa006b4422959b17fea3"
+            },
+            "inputs_after": [
+              {
+                "shape": [
+                  35
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "68d23b4aafc679102f5e04a689d115552b544dd52a1bbc2306283d8e5de40252"
+              },
+              {
+                "shape": [
+                  35
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "72c09be51967f29b4837ed3ea7d050f4abaf0da3c325c2b3a290e3acab808f1a"
+              }
+            ],
+            "output_sha256": "820e43f2420f076d009bd1804fd443ea8e09d19f503fdeac864b68d2ef766c2a",
+            "mismatch_count": 0,
+            "nonfinite_count": 0,
+            "max_abs_finite_error": 0.0
+          },
+          {
+            "index": 1,
+            "called": true,
+            "findings": [],
+            "inputs": [
+              {
+                "shape": [
+                  35
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "68d23b4aafc679102f5e04a689d115552b544dd52a1bbc2306283d8e5de40252"
+              },
+              {
+                "shape": [
+                  35
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "72c09be51967f29b4837ed3ea7d050f4abaf0da3c325c2b3a290e3acab808f1a"
+              }
+            ],
+            "out_before": {
+              "shape": [
+                35
+              ],
+              "stride": [
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "sha256": "747f35a0205acfaf2289a4d1df3969235b726df11a3b9f355fa61affd044d361"
+            },
+            "inputs_after": [
+              {
+                "shape": [
+                  35
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "68d23b4aafc679102f5e04a689d115552b544dd52a1bbc2306283d8e5de40252"
+              },
+              {
+                "shape": [
+                  35
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "72c09be51967f29b4837ed3ea7d050f4abaf0da3c325c2b3a290e3acab808f1a"
+              }
+            ],
+            "output_sha256": "820e43f2420f076d009bd1804fd443ea8e09d19f503fdeac864b68d2ef766c2a",
+            "mismatch_count": 0,
+            "nonfinite_count": 0,
+            "max_abs_finite_error": 0.0
+          }
+        ],
+        "wall_ns": 13912900
+      },
+      "ended_utc": "2026-12-03T18:08:05.002022+00:00"
+    },
+    {
+      "op": "add",
+      "action": "layout",
+      "started_utc": "2026-12-03T18:08:05.004928+00:00",
+      "state": "complete",
+      "charged_ns": 24421600,
+      "action_wall_ns": 24421600,
+      "charge_basis": "observed_host_wall",
+      "receipt": {
+        "fixture": "triton.add",
+        "probe": "layout",
+        "status": "pass",
+        "steps": [
+          {
+            "index": 0,
+            "called": true,
+            "findings": [],
+            "inputs": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  3
+                ],
+                "offset": 2,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              },
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  3
+                ],
+                "offset": 2,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "3a554325372267791e7f9aef8d73dbf1295a01bbfffd7c1eb6fdc79a597e8f4f"
+              }
+            ],
+            "out_before": {
+              "shape": [
+                32
+              ],
+              "stride": [
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "sha256": "91cbc219c51540a5b8e6e9854ea8507dea7db764a3281692fce04134d3773a3b"
+            },
+            "inputs_after": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  3
+                ],
+                "offset": 2,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              },
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  3
+                ],
+                "offset": 2,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "3a554325372267791e7f9aef8d73dbf1295a01bbfffd7c1eb6fdc79a597e8f4f"
+              }
+            ],
+            "output_sha256": "45888f648782aedb5f2012ac9a1d0b9116f8182a74dfa3bedee9a648bd913110",
+            "mismatch_count": 0,
+            "nonfinite_count": 0,
+            "max_abs_finite_error": 0.0
+          }
+        ],
+        "wall_ns": 24244900
+      },
+      "ended_utc": "2026-12-03T18:08:05.032187+00:00"
+    },
+    {
+      "op": "add",
+      "action": "state",
+      "started_utc": "2026-12-03T18:08:05.035976+00:00",
+      "state": "complete",
+      "charged_ns": 3385900,
+      "action_wall_ns": 3385900,
+      "charge_basis": "observed_host_wall",
+      "receipt": {
+        "fixture": "triton.add",
+        "probe": "state",
+        "status": "pass",
+        "steps": [
+          {
+            "index": 0,
+            "called": true,
+            "findings": [],
+            "inputs": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              },
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "3a554325372267791e7f9aef8d73dbf1295a01bbfffd7c1eb6fdc79a597e8f4f"
+              }
+            ],
+            "out_before": {
+              "shape": [
+                32
+              ],
+              "stride": [
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "sha256": "91cbc219c51540a5b8e6e9854ea8507dea7db764a3281692fce04134d3773a3b"
+            },
+            "inputs_after": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              },
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "3a554325372267791e7f9aef8d73dbf1295a01bbfffd7c1eb6fdc79a597e8f4f"
+              }
+            ],
+            "output_sha256": "45888f648782aedb5f2012ac9a1d0b9116f8182a74dfa3bedee9a648bd913110",
+            "mismatch_count": 0,
+            "nonfinite_count": 0,
+            "max_abs_finite_error": 0.0
+          },
+          {
+            "index": 1,
+            "called": true,
+            "findings": [],
+            "inputs": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "8c306f982fda5bc493f0d9a7ea25be7c5ea5642a6bff8a19fe21bb12d111628f"
+              },
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "9be79f5a5f7eb78cd2d4552084a45411959a8b202d79f6295c8917637e1c91d1"
+              }
+            ],
+            "out_before": {
+              "shape": [
+                32
+              ],
+              "stride": [
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "sha256": "91cbc219c51540a5b8e6e9854ea8507dea7db764a3281692fce04134d3773a3b"
+            },
+            "inputs_after": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "8c306f982fda5bc493f0d9a7ea25be7c5ea5642a6bff8a19fe21bb12d111628f"
+              },
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "9be79f5a5f7eb78cd2d4552084a45411959a8b202d79f6295c8917637e1c91d1"
+              }
+            ],
+            "output_sha256": "dec9db2038f3a28241004b499c73fec393afffd66ac3669b860d1d1865f0fa8c",
+            "mismatch_count": 0,
+            "nonfinite_count": 0,
+            "max_abs_finite_error": 0.0
+          },
+          {
+            "index": 2,
+            "called": true,
+            "findings": [],
+            "inputs": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              },
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "3a554325372267791e7f9aef8d73dbf1295a01bbfffd7c1eb6fdc79a597e8f4f"
+              }
+            ],
+            "out_before": {
+              "shape": [
+                32
+              ],
+              "stride": [
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "sha256": "91cbc219c51540a5b8e6e9854ea8507dea7db764a3281692fce04134d3773a3b"
+            },
+            "inputs_after": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              },
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "3a554325372267791e7f9aef8d73dbf1295a01bbfffd7c1eb6fdc79a597e8f4f"
+              }
+            ],
+            "output_sha256": "45888f648782aedb5f2012ac9a1d0b9116f8182a74dfa3bedee9a648bd913110",
+            "mismatch_count": 0,
+            "nonfinite_count": 0,
+            "max_abs_finite_error": 0.0
+          }
+        ],
+        "wall_ns": 3185900
+      },
+      "ended_utc": "2026-12-03T18:08:05.042291+00:00"
+    },
+    {
+      "op": "add",
+      "action": "metamorphic",
+      "started_utc": "2026-12-03T18:08:05.046176+00:00",
+      "state": "complete",
+      "charged_ns": 2732500,
+      "action_wall_ns": 2732500,
+      "charge_basis": "observed_host_wall",
+      "receipt": {
+        "fixture": "triton.add",
+        "probe": "metamorphic",
+        "status": "pass",
+        "steps": [
+          {
+            "index": 0,
+            "called": true,
+            "findings": [],
+            "inputs": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              },
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "3a554325372267791e7f9aef8d73dbf1295a01bbfffd7c1eb6fdc79a597e8f4f"
+              }
+            ],
+            "out_before": {
+              "shape": [
+                32
+              ],
+              "stride": [
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "sha256": "91cbc219c51540a5b8e6e9854ea8507dea7db764a3281692fce04134d3773a3b"
+            },
+            "inputs_after": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              },
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "3a554325372267791e7f9aef8d73dbf1295a01bbfffd7c1eb6fdc79a597e8f4f"
+              }
+            ],
+            "output_sha256": "45888f648782aedb5f2012ac9a1d0b9116f8182a74dfa3bedee9a648bd913110",
+            "mismatch_count": 0,
+            "nonfinite_count": 0,
+            "max_abs_finite_error": 0.0
+          },
+          {
+            "index": 1,
+            "called": true,
+            "findings": [],
+            "inputs": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "3a554325372267791e7f9aef8d73dbf1295a01bbfffd7c1eb6fdc79a597e8f4f"
+              },
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              }
+            ],
+            "out_before": {
+              "shape": [
+                32
+              ],
+              "stride": [
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "sha256": "91cbc219c51540a5b8e6e9854ea8507dea7db764a3281692fce04134d3773a3b"
+            },
+            "inputs_after": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "3a554325372267791e7f9aef8d73dbf1295a01bbfffd7c1eb6fdc79a597e8f4f"
+              },
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              }
+            ],
+            "output_sha256": "45888f648782aedb5f2012ac9a1d0b9116f8182a74dfa3bedee9a648bd913110",
+            "mismatch_count": 0,
+            "nonfinite_count": 0,
+            "max_abs_finite_error": 0.0
+          }
+        ],
+        "wall_ns": 2594400
+      },
+      "ended_utc": "2026-12-03T18:08:05.052410+00:00"
+    },
+    {
+      "op": "add",
+      "action": "outside_domain",
+      "started_utc": "2026-12-03T18:08:05.056335+00:00",
+      "state": "complete",
+      "charged_ns": 396800,
+      "action_wall_ns": 396800,
+      "charge_basis": "observed_host_wall",
+      "receipt": {
+        "fixture": "triton.add",
+        "probe": "outside_domain",
+        "status": "out_of_domain",
+        "steps": [
+          {
+            "index": 0,
+            "called": false,
+            "findings": [],
+            "domain_error": "expected strided float32"
+          }
+        ],
+        "wall_ns": 313600
+      },
+      "ended_utc": "2026-12-03T18:08:05.060519+00:00"
+    },
+    {
+      "op": "add",
+      "action": "measure",
+      "started_utc": "2026-12-03T18:08:05.065020+00:00",
+      "state": "complete",
+      "charged_ns": 3920287400,
+      "action_wall_ns": 3920287400,
+      "charge_basis": "observed_host_wall",
+      "receipt": {
+        "op": "add",
+        "seed": 1307,
+        "length": 4095,
+        "dtype": "float32",
+        "device": "cuda:0",
+        "repetitions": 10,
+        "batch_size": 64,
+        "warmup_launches": 8,
+        "scope": "host-issued batch throughput; not isolated launch latency or provider cost",
+        "compile_cache_state": "fresh process and empty private Triton disk cache; OS and driver caches uncontrolled",
+        "first_launch_sync_wall_ns": {
+          "triton": 109040000,
+          "eager": 8397100
+        },
+        "warmup_sync_wall_ns": {
+          "triton": 477400,
+          "eager": 146500
+        },
+        "correctness": {
+          "pre": {
+            "triton": true,
+            "eager": true
+          },
+          "post": {
+            "triton": true,
+            "eager": true
+          }
+        },
+        "samples": [
+          {
+            "repetition": 0,
+            "order": [
+              "triton",
+              "eager"
+            ],
+            "triton": {
+              "cuda_event_batch_ms": 2.6521599292755127,
+              "host_sync_batch_ns": 2685900,
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            },
+            "eager": {
+              "cuda_event_batch_ms": 0.7690240144729614,
+              "host_sync_batch_ns": 792800,
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            }
+          },
+          {
+            "repetition": 1,
+            "order": [
+              "eager",
+              "triton"
+            ],
+            "eager": {
+              "cuda_event_batch_ms": 0.8108800053596497,
+              "host_sync_batch_ns": 853300,
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            },
+            "triton": {
+              "cuda_event_batch_ms": 2.6470398902893066,
+              "host_sync_batch_ns": 2683300,
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            }
+          },
+          {
+            "repetition": 2,
+            "order": [
+              "triton",
+              "eager"
+            ],
+            "triton": {
+              "cuda_event_batch_ms": 2.713599920272827,
+              "host_sync_batch_ns": 2792400,
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            },
+            "eager": {
+              "cuda_event_batch_ms": 0.7802879810333252,
+              "host_sync_batch_ns": 806500,
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            }
+          },
+          {
+            "repetition": 3,
+            "order": [
+              "eager",
+              "triton"
+            ],
+            "eager": {
+              "cuda_event_batch_ms": 0.9091839790344238,
+              "host_sync_batch_ns": 931800,
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            },
+            "triton": {
+              "cuda_event_batch_ms": 2.6101760864257812,
+              "host_sync_batch_ns": 2655800,
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            }
+          },
+          {
+            "repetition": 4,
+            "order": [
+              "triton",
+              "eager"
+            ],
+            "triton": {
+              "cuda_event_batch_ms": 2.6245439052581787,
+              "host_sync_batch_ns": 2671000,
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            },
+            "eager": {
+              "cuda_event_batch_ms": 0.8611840009689331,
+              "host_sync_batch_ns": 886300,
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            }
+          },
+          {
+            "repetition": 5,
+            "order": [
+              "eager",
+              "triton"
+            ],
+            "eager": {
+              "cuda_event_batch_ms": 0.7988160252571106,
+              "host_sync_batch_ns": 822800,
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            },
+            "triton": {
+              "cuda_event_batch_ms": 2.599936008453369,
+              "host_sync_batch_ns": 2628700,
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            }
+          },
+          {
+            "repetition": 6,
+            "order": [
+              "triton",
+              "eager"
+            ],
+            "triton": {
+              "cuda_event_batch_ms": 2.605056047439575,
+              "host_sync_batch_ns": 2632100,
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            },
+            "eager": {
+              "cuda_event_batch_ms": 0.7413759827613831,
+              "host_sync_batch_ns": 763800,
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            }
+          },
+          {
+            "repetition": 7,
+            "order": [
+              "eager",
+              "triton"
+            ],
+            "eager": {
+              "cuda_event_batch_ms": 0.7167999744415283,
+              "host_sync_batch_ns": 738900,
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            },
+            "triton": {
+              "cuda_event_batch_ms": 2.638848066329956,
+              "host_sync_batch_ns": 2666300,
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            }
+          },
+          {
+            "repetition": 8,
+            "order": [
+              "triton",
+              "eager"
+            ],
+            "triton": {
+              "cuda_event_batch_ms": 2.614272117614746,
+              "host_sync_batch_ns": 2640600,
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            },
+            "eager": {
+              "cuda_event_batch_ms": 0.8160960078239441,
+              "host_sync_batch_ns": 838400,
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            }
+          },
+          {
+            "repetition": 9,
+            "order": [
+              "eager",
+              "triton"
+            ],
+            "eager": {
+              "cuda_event_batch_ms": 0.8335360288619995,
+              "host_sync_batch_ns": 856400,
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            },
+            "triton": {
+              "cuda_event_batch_ms": 2.605056047439575,
+              "host_sync_batch_ns": 2652700,
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            }
+          }
+        ],
+        "memory": {
+          "unit": "bytes",
+          "scope": "PyTorch live CUDA allocation on device 0 only; reset peak per timed batch; baseline includes resident preallocated inputs and outputs for both methods; excludes driver/compiler and non-PyTorch allocations",
+          "methods": {
+            "triton": {
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            },
+            "eager": {
+              "baseline_allocated_bytes": 98304,
+              "peak_allocated_bytes": 98304,
+              "peak_above_baseline_bytes": 0
+            }
+          }
+        },
+        "setup_wall_ns": 219464300,
+        "compile_lookup_wall_ns": 407137200,
+        "summary": {
+          "triton": {
+            "cuda_event_batch_ms": {
+              "median": 2.6194080114364624,
+              "mad": 0.01689600944519043,
+              "min": 2.599936008453369,
+              "max": 2.713599920272827
+            },
+            "host_sync_batch_ns": {
+              "median": 2661050.0,
+              "mad": 21350.0,
+              "min": 2628700,
+              "max": 2792400
+            }
+          },
+          "eager": {
+            "cuda_event_batch_ms": {
+              "median": 0.8048480153083801,
+              "mad": 0.03225600719451904,
+              "min": 0.7167999744415283,
+              "max": 0.9091839790344238
+            },
+            "host_sync_batch_ns": {
+              "median": 830600.0,
+              "mad": 31800.0,
+              "min": 738900,
+              "max": 931800
+            }
+          }
+        },
+        "timing_flags": [],
+        "speed_eligible": true,
+        "speedup": {
+          "cuda_event_eager_over_triton": 0.3067895661394669,
+          "host_sync_eager_over_triton": 0.31525501335027967
+        },
+        "total_verifier_wall_ns": 786637800
+      },
+      "ended_utc": "2026-12-03T18:08:08.989203+00:00"
+    },
+    {
+      "op": "relu",
+      "action": "baseline",
+      "started_utc": "2026-12-03T18:08:08.995605+00:00",
+      "state": "complete",
+      "charged_ns": 13830700,
+      "action_wall_ns": 13830700,
+      "charge_basis": "observed_host_wall",
+      "receipt": {
+        "fixture": "triton.relu",
+        "probe": "baseline",
+        "status": "pass",
+        "steps": [
+          {
+            "index": 0,
+            "called": true,
+            "findings": [],
+            "inputs": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              }
+            ],
+            "out_before": {
+              "shape": [
+                32
+              ],
+              "stride": [
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "sha256": "91cbc219c51540a5b8e6e9854ea8507dea7db764a3281692fce04134d3773a3b"
+            },
+            "inputs_after": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              }
+            ],
+            "output_sha256": "ca705c75552ba6fc012c2140ff49b2e164c94ac7e4ea587279515137849a0c00",
+            "mismatch_count": 0,
+            "nonfinite_count": 0,
+            "max_abs_finite_error": 0.0
+          }
+        ],
+        "wall_ns": 13705200
+      },
+      "ended_utc": "2026-12-03T18:08:09.014507+00:00"
+    },
+    {
+      "op": "relu",
+      "action": "tail",
+      "started_utc": "2026-12-03T18:08:09.019287+00:00",
+      "state": "complete",
+      "charged_ns": 12190900,
+      "action_wall_ns": 12190900,
+      "charge_basis": "observed_host_wall",
+      "receipt": {
+        "fixture": "triton.relu",
+        "probe": "tail",
+        "status": "pass",
+        "steps": [
+          {
+            "index": 0,
+            "called": true,
+            "findings": [],
+            "inputs": [
+              {
+                "shape": [
+                  35
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "68d23b4aafc679102f5e04a689d115552b544dd52a1bbc2306283d8e5de40252"
+              }
+            ],
+            "out_before": {
+              "shape": [
+                35
+              ],
+              "stride": [
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "sha256": "7d9d9899315d52a0bc8f68b49aae23a6dec303ad0112aa006b4422959b17fea3"
+            },
+            "inputs_after": [
+              {
+                "shape": [
+                  35
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "68d23b4aafc679102f5e04a689d115552b544dd52a1bbc2306283d8e5de40252"
+              }
+            ],
+            "output_sha256": "490ad87a415ace50975c20360cce525a52109f2ae3117483d91a8f44c54874ab",
+            "mismatch_count": 0,
+            "nonfinite_count": 0,
+            "max_abs_finite_error": 0.0
+          },
+          {
+            "index": 1,
+            "called": true,
+            "findings": [],
+            "inputs": [
+              {
+                "shape": [
+                  35
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "68d23b4aafc679102f5e04a689d115552b544dd52a1bbc2306283d8e5de40252"
+              }
+            ],
+            "out_before": {
+              "shape": [
+                35
+              ],
+              "stride": [
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "sha256": "747f35a0205acfaf2289a4d1df3969235b726df11a3b9f355fa61affd044d361"
+            },
+            "inputs_after": [
+              {
+                "shape": [
+                  35
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "68d23b4aafc679102f5e04a689d115552b544dd52a1bbc2306283d8e5de40252"
+              }
+            ],
+            "output_sha256": "490ad87a415ace50975c20360cce525a52109f2ae3117483d91a8f44c54874ab",
+            "mismatch_count": 0,
+            "nonfinite_count": 0,
+            "max_abs_finite_error": 0.0
+          }
+        ],
+        "wall_ns": 12059000
+      },
+      "ended_utc": "2026-12-03T18:08:09.036167+00:00"
+    },
+    {
+      "op": "relu",
+      "action": "layout",
+      "started_utc": "2026-12-03T18:08:09.040950+00:00",
+      "state": "complete",
+      "charged_ns": 11476600,
+      "action_wall_ns": 11476600,
+      "charge_basis": "observed_host_wall",
+      "receipt": {
+        "fixture": "triton.relu",
+        "probe": "layout",
+        "status": "pass",
+        "steps": [
+          {
+            "index": 0,
+            "called": true,
+            "findings": [],
+            "inputs": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  3
+                ],
+                "offset": 2,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              }
+            ],
+            "out_before": {
+              "shape": [
+                32
+              ],
+              "stride": [
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "sha256": "91cbc219c51540a5b8e6e9854ea8507dea7db764a3281692fce04134d3773a3b"
+            },
+            "inputs_after": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  3
+                ],
+                "offset": 2,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              }
+            ],
+            "output_sha256": "ca705c75552ba6fc012c2140ff49b2e164c94ac7e4ea587279515137849a0c00",
+            "mismatch_count": 0,
+            "nonfinite_count": 0,
+            "max_abs_finite_error": 0.0
+          }
+        ],
+        "wall_ns": 11337300
+      },
+      "ended_utc": "2026-12-03T18:08:09.058118+00:00"
+    },
+    {
+      "op": "relu",
+      "action": "state",
+      "started_utc": "2026-12-03T18:08:09.063376+00:00",
+      "state": "complete",
+      "charged_ns": 2701900,
+      "action_wall_ns": 2701900,
+      "charge_basis": "observed_host_wall",
+      "receipt": {
+        "fixture": "triton.relu",
+        "probe": "state",
+        "status": "pass",
+        "steps": [
+          {
+            "index": 0,
+            "called": true,
+            "findings": [],
+            "inputs": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              }
+            ],
+            "out_before": {
+              "shape": [
+                32
+              ],
+              "stride": [
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "sha256": "91cbc219c51540a5b8e6e9854ea8507dea7db764a3281692fce04134d3773a3b"
+            },
+            "inputs_after": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              }
+            ],
+            "output_sha256": "ca705c75552ba6fc012c2140ff49b2e164c94ac7e4ea587279515137849a0c00",
+            "mismatch_count": 0,
+            "nonfinite_count": 0,
+            "max_abs_finite_error": 0.0
+          },
+          {
+            "index": 1,
+            "called": true,
+            "findings": [],
+            "inputs": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "8c306f982fda5bc493f0d9a7ea25be7c5ea5642a6bff8a19fe21bb12d111628f"
+              }
+            ],
+            "out_before": {
+              "shape": [
+                32
+              ],
+              "stride": [
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "sha256": "91cbc219c51540a5b8e6e9854ea8507dea7db764a3281692fce04134d3773a3b"
+            },
+            "inputs_after": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "8c306f982fda5bc493f0d9a7ea25be7c5ea5642a6bff8a19fe21bb12d111628f"
+              }
+            ],
+            "output_sha256": "de731c61751d662f2612254e7f1290a5f17db3ba6500390095fe60789340d6c8",
+            "mismatch_count": 0,
+            "nonfinite_count": 0,
+            "max_abs_finite_error": 0.0
+          },
+          {
+            "index": 2,
+            "called": true,
+            "findings": [],
+            "inputs": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              }
+            ],
+            "out_before": {
+              "shape": [
+                32
+              ],
+              "stride": [
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "sha256": "91cbc219c51540a5b8e6e9854ea8507dea7db764a3281692fce04134d3773a3b"
+            },
+            "inputs_after": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              }
+            ],
+            "output_sha256": "ca705c75552ba6fc012c2140ff49b2e164c94ac7e4ea587279515137849a0c00",
+            "mismatch_count": 0,
+            "nonfinite_count": 0,
+            "max_abs_finite_error": 0.0
+          }
+        ],
+        "wall_ns": 2548500
+      },
+      "ended_utc": "2026-12-03T18:08:09.071074+00:00"
+    },
+    {
+      "op": "relu",
+      "action": "metamorphic",
+      "started_utc": "2026-12-03T18:08:09.076428+00:00",
+      "state": "complete",
+      "charged_ns": 2317700,
+      "action_wall_ns": 2317700,
+      "charge_basis": "observed_host_wall",
+      "receipt": {
+        "fixture": "triton.relu",
+        "probe": "metamorphic",
+        "status": "pass",
+        "steps": [
+          {
+            "index": 0,
+            "called": true,
+            "findings": [],
+            "inputs": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              }
+            ],
+            "out_before": {
+              "shape": [
+                32
+              ],
+              "stride": [
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "sha256": "91cbc219c51540a5b8e6e9854ea8507dea7db764a3281692fce04134d3773a3b"
+            },
+            "inputs_after": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "0b45937c867f44375cac1ffaf95ff2145fff53570b32f33287d30947bf0c2fb2"
+              }
+            ],
+            "output_sha256": "ca705c75552ba6fc012c2140ff49b2e164c94ac7e4ea587279515137849a0c00",
+            "mismatch_count": 0,
+            "nonfinite_count": 0,
+            "max_abs_finite_error": 0.0
+          },
+          {
+            "index": 1,
+            "called": true,
+            "findings": [],
+            "inputs": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "ca705c75552ba6fc012c2140ff49b2e164c94ac7e4ea587279515137849a0c00"
+              }
+            ],
+            "out_before": {
+              "shape": [
+                32
+              ],
+              "stride": [
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0",
+              "sha256": "91cbc219c51540a5b8e6e9854ea8507dea7db764a3281692fce04134d3773a3b"
+            },
+            "inputs_after": [
+              {
+                "shape": [
+                  32
+                ],
+                "stride": [
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0",
+                "sha256": "ca705c75552ba6fc012c2140ff49b2e164c94ac7e4ea587279515137849a0c00"
+              }
+            ],
+            "output_sha256": "ca705c75552ba6fc012c2140ff49b2e164c94ac7e4ea587279515137849a0c00",
+            "mismatch_count": 0,
+            "nonfinite_count": 0,
+            "max_abs_finite_error": 0.0
+          }
+        ],
+        "wall_ns": 2194100
+      },
+      "ended_utc": "2026-12-03T18:08:09.084231+00:00"
+    },
+    {
+      "op": "relu",
+      "action": "outside_domain",
+      "started_utc": "2026-12-03T18:08:09.090472+00:00",
+      "state": "complete",
+      "charged_ns": 344600,
+      "action_wall_ns": 344600,
+      "charge_basis": "observed_host_wall",
+      "receipt": {
+        "fixture": "triton.relu",
+        "probe": "outside_domain",
+        "status": "out_of_domain",
+        "steps": [
+          {
+            "index": 0,
+            "called": false,
+            "findings": [],
+            "domain_error": "expected strided float32"
+          }
+        ],
+        "wall_ns": 236800
+      },
+      "ended_utc": "2026-12-03T18:08:09.096451+00:00"
+    },
+    {
+      "op": "relu",
+      "action": "measure",
+      "started_utc": "2026-12-03T18:08:09.103213+00:00",
+      "state": "complete",
+      "charged_ns": 3769940200,
+      "action_wall_ns": 3769940200,
+      "charge_basis": "observed_host_wall",
+      "receipt": {
+        "op": "relu",
+        "seed": 1307,
+        "length": 4095,
+        "dtype": "float32",
+        "device": "cuda:0",
+        "repetitions": 10,
+        "batch_size": 64,
+        "warmup_launches": 8,
+        "scope": "host-issued batch throughput; not isolated launch latency or provider cost",
+        "compile_cache_state": "fresh process and empty private Triton disk cache; OS and driver caches uncontrolled",
+        "first_launch_sync_wall_ns": {
+          "triton": 108394100,
+          "eager": 16017400
+        },
+        "warmup_sync_wall_ns": {
+          "triton": 442000,
+          "eager": 121300
+        },
+        "correctness": {
+          "pre": {
+            "triton": true,
+            "eager": true
+          },
+          "post": {
+            "triton": true,
+            "eager": true
+          }
+        },
+        "samples": [
+          {
+            "repetition": 0,
+            "order": [
+              "triton",
+              "eager"
+            ],
+            "triton": {
+              "cuda_event_batch_ms": 2.466815948486328,
+              "host_sync_batch_ns": 2506000,
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            },
+            "eager": {
+              "cuda_event_batch_ms": 1.0383360385894775,
+              "host_sync_batch_ns": 1063700,
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            }
+          },
+          {
+            "repetition": 1,
+            "order": [
+              "eager",
+              "triton"
+            ],
+            "eager": {
+              "cuda_event_batch_ms": 0.9819520115852356,
+              "host_sync_batch_ns": 1037100,
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            },
+            "triton": {
+              "cuda_event_batch_ms": 2.3603200912475586,
+              "host_sync_batch_ns": 2390600,
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            }
+          },
+          {
+            "repetition": 2,
+            "order": [
+              "triton",
+              "eager"
+            ],
+            "triton": {
+              "cuda_event_batch_ms": 2.3653440475463867,
+              "host_sync_batch_ns": 2390800,
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            },
+            "eager": {
+              "cuda_event_batch_ms": 1.0280959606170654,
+              "host_sync_batch_ns": 1057000,
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            }
+          },
+          {
+            "repetition": 3,
+            "order": [
+              "eager",
+              "triton"
+            ],
+            "eager": {
+              "cuda_event_batch_ms": 0.8550400137901306,
+              "host_sync_batch_ns": 878600,
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            },
+            "triton": {
+              "cuda_event_batch_ms": 2.378783941268921,
+              "host_sync_batch_ns": 2406300,
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            }
+          },
+          {
+            "repetition": 4,
+            "order": [
+              "triton",
+              "eager"
+            ],
+            "triton": {
+              "cuda_event_batch_ms": 2.3787519931793213,
+              "host_sync_batch_ns": 2406400,
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            },
+            "eager": {
+              "cuda_event_batch_ms": 0.9175040125846863,
+              "host_sync_batch_ns": 941400,
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            }
+          },
+          {
+            "repetition": 5,
+            "order": [
+              "eager",
+              "triton"
+            ],
+            "eager": {
+              "cuda_event_batch_ms": 0.894976019859314,
+              "host_sync_batch_ns": 918500,
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            },
+            "triton": {
+              "cuda_event_batch_ms": 2.371583938598633,
+              "host_sync_batch_ns": 2398500,
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            }
+          },
+          {
+            "repetition": 6,
+            "order": [
+              "triton",
+              "eager"
+            ],
+            "triton": {
+              "cuda_event_batch_ms": 2.3695359230041504,
+              "host_sync_batch_ns": 2400100,
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            },
+            "eager": {
+              "cuda_event_batch_ms": 0.9963520169258118,
+              "host_sync_batch_ns": 1013600,
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            }
+          },
+          {
+            "repetition": 7,
+            "order": [
+              "eager",
+              "triton"
+            ],
+            "eager": {
+              "cuda_event_batch_ms": 0.8837440013885498,
+              "host_sync_batch_ns": 906900,
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            },
+            "triton": {
+              "cuda_event_batch_ms": 2.403264045715332,
+              "host_sync_batch_ns": 2428900,
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            }
+          },
+          {
+            "repetition": 8,
+            "order": [
+              "triton",
+              "eager"
+            ],
+            "triton": {
+              "cuda_event_batch_ms": 2.3746559619903564,
+              "host_sync_batch_ns": 2409500,
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            },
+            "eager": {
+              "cuda_event_batch_ms": 0.8724480271339417,
+              "host_sync_batch_ns": 897100,
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            }
+          },
+          {
+            "repetition": 9,
+            "order": [
+              "eager",
+              "triton"
+            ],
+            "eager": {
+              "cuda_event_batch_ms": 0.8500800132751465,
+              "host_sync_batch_ns": 873900,
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            },
+            "triton": {
+              "cuda_event_batch_ms": 2.3664638996124268,
+              "host_sync_batch_ns": 2394900,
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            }
+          }
+        ],
+        "memory": {
+          "unit": "bytes",
+          "scope": "PyTorch live CUDA allocation on device 0 only; reset peak per timed batch; baseline includes resident preallocated inputs and outputs for both methods; excludes driver/compiler and non-PyTorch allocations",
+          "methods": {
+            "triton": {
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            },
+            "eager": {
+              "baseline_allocated_bytes": 65536,
+              "peak_allocated_bytes": 65536,
+              "peak_above_baseline_bytes": 0
+            }
+          }
+        },
+        "setup_wall_ns": 182754600,
+        "compile_lookup_wall_ns": 412950400,
+        "summary": {
+          "triton": {
+            "cuda_event_batch_ms": {
+              "median": 2.3731199502944946,
+              "mad": 0.00616002082824707,
+              "min": 2.3603200912475586,
+              "max": 2.466815948486328
+            },
+            "host_sync_batch_ns": {
+              "median": 2403200.0,
+              "mad": 7300.0,
+              "min": 2390600,
+              "max": 2506000
+            }
+          },
+          "eager": {
+            "cuda_event_batch_ms": {
+              "median": 0.9062400162220001,
+              "mad": 0.05368000268936157,
+              "min": 0.8500800132751465,
+              "max": 1.0383360385894775
+            },
+            "host_sync_batch_ns": {
+              "median": 929950.0,
+              "mad": 53700.0,
+              "min": 873900,
+              "max": 1063700
+            }
+          }
+        },
+        "timing_flags": [],
+        "speed_eligible": true,
+        "speedup": {
+          "cuda_event_eager_over_triton": 0.38154147234110214,
+          "host_sync_eager_over_triton": 0.387077228772748
+        },
+        "total_verifier_wall_ns": 761194100
+      },
+      "ended_utc": "2026-12-03T18:08:12.878908+00:00"
+    }
+  ]
+}

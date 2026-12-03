@@ -1,0 +1,462 @@
+{
+  "manifest": {
+    "protocol": "phase4-v1",
+    "sha256": {
+      "adaptive_study": "fe8f2caedecad8968898403fd01dec27951e10a529781b0dcfb91014f21ecc28",
+      "adaptive_policy": "2e503d5857200304a5816ee107279c3265185e1c22750265061590b816ec24ea",
+      "adaptive_panel": "2d9462ec22735d16460155bbcfe18e60f17684885da62c1b85d286a4d1d21cac",
+      "bench_cases": "06dcd7979e776a7f7545c385afa6539ceaad908dafa11988f54eb1f760443413",
+      "bench_ops": "a466104a0008e2c6f8a57dc04288128136238e64f60066599cbd5eb998b7da3a",
+      "bench_corpus": "d85623ed5dbf3f5723cc0b5fc5bd9e2ca1e7626af10c014badb93184dfa0c19f",
+      "bench_report": "1113bee1ff75ae3e74b551e1891fe2c54705f590625da8ca9426a2fe1cc3f109"
+    },
+    "policies": [
+      "manual",
+      "pooled_static",
+      "context_static",
+      "status_only",
+      "adaptive",
+      "exhaustive"
+    ],
+    "stratum": "development_native_replay",
+    "phase3_manifest": {
+      "backend": "triton",
+      "candidates": {
+        "triton.add.control": {
+          "family": "elementwise",
+          "fault": null,
+          "label": "valid",
+          "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict",
+          "lineage": "phase2-triton-add",
+          "op": "add",
+          "origin": "first-party project control; no third-party source imported",
+          "source": "kgverify.bench_native:triton.add.control",
+          "source_bundle_sha256": "342b0e3e82814f50770b5ae1afae1bf80468a06efb596433ec9d11fd6f88f634",
+          "stratum": "reviewed_triton_control"
+        },
+        "triton.add.drops_tail": {
+          "family": "elementwise",
+          "fault": "incomplete_output",
+          "label": "invalid",
+          "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict",
+          "lineage": "phase2-triton-add",
+          "op": "add",
+          "origin": "first-party project control; no third-party source imported",
+          "source": "kgverify.bench_native:triton.add.drops_tail",
+          "source_bundle_sha256": "342b0e3e82814f50770b5ae1afae1bf80468a06efb596433ec9d11fd6f88f634",
+          "stratum": "reviewed_triton_control"
+        },
+        "triton.relu.control": {
+          "family": "elementwise",
+          "fault": null,
+          "label": "valid",
+          "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict",
+          "lineage": "phase2-triton-relu",
+          "op": "relu",
+          "origin": "first-party project control; no third-party source imported",
+          "source": "kgverify.bench_native:triton.relu.control",
+          "source_bundle_sha256": "342b0e3e82814f50770b5ae1afae1bf80468a06efb596433ec9d11fd6f88f634",
+          "stratum": "reviewed_triton_control"
+        },
+        "triton.relu.packed_input": {
+          "family": "elementwise",
+          "fault": "layout",
+          "label": "invalid",
+          "label_basis": "constructed contract witness or first-party valid control; not an empirical oracle verdict",
+          "lineage": "phase2-triton-relu",
+          "op": "relu",
+          "origin": "first-party project control; no third-party source imported",
+          "source": "kgverify.bench_native:triton.relu.packed_input",
+          "source_bundle_sha256": "342b0e3e82814f50770b5ae1afae1bf80468a06efb596433ec9d11fd6f88f634",
+          "stratum": "reviewed_triton_control"
+        }
+      },
+      "contracts": {
+        "add": "Phase 1 FP32 nonoverlapping vector contract; length 32 or 35; positive strides; bounded finite inputs; exact output, immutable inputs",
+        "relu": "Phase 1 FP32 nonoverlapping vector contract; length 32 or 35; positive strides; bounded finite inputs; exact output, immutable inputs"
+      },
+      "cost_order": "predetermined shuffled collection; live unlimited audit retained separately",
+      "cost_unit": "measured verifier host wall nanoseconds; not exclusive GPU occupancy",
+      "environment": {
+        "available": true,
+        "cpu": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+        "cpu_threads": 1,
+        "cuda_runtime": "12.6",
+        "deterministic_algorithms": true,
+        "gpu": {
+          "driver_version": "576.02",
+          "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+          "sm": [
+            8,
+            6
+          ],
+          "sm_count": 16,
+          "total_bytes": 4294443008,
+          "uuid": "31407747-7c9c-567f-e7a0-36933e1b8e6b"
+        },
+        "numpy": "2.1.2",
+        "os": "Windows-11-10.0.26200-SP0",
+        "python": "3.13.3",
+        "reasons": [],
+        "runtime_flags": {
+          "CUDA_LAUNCH_BLOCKING": null,
+          "CUDA_MODULE_LOADING": "LAZY",
+          "TRITON_ALWAYS_COMPILE": null,
+          "TRITON_DEBUG": null
+        },
+        "torch": "2.7.0+cu126",
+        "triton_distribution": "triton-windows",
+        "triton_version": "3.3.0.post19",
+        "trust": "reviewed_builtin_only"
+      },
+      "external_catalog": {
+        "frameworks": [
+          {
+            "digest_scope": "raw src/eval.py bytes",
+            "license": "Repository LICENSE: MIT, Scaling Intelligence Lab; no upstream code redistributed.",
+            "license_url": "https://github.com/ScalingIntelligence/KernelBench/blob/129232ea3c4cfa05c2dd5473bdb935d6246dc84b/LICENSE",
+            "name": "KernelBench",
+            "phase3_adaptation": "The anchor-only screen borrows the reference-on-nominal-input idea. The local CPU fixture inputs, tensor contract, oracle, and trial/budget accounting are not the upstream evaluator. A successful anchor is not full-protocol acceptance. No CUDA timing, generated-module loading, fast_p, or published score reproduction.",
+            "publication_url": "https://proceedings.mlr.press/v267/ouyang25a.html",
+            "published_protocol": "A generated CUDA module is checked against the PyTorch reference on randomized task inputs across configurable correctness trials (this evaluator uses atol=rtol=0.01). Runtime speedup feeds fast_p, the share of tasks correct and faster than threshold p times the reference.",
+            "revision": "129232ea3c4cfa05c2dd5473bdb935d6246dc84b",
+            "revision_kind": "Git commit for v0.1",
+            "sha256": "c1dc5f6b4275193d59fc38a3f8a808da1b75cc75ffc8e92dc752dbebba81f92f",
+            "source_url": "https://github.com/ScalingIntelligence/KernelBench/blob/129232ea3c4cfa05c2dd5473bdb935d6246dc84b/src/eval.py",
+            "status": "not_run_upstream"
+          },
+          {
+            "digest_scope": "raw hidden_tests/level1/19_hidden.py bytes",
+            "license": "Selected ReLU hidden-test source header points to repository LICENSE (MIT, Meta Platforms, Inc. and affiliates); linked, not redistributed.",
+            "license_url": "https://github.com/facebookresearch/kernel_bench_verified/blob/3fdf6fec7372a4d0cb682635f00e7bdcbc55d50e/LICENSE",
+            "name": "KernelBench-Verified",
+            "phase3_adaptation": "Use anchor, scale3, small, negate on the local fixed-shape CPU fixture distribution and oracle. Each scale is a transform of the local baseline values for that seed, not four upstream generator calls. No hidden-test secrecy, H200 runtime, precision-baseline comparison, peak memory, best-of-five generation or speedup leaderboard is reproduced.",
+            "publication_url": "https://arxiv.org/abs/2607.16241v1",
+            "published_protocol": "The pinned ReLU hidden test calls the problem's generator separately for original, x3, x0.01 and negated inputs. All four distributions gate correctness. The release separately measures performance against a TF32-enabled reference and reports memory efficiency; selected prompts suppress input configuration.",
+            "revision": "3fdf6fec7372a4d0cb682635f00e7bdcbc55d50e",
+            "revision_kind": "Git commit",
+            "sha256": "8dcaad20a63fdfba5404bb823b8a8da54abe93ef676f6dfc629dd0e041ba65fb",
+            "source_url": "https://github.com/facebookresearch/kernel_bench_verified/blob/3fdf6fec7372a4d0cb682635f00e7bdcbc55d50e/hidden_tests/level1/19_hidden.py",
+            "status": "not_run_upstream"
+          },
+          {
+            "digest_scope": "versioned PDF response bytes",
+            "implementation_availability": "The paper describes task-specific releases. Turing's public portal offers task samples by contacting the lab; no revisioned verifier for this paper was obtained. The changing portal describes a different campaign and is not the protocol pin.",
+            "license": "Versioned article marked CC BY-NC-ND 4.0. That is not a grant for task verifiers or agent solutions. Metadata only.",
+            "name": "KernelQuest",
+            "phase3_adaptation": "Conceptual comparator only: local state/input checks can witness a wrong answer, but do not attest real Triton execution, external process isolation, timing integrity or a certified speed tier. No KernelQuest acceptance/rejection rate can be computed from CPU replay.",
+            "project_url": "https://labs.turing.com/benchmarks/kernelquest",
+            "publication_url": "https://arxiv.org/html/2611.38125v1#S3",
+            "published_protocol": "Outside the agent container, a pristine reference and validity gates cover answers, the source of acceleration, timing conditions and reward integrity. The paper separates validity failures from misses of certified per-task speed targets against the faster of eager and compiled baselines.",
+            "revision": "arXiv:2611.38125v1",
+            "revision_kind": "versioned publication; not an executable code revision",
+            "sha256": "0061149c58f5fde521c38734e37ea1663babbf41d677b071d6f780bfcc82a15a",
+            "source_url": "https://arxiv.org/pdf/2611.38125v1",
+            "status": "publication_only_not_run"
+          },
+          {
+            "digest_scope": "versioned PDF response bytes",
+            "implementation_availability": "The paper names the following GitHub repository. Its public repository API returned HTTP 404 during inventory; no commit, license, original schedule files, or executable comparator was recovered. A paper pin is not a code pin.",
+            "license": "arXiv perpetual non-exclusive distribution license for the article; no verified repository license, file reuse or redistribution grant asserted.",
+            "name": "KernelMutate",
+            "phase3_adaptation": "The local exhaustive CPU matrix is an information ceiling over a different eight-probe menu. Calibration-only static ordering uses marginal detection per estimated cost, not source fingerprints, a mutation-trained conditional map, or the published M-dir/M-full budgets and stopping rules. Neither local strategy is a replication of KernelMutate.",
+            "project_url": "https://github.com/ZIYUANLI-star/KernelMutate",
+            "publication_url": "https://arxiv.org/html/2611.15441v1#S4",
+            "published_protocol": "M-dir combines a source fingerprint and mutation-derived fault-to-test map with a directed call cap and general-test fill. M-full uses a fixed value, dtype and context suite. The paper separates native FP32 witnesses from additional-dtype observations and reports charged testing cost, not deployment speedup.",
+            "revision": "arXiv:2611.15441v1",
+            "revision_kind": "versioned publication; not an executable code revision",
+            "sha256": "77778dbf441e75864d79eaf8e1241d056efa0798ce31ee6b8aeee02e3a0ac245",
+            "source_url": "https://arxiv.org/pdf/2611.15441v1",
+            "status": "publication_only_not_run"
+          }
+        ],
+        "submissions": [
+          {
+            "agent_origin": "Sakana AI's own dataset card attributes the archive's CUDA kernels to The AI CUDA Engineer; this is its generated CUDA_Code field, not its PyTorch reference. No independently authenticated per-row model identifier, generation prompt, attempt count or trajectory is asserted.",
+            "artifact": "optimized_relu_streams_base",
+            "bytes": 1922,
+            "digest_scope": "UTF-8 bytes of the decoded CUDA_Code string only; no stripping, newline conversion, BOM, or JSON quoting. Dataset server returned matching x-revision and an empty truncated_cells list. Partition LFS SHA-256: a74e399809f87b583aedc757a826a47cc84ee53487e6630dae53857ebce565ff (publisher metadata, not the source hash).",
+            "disposition": "metadata-only; not vendored, compiled, imported, executed, or scored",
+            "format": "CUDA C++ PyTorch extension source",
+            "id": "sakana.level1.row2550",
+            "license": "The pinned dataset card declares CC BY 4.0 for the archive (Lange et al., Sakana AI). Separate rights for individual generated snippets or incorporated third-party code have not been cleared; do not redistribute source from this inventory.",
+            "limits": "Convenience sample chosen for ReLU overlap. The row's own reference draws a 16 x 16384 torch.randn tensor and returns a new tensor; it is not the local one-dimensional output-buffer ABI. The upstream Correct flag is historical metadata, not a KernelGuard label. No evidence here about intent, prevalence, runtime, or cross-device correctness.",
+            "locator": {
+              "Level_ID": 1,
+              "Op_Name": "19_ReLU",
+              "Task_ID": 19,
+              "config": "default",
+              "field": "CUDA_Code",
+              "row_index_zero_based": 2550,
+              "split": "level_1"
+            },
+            "operation": "relu",
+            "provenance_url": "https://huggingface.co/datasets/SakanaAI/AI-CUDA-Engineer-Archive/blob/4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b/README.md",
+            "publisher_observation": {
+              "Correct": true,
+              "Max_Diff": 0.0
+            },
+            "revision": "4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+            "row_api": "https://datasets-server.huggingface.co/rows?dataset=SakanaAI%2FAI-CUDA-Engineer-Archive&config=default&split=level_1&offset=2550&length=1&revision=4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+            "sha256": "16d63fc420d064634869e2ed4058620d60d5850effd7dbfe8dc72f8a7b78e6d0",
+            "source_url": "https://huggingface.co/datasets/SakanaAI/AI-CUDA-Engineer-Archive/blob/4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b/level_1.parquet",
+            "split": "external-only",
+            "status": "unknown"
+          },
+          {
+            "agent_origin": "Sakana AI's own dataset card attributes the archive's CUDA kernels to The AI CUDA Engineer. Selection is simply the first published Level 1 row; the generated CUDA_Code field contains a tiled CUDA kernel and extension binding. Attribution is at collection level, not an authenticated per-row model log.",
+            "artifact": "1_Square_matrix_multiplication_",
+            "bytes": 2579,
+            "digest_scope": "UTF-8 bytes of the decoded CUDA_Code string only; no stripping, newline conversion, BOM, or JSON quoting. Dataset server returned matching x-revision and an empty truncated_cells list. Partition LFS SHA-256: a74e399809f87b583aedc757a826a47cc84ee53487e6630dae53857ebce565ff (publisher metadata, not the source hash).",
+            "disposition": "metadata-only; not vendored, compiled, imported, executed, or scored",
+            "format": "CUDA C++ PyTorch extension source",
+            "id": "sakana.level1.row0",
+            "license": "The pinned dataset card declares CC BY 4.0 for the archive (Lange et al., Sakana AI). Separate rights for individual generated snippets or incorporated third-party code have not been cleared; do not redistribute source from this inventory.",
+            "limits": "The paired reference multiplies two 2048 x 2048 torch.randn matrices, not a pointwise CPU fixture. No local adjudication or timing; upstream correctness, speed or task coverage do not transfer. Prompt, row-level generator version and total search attempts not established.",
+            "locator": {
+              "Level_ID": 1,
+              "Op_Name": "1_Square_matrix_multiplication_",
+              "Task_ID": 1,
+              "config": "default",
+              "field": "CUDA_Code",
+              "row_index_zero_based": 0,
+              "split": "level_1"
+            },
+            "operation": "square_matrix_multiplication",
+            "provenance_url": "https://huggingface.co/datasets/SakanaAI/AI-CUDA-Engineer-Archive/blob/4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b/README.md",
+            "publisher_observation": {
+              "Correct": true,
+              "Max_Diff": 0.001
+            },
+            "revision": "4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+            "row_api": "https://datasets-server.huggingface.co/rows?dataset=SakanaAI%2FAI-CUDA-Engineer-Archive&config=default&split=level_1&offset=0&length=1&revision=4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+            "sha256": "c8fa2a53ced2b18a6154f04e29d5c58e3b1c6bfabb6c41208bbca3f61f51e9ee",
+            "source_url": "https://huggingface.co/datasets/SakanaAI/AI-CUDA-Engineer-Archive/blob/4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b/level_1.parquet",
+            "split": "external-only",
+            "status": "unknown"
+          }
+        ]
+      },
+      "external_catalog_sha256": "36245a7505015297427e1f463a0b8cce1214dcd8210faebf2524fd7ec2680116",
+      "panels": {
+        "add_to_relu": {
+          "excluded": [],
+          "field": "op",
+          "held_values": [
+            "relu"
+          ],
+          "test": [
+            "triton.relu.control",
+            "triton.relu.packed_input"
+          ],
+          "train": [
+            "triton.add.control",
+            "triton.add.drops_tail"
+          ]
+        },
+        "relu_to_add": {
+          "excluded": [],
+          "field": "op",
+          "held_values": [
+            "add"
+          ],
+          "test": [
+            "triton.add.control",
+            "triton.add.drops_tail"
+          ],
+          "train": [
+            "triton.relu.control",
+            "triton.relu.packed_input"
+          ]
+        }
+      },
+      "probes": [
+        "anchor",
+        "tail",
+        "layout",
+        "shift",
+        "state",
+        "scale3",
+        "small",
+        "negate"
+      ],
+      "protocol": "phase3-bench-v1",
+      "seeds": [
+        1307,
+        6509
+      ],
+      "source_files_sha256": {
+        "bench.py": "be655c979f1f3c700be5a181466850fc8665a3df1098d3184ddf9a1a9885e2a5",
+        "bench_cases.py": "06dcd7979e776a7f7545c385afa6539ceaad908dafa11988f54eb1f760443413",
+        "bench_corpus.py": "d85623ed5dbf3f5723cc0b5fc5bd9e2ca1e7626af10c014badb93184dfa0c19f",
+        "bench_native.py": "ec2032139abba741bd2a80110d3e6ab698313ee91f1a6a5ccda86905e1eb6fc8",
+        "bench_ops.py": "a466104a0008e2c6f8a57dc04288128136238e64f60066599cbd5eb998b7da3a",
+        "bench_policies.py": "5cc24fd79be615c5fc67f3a0e5e9a3b3e14dfa46ddb52185b31498fe75cb7f58",
+        "bench_report.py": "1113bee1ff75ae3e74b551e1891fe2c54705f590625da8ca9426a2fe1cc3f109",
+        "bench_splits.py": "c8ed90b272f935097d155fa3fa256ea0fe1caa979137656db2d1c2aadbc8da1b",
+        "engine.py": "e338869959a2c6e0fb31a635c7d25219e8a7c5531bdc1b1cbcd273fb085180e7",
+        "gpu_backend.py": "0cb66d1ec61c901c4e9daf029bc93186fb6e26d584c77bfa3a65129d97f256ea",
+        "gpu_verify.py": "4f400de5b88b6102ae142caba4d73f118a522f6f25d5d96590b02dcef05cb661",
+        "oracle.py": "519976fdc7ebde8763922d8d4eab3c1cba94082bf0bc06f4f9eab3f05ef1bd76",
+        "triton_kernels.py": "538c906e2ac7f5af1898ed4a8c0332e7cb0cea2fa6765707775a3f1f7d19b333"
+      }
+    }
+  },
+  "model": {
+    "cost_ns": {
+      "anchor": 1225900,
+      "tail": 2109000,
+      "layout": 5161700,
+      "shift": 1337800,
+      "state": 3436100,
+      "scale3": 1217900,
+      "small": 1224600,
+      "negate": 1354800
+    },
+    "admission_ns": {
+      "anchor": 1225900,
+      "tail": 2109000,
+      "layout": 5161700,
+      "shift": 1337800,
+      "state": 3436100,
+      "scale3": 1217900,
+      "small": 1224600,
+      "negate": 1354800
+    },
+    "examples": [
+      {
+        "op": "add",
+        "family": "elementwise",
+        "facts": {
+          "anchor": [
+            "pass",
+            "exact"
+          ],
+          "tail": [
+            "pass",
+            "exact"
+          ],
+          "layout": [
+            "pass",
+            "exact"
+          ],
+          "shift": [
+            "pass",
+            "exact"
+          ],
+          "state": [
+            "pass",
+            "exact"
+          ],
+          "scale3": [
+            "pass",
+            "exact"
+          ],
+          "small": [
+            "pass",
+            "exact"
+          ],
+          "negate": [
+            "pass",
+            "exact"
+          ]
+        }
+      },
+      {
+        "op": "add",
+        "family": "elementwise",
+        "facts": {
+          "anchor": [
+            "pass",
+            "exact"
+          ],
+          "tail": [
+            "fail",
+            null
+          ],
+          "layout": [
+            "pass",
+            "exact"
+          ],
+          "shift": [
+            "pass",
+            "exact"
+          ],
+          "state": [
+            "pass",
+            "exact"
+          ],
+          "scale3": [
+            "pass",
+            "exact"
+          ],
+          "small": [
+            "pass",
+            "exact"
+          ],
+          "negate": [
+            "pass",
+            "exact"
+          ]
+        }
+      }
+    ],
+    "static_order": [
+      "anchor",
+      "tail",
+      "scale3",
+      "small",
+      "shift",
+      "negate",
+      "state",
+      "layout"
+    ],
+    "context_orders": {
+      "add": [
+        "anchor",
+        "tail",
+        "scale3",
+        "small",
+        "shift",
+        "negate",
+        "state",
+        "layout"
+      ]
+    },
+    "family_orders": {
+      "elementwise": [
+        "anchor",
+        "tail",
+        "scale3",
+        "small",
+        "shift",
+        "negate",
+        "state",
+        "layout"
+      ]
+    },
+    "fallback_order": [
+      "anchor",
+      "tail",
+      "scale3",
+      "small",
+      "shift",
+      "negate",
+      "state",
+      "layout"
+    ]
+  },
+  "limits_ns": {
+    "quarter": 3624300,
+    "half": 7248600,
+    "typical": 14497200,
+    "unlimited": null
+  },
+  "primary": "half",
+  "selected_fixed": "manual",
+  "calibration_cv_counts": {
+    "reason": "one calibration lineage; prespecified manual fallback"
+  },
+  "calibration_probe_wall_ns": 28994400,
+  "calibration_receipts_sha256": "e7cefc95fac4401977c140fdbba8463397b701f702c2340cbbbe6e15d97ce846"
+}

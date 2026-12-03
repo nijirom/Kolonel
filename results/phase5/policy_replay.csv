@@ -1,0 +1,13 @@
+op,seed,policy,decision,first_witness,observed_cases,unsupported,not_run,case_wall_ns
+relu,4181,anchor_only,screen_pass,,1,0,0,99427900
+relu,4181,fixed_early_exit,reproduced_mismatch,layout,5,0,0,132181600
+relu,4181,exhaustive,reproduced_mismatch,layout,6,0,0,134964700
+relu,9049,anchor_only,screen_pass,,1,0,0,23181700
+relu,9049,fixed_early_exit,reproduced_mismatch,layout,5,0,0,56508000
+relu,9049,exhaustive,reproduced_mismatch,layout,6,0,0,59166600
+matmul,4181,anchor_only,screen_pass,,1,0,0,1452881200
+matmul,4181,fixed_early_exit,passed_applicable_cases,,5,1,0,1897781000
+matmul,4181,exhaustive,passed_applicable_cases,,5,1,0,1897781000
+matmul,9049,anchor_only,screen_pass,,1,0,0,1224533600
+matmul,9049,fixed_early_exit,passed_applicable_cases,,5,1,0,1666678100
+matmul,9049,exhaustive,passed_applicable_cases,,5,1,0,1666678100

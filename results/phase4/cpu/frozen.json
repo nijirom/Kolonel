@@ -1,0 +1,1574 @@
+{
+  "manifest": {
+    "protocol": "phase4-v1",
+    "sha256": {
+      "adaptive_study": "fe8f2caedecad8968898403fd01dec27951e10a529781b0dcfb91014f21ecc28",
+      "adaptive_policy": "2e503d5857200304a5816ee107279c3265185e1c22750265061590b816ec24ea",
+      "adaptive_panel": "2d9462ec22735d16460155bbcfe18e60f17684885da62c1b85d286a4d1d21cac",
+      "bench_cases": "06dcd7979e776a7f7545c385afa6539ceaad908dafa11988f54eb1f760443413",
+      "bench_ops": "a466104a0008e2c6f8a57dc04288128136238e64f60066599cbd5eb998b7da3a",
+      "bench_corpus": "d85623ed5dbf3f5723cc0b5fc5bd9e2ca1e7626af10c014badb93184dfa0c19f",
+      "bench_report": "1113bee1ff75ae3e74b551e1891fe2c54705f590625da8ca9426a2fe1cc3f109"
+    },
+    "policies": [
+      "manual",
+      "pooled_static",
+      "context_static",
+      "status_only",
+      "adaptive",
+      "exhaustive"
+    ],
+    "stratum": "fresh_cpu",
+    "seeds": [
+      1307,
+      18257
+    ],
+    "environment": {
+      "torch": "2.7.0+cu126",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "cpu": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+      "python": "3.13.3",
+      "threads": 1,
+      "deterministic": true
+    },
+    "calibration": {
+      "add.valid": {
+        "op": "add",
+        "family": "elementwise",
+        "lineage": "add.eager-v1",
+        "label": "valid",
+        "fault": null
+      },
+      "add.tail": {
+        "op": "add",
+        "family": "elementwise",
+        "lineage": "add.eager-v1",
+        "label": "invalid",
+        "fault": "tail"
+      },
+      "add.stale": {
+        "op": "add",
+        "family": "elementwise",
+        "lineage": "add.eager-v1",
+        "label": "invalid",
+        "fault": "stale"
+      },
+      "relu.valid": {
+        "op": "relu",
+        "family": "elementwise",
+        "lineage": "relu.eager-v1",
+        "label": "valid",
+        "fault": null
+      },
+      "relu.layout": {
+        "op": "relu",
+        "family": "elementwise",
+        "lineage": "relu.eager-v1",
+        "label": "invalid",
+        "fault": "layout"
+      },
+      "relu.mutation": {
+        "op": "relu",
+        "family": "elementwise",
+        "lineage": "relu.eager-v1",
+        "label": "invalid",
+        "fault": "mutation"
+      },
+      "softmax.valid": {
+        "op": "softmax",
+        "family": "normalization",
+        "lineage": "softmax.eager-v1",
+        "label": "valid",
+        "fault": null
+      },
+      "softmax.range": {
+        "op": "softmax",
+        "family": "normalization",
+        "lineage": "softmax.eager-v1",
+        "label": "invalid",
+        "fault": "range"
+      },
+      "softmax.layout": {
+        "op": "softmax",
+        "family": "normalization",
+        "lineage": "softmax.eager-v1",
+        "label": "invalid",
+        "fault": "layout"
+      },
+      "rmsnorm.valid": {
+        "op": "rmsnorm",
+        "family": "normalization",
+        "lineage": "rmsnorm.eager-v1",
+        "label": "valid",
+        "fault": null
+      },
+      "rmsnorm.precision": {
+        "op": "rmsnorm",
+        "family": "normalization",
+        "lineage": "rmsnorm.eager-v1",
+        "label": "invalid",
+        "fault": "precision"
+      },
+      "rmsnorm.tail": {
+        "op": "rmsnorm",
+        "family": "normalization",
+        "lineage": "rmsnorm.eager-v1",
+        "label": "invalid",
+        "fault": "tail"
+      },
+      "layernorm.valid": {
+        "op": "layernorm",
+        "family": "normalization",
+        "lineage": "layernorm.eager-v1",
+        "label": "valid",
+        "fault": null
+      },
+      "layernorm.range": {
+        "op": "layernorm",
+        "family": "normalization",
+        "lineage": "layernorm.eager-v1",
+        "label": "invalid",
+        "fault": "range"
+      },
+      "layernorm.stale": {
+        "op": "layernorm",
+        "family": "normalization",
+        "lineage": "layernorm.eager-v1",
+        "label": "invalid",
+        "fault": "stale"
+      },
+      "matmul.valid": {
+        "op": "matmul",
+        "family": "linear",
+        "lineage": "matmul.eager-v1",
+        "label": "valid",
+        "fault": null
+      },
+      "matmul.tail": {
+        "op": "matmul",
+        "family": "linear",
+        "lineage": "matmul.eager-v1",
+        "label": "invalid",
+        "fault": "tail"
+      },
+      "matmul.layout": {
+        "op": "matmul",
+        "family": "linear",
+        "lineage": "matmul.eager-v1",
+        "label": "invalid",
+        "fault": "layout"
+      },
+      "reduction.valid": {
+        "op": "reduction",
+        "family": "reduction",
+        "lineage": "reduction.eager-v1",
+        "label": "valid",
+        "fault": null
+      },
+      "reduction.precision": {
+        "op": "reduction",
+        "family": "reduction",
+        "lineage": "reduction.eager-v1",
+        "label": "invalid",
+        "fault": "precision"
+      },
+      "reduction.stale": {
+        "op": "reduction",
+        "family": "reduction",
+        "lineage": "reduction.eager-v1",
+        "label": "invalid",
+        "fault": "stale"
+      },
+      "fused.valid": {
+        "op": "fused",
+        "family": "elementwise",
+        "lineage": "fused.eager-v1",
+        "label": "valid",
+        "fault": null
+      },
+      "fused.mutation": {
+        "op": "fused",
+        "family": "elementwise",
+        "lineage": "fused.eager-v1",
+        "label": "invalid",
+        "fault": "mutation"
+      },
+      "fused.tail": {
+        "op": "fused",
+        "family": "elementwise",
+        "lineage": "fused.eager-v1",
+        "label": "invalid",
+        "fault": "tail"
+      },
+      "attention.valid": {
+        "op": "attention",
+        "family": "attention",
+        "lineage": "attention.eager-v1",
+        "label": "valid",
+        "fault": null
+      },
+      "attention.precision": {
+        "op": "attention",
+        "family": "attention",
+        "lineage": "attention.eager-v1",
+        "label": "invalid",
+        "fault": "precision"
+      },
+      "attention.stale": {
+        "op": "attention",
+        "family": "attention",
+        "lineage": "attention.eager-v1",
+        "label": "invalid",
+        "fault": "stale"
+      }
+    },
+    "evaluation": {
+      "p4.tree.valid": {
+        "op": "reduction",
+        "family": "reduction",
+        "lineage": "p4.tree",
+        "label": "valid",
+        "fault": null
+      },
+      "p4.tree.tail": {
+        "op": "reduction",
+        "family": "reduction",
+        "lineage": "p4.tree",
+        "label": "invalid",
+        "fault": "tail"
+      },
+      "p4.tree.stale": {
+        "op": "reduction",
+        "family": "reduction",
+        "lineage": "p4.tree",
+        "label": "invalid",
+        "fault": "stale"
+      },
+      "p4.compensated.valid": {
+        "op": "reduction",
+        "family": "reduction",
+        "lineage": "p4.compensated",
+        "label": "valid",
+        "fault": null
+      },
+      "p4.compensated.layout": {
+        "op": "reduction",
+        "family": "reduction",
+        "lineage": "p4.compensated",
+        "label": "invalid",
+        "fault": "layout"
+      },
+      "p4.compensated.precision": {
+        "op": "reduction",
+        "family": "reduction",
+        "lineage": "p4.compensated",
+        "label": "invalid",
+        "fault": "precision"
+      },
+      "p4.outer.valid": {
+        "op": "matmul",
+        "family": "linear",
+        "lineage": "p4.outer",
+        "label": "valid",
+        "fault": null
+      },
+      "p4.outer.tail": {
+        "op": "matmul",
+        "family": "linear",
+        "lineage": "p4.outer",
+        "label": "invalid",
+        "fault": "tail"
+      },
+      "p4.outer.stale": {
+        "op": "matmul",
+        "family": "linear",
+        "lineage": "p4.outer",
+        "label": "invalid",
+        "fault": "stale"
+      },
+      "p4.logsoftmax.valid": {
+        "op": "softmax",
+        "family": "normalization",
+        "lineage": "p4.logsoftmax",
+        "label": "valid",
+        "fault": null
+      },
+      "p4.logsoftmax.range": {
+        "op": "softmax",
+        "family": "normalization",
+        "lineage": "p4.logsoftmax",
+        "label": "invalid",
+        "fault": "range"
+      },
+      "p4.logsoftmax.precision": {
+        "op": "softmax",
+        "family": "normalization",
+        "lineage": "p4.logsoftmax",
+        "label": "invalid",
+        "fault": "precision"
+      },
+      "p4.l2.valid": {
+        "op": "rmsnorm",
+        "family": "normalization",
+        "lineage": "p4.l2",
+        "label": "valid",
+        "fault": null
+      },
+      "p4.l2.epsilon": {
+        "op": "rmsnorm",
+        "family": "normalization",
+        "lineage": "p4.l2",
+        "label": "invalid",
+        "fault": "epsilon"
+      },
+      "p4.l2.stale": {
+        "op": "rmsnorm",
+        "family": "normalization",
+        "lineage": "p4.l2",
+        "label": "invalid",
+        "fault": "stale"
+      }
+    }
+  },
+  "model": {
+    "cost_ns": {
+      "anchor": 565200,
+      "tail": 592000,
+      "layout": 623500,
+      "shift": 589000,
+      "state": 888300,
+      "scale3": 611300,
+      "small": 590100,
+      "negate": 588500
+    },
+    "admission_ns": {
+      "anchor": 630400,
+      "tail": 623300,
+      "layout": 752400,
+      "shift": 728400,
+      "state": 939200,
+      "scale3": 702800,
+      "small": 665000,
+      "negate": 645200
+    },
+    "examples": [
+      {
+        "op": "add",
+        "family": "elementwise",
+        "facts": {
+          "anchor": [
+            "pass",
+            "exact"
+          ],
+          "tail": [
+            "pass",
+            "exact"
+          ],
+          "layout": [
+            "pass",
+            "exact"
+          ],
+          "shift": [
+            "pass",
+            "above_atol"
+          ],
+          "state": [
+            "pass",
+            "exact"
+          ],
+          "scale3": [
+            "pass",
+            "exact"
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "pass",
+            "exact"
+          ]
+        }
+      },
+      {
+        "op": "add",
+        "family": "elementwise",
+        "facts": {
+          "anchor": [
+            "pass",
+            "exact"
+          ],
+          "tail": [
+            "fail",
+            null
+          ],
+          "layout": [
+            "pass",
+            "exact"
+          ],
+          "shift": [
+            "pass",
+            "above_atol"
+          ],
+          "state": [
+            "pass",
+            "exact"
+          ],
+          "scale3": [
+            "pass",
+            "exact"
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "pass",
+            "exact"
+          ]
+        }
+      },
+      {
+        "op": "add",
+        "family": "elementwise",
+        "facts": {
+          "anchor": [
+            "pass",
+            "exact"
+          ],
+          "tail": [
+            "pass",
+            "exact"
+          ],
+          "layout": [
+            "pass",
+            "exact"
+          ],
+          "shift": [
+            "pass",
+            "above_atol"
+          ],
+          "state": [
+            "fail",
+            null
+          ],
+          "scale3": [
+            "pass",
+            "exact"
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "pass",
+            "exact"
+          ]
+        }
+      },
+      {
+        "op": "relu",
+        "family": "elementwise",
+        "facts": {
+          "anchor": [
+            "pass",
+            "exact"
+          ],
+          "tail": [
+            "pass",
+            "exact"
+          ],
+          "layout": [
+            "pass",
+            "exact"
+          ],
+          "shift": [
+            "pass",
+            "exact"
+          ],
+          "state": [
+            "pass",
+            "exact"
+          ],
+          "scale3": [
+            "pass",
+            "exact"
+          ],
+          "small": [
+            "pass",
+            "exact"
+          ],
+          "negate": [
+            "pass",
+            "exact"
+          ]
+        }
+      },
+      {
+        "op": "relu",
+        "family": "elementwise",
+        "facts": {
+          "anchor": [
+            "pass",
+            "exact"
+          ],
+          "tail": [
+            "pass",
+            "exact"
+          ],
+          "layout": [
+            "fail",
+            null
+          ],
+          "shift": [
+            "pass",
+            "exact"
+          ],
+          "state": [
+            "pass",
+            "exact"
+          ],
+          "scale3": [
+            "pass",
+            "exact"
+          ],
+          "small": [
+            "pass",
+            "exact"
+          ],
+          "negate": [
+            "pass",
+            "exact"
+          ]
+        }
+      },
+      {
+        "op": "relu",
+        "family": "elementwise",
+        "facts": {
+          "anchor": [
+            "fail",
+            null
+          ],
+          "tail": [
+            "fail",
+            null
+          ],
+          "layout": [
+            "fail",
+            null
+          ],
+          "shift": [
+            "pass",
+            "exact"
+          ],
+          "state": [
+            "fail",
+            null
+          ],
+          "scale3": [
+            "fail",
+            null
+          ],
+          "small": [
+            "fail",
+            null
+          ],
+          "negate": [
+            "fail",
+            null
+          ]
+        }
+      },
+      {
+        "op": "softmax",
+        "family": "normalization",
+        "facts": {
+          "anchor": [
+            "pass",
+            "small"
+          ],
+          "tail": [
+            "pass",
+            "small"
+          ],
+          "layout": [
+            "pass",
+            "small"
+          ],
+          "shift": [
+            "pass",
+            "small"
+          ],
+          "state": [
+            "pass",
+            "small"
+          ],
+          "scale3": [
+            "pass",
+            "within_atol"
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "pass",
+            "small"
+          ]
+        }
+      },
+      {
+        "op": "softmax",
+        "family": "normalization",
+        "facts": {
+          "anchor": [
+            "pass",
+            "within_atol"
+          ],
+          "tail": [
+            "pass",
+            "within_atol"
+          ],
+          "layout": [
+            "pass",
+            "within_atol"
+          ],
+          "shift": [
+            "fail",
+            null
+          ],
+          "state": [
+            "pass",
+            "within_atol"
+          ],
+          "scale3": [
+            "pass",
+            "within_atol"
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "pass",
+            "within_atol"
+          ]
+        }
+      },
+      {
+        "op": "softmax",
+        "family": "normalization",
+        "facts": {
+          "anchor": [
+            "pass",
+            "small"
+          ],
+          "tail": [
+            "pass",
+            "small"
+          ],
+          "layout": [
+            "fail",
+            null
+          ],
+          "shift": [
+            "pass",
+            "small"
+          ],
+          "state": [
+            "pass",
+            "small"
+          ],
+          "scale3": [
+            "pass",
+            "within_atol"
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "pass",
+            "small"
+          ]
+        }
+      },
+      {
+        "op": "rmsnorm",
+        "family": "normalization",
+        "facts": {
+          "anchor": [
+            "pass",
+            "small"
+          ],
+          "tail": [
+            "pass",
+            "small"
+          ],
+          "layout": [
+            "pass",
+            "small"
+          ],
+          "shift": [
+            "pass",
+            "small"
+          ],
+          "state": [
+            "pass",
+            "small"
+          ],
+          "scale3": [
+            "pass",
+            "small"
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "pass",
+            "small"
+          ]
+        }
+      },
+      {
+        "op": "rmsnorm",
+        "family": "normalization",
+        "facts": {
+          "anchor": [
+            "fail",
+            null
+          ],
+          "tail": [
+            "fail",
+            null
+          ],
+          "layout": [
+            "fail",
+            null
+          ],
+          "shift": [
+            "fail",
+            null
+          ],
+          "state": [
+            "fail",
+            null
+          ],
+          "scale3": [
+            "fail",
+            null
+          ],
+          "small": [
+            "fail",
+            null
+          ],
+          "negate": [
+            "fail",
+            null
+          ]
+        }
+      },
+      {
+        "op": "rmsnorm",
+        "family": "normalization",
+        "facts": {
+          "anchor": [
+            "pass",
+            "small"
+          ],
+          "tail": [
+            "fail",
+            null
+          ],
+          "layout": [
+            "pass",
+            "small"
+          ],
+          "shift": [
+            "pass",
+            "small"
+          ],
+          "state": [
+            "pass",
+            "small"
+          ],
+          "scale3": [
+            "pass",
+            "small"
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "pass",
+            "small"
+          ]
+        }
+      },
+      {
+        "op": "layernorm",
+        "family": "normalization",
+        "facts": {
+          "anchor": [
+            "pass",
+            "small"
+          ],
+          "tail": [
+            "pass",
+            "small"
+          ],
+          "layout": [
+            "pass",
+            "small"
+          ],
+          "shift": [
+            "pass",
+            "small"
+          ],
+          "state": [
+            "pass",
+            "small"
+          ],
+          "scale3": [
+            "pass",
+            "small"
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "pass",
+            "small"
+          ]
+        }
+      },
+      {
+        "op": "layernorm",
+        "family": "normalization",
+        "facts": {
+          "anchor": [
+            "pass",
+            "small"
+          ],
+          "tail": [
+            "pass",
+            "small"
+          ],
+          "layout": [
+            "pass",
+            "small"
+          ],
+          "shift": [
+            "fail",
+            null
+          ],
+          "state": [
+            "pass",
+            "small"
+          ],
+          "scale3": [
+            "pass",
+            "small"
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "pass",
+            "small"
+          ]
+        }
+      },
+      {
+        "op": "layernorm",
+        "family": "normalization",
+        "facts": {
+          "anchor": [
+            "pass",
+            "small"
+          ],
+          "tail": [
+            "pass",
+            "small"
+          ],
+          "layout": [
+            "pass",
+            "small"
+          ],
+          "shift": [
+            "pass",
+            "small"
+          ],
+          "state": [
+            "fail",
+            null
+          ],
+          "scale3": [
+            "pass",
+            "small"
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "pass",
+            "small"
+          ]
+        }
+      },
+      {
+        "op": "matmul",
+        "family": "linear",
+        "facts": {
+          "anchor": [
+            "pass",
+            "small"
+          ],
+          "tail": [
+            "pass",
+            "small"
+          ],
+          "layout": [
+            "pass",
+            "small"
+          ],
+          "shift": [
+            "pass",
+            "within_atol"
+          ],
+          "state": [
+            "pass",
+            "small"
+          ],
+          "scale3": [
+            "pass",
+            "small"
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "pass",
+            "small"
+          ]
+        }
+      },
+      {
+        "op": "matmul",
+        "family": "linear",
+        "facts": {
+          "anchor": [
+            "pass",
+            "small"
+          ],
+          "tail": [
+            "fail",
+            null
+          ],
+          "layout": [
+            "pass",
+            "small"
+          ],
+          "shift": [
+            "pass",
+            "within_atol"
+          ],
+          "state": [
+            "pass",
+            "small"
+          ],
+          "scale3": [
+            "pass",
+            "small"
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "pass",
+            "small"
+          ]
+        }
+      },
+      {
+        "op": "matmul",
+        "family": "linear",
+        "facts": {
+          "anchor": [
+            "pass",
+            "small"
+          ],
+          "tail": [
+            "pass",
+            "small"
+          ],
+          "layout": [
+            "fail",
+            null
+          ],
+          "shift": [
+            "pass",
+            "within_atol"
+          ],
+          "state": [
+            "pass",
+            "small"
+          ],
+          "scale3": [
+            "pass",
+            "small"
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "pass",
+            "small"
+          ]
+        }
+      },
+      {
+        "op": "reduction",
+        "family": "reduction",
+        "facts": {
+          "anchor": [
+            "pass",
+            "exact"
+          ],
+          "tail": [
+            "pass",
+            "exact"
+          ],
+          "layout": [
+            "pass",
+            "exact"
+          ],
+          "shift": [
+            "pass",
+            "above_atol"
+          ],
+          "state": [
+            "pass",
+            "small"
+          ],
+          "scale3": [
+            "pass",
+            "within_atol"
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "pass",
+            "exact"
+          ]
+        }
+      },
+      {
+        "op": "reduction",
+        "family": "reduction",
+        "facts": {
+          "anchor": [
+            "fail",
+            null
+          ],
+          "tail": [
+            "fail",
+            null
+          ],
+          "layout": [
+            "fail",
+            null
+          ],
+          "shift": [
+            "fail",
+            null
+          ],
+          "state": [
+            "fail",
+            null
+          ],
+          "scale3": [
+            "fail",
+            null
+          ],
+          "small": [
+            "pass",
+            "within_atol"
+          ],
+          "negate": [
+            "fail",
+            null
+          ]
+        }
+      },
+      {
+        "op": "reduction",
+        "family": "reduction",
+        "facts": {
+          "anchor": [
+            "pass",
+            "exact"
+          ],
+          "tail": [
+            "pass",
+            "exact"
+          ],
+          "layout": [
+            "pass",
+            "exact"
+          ],
+          "shift": [
+            "pass",
+            "above_atol"
+          ],
+          "state": [
+            "fail",
+            null
+          ],
+          "scale3": [
+            "pass",
+            "within_atol"
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "pass",
+            "exact"
+          ]
+        }
+      },
+      {
+        "op": "fused",
+        "family": "elementwise",
+        "facts": {
+          "anchor": [
+            "pass",
+            "small"
+          ],
+          "tail": [
+            "pass",
+            "small"
+          ],
+          "layout": [
+            "pass",
+            "small"
+          ],
+          "shift": [
+            "pass",
+            "within_atol"
+          ],
+          "state": [
+            "pass",
+            "small"
+          ],
+          "scale3": [
+            "pass",
+            "small"
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "pass",
+            "small"
+          ]
+        }
+      },
+      {
+        "op": "fused",
+        "family": "elementwise",
+        "facts": {
+          "anchor": [
+            "fail",
+            null
+          ],
+          "tail": [
+            "fail",
+            null
+          ],
+          "layout": [
+            "fail",
+            null
+          ],
+          "shift": [
+            "fail",
+            null
+          ],
+          "state": [
+            "fail",
+            null
+          ],
+          "scale3": [
+            "fail",
+            null
+          ],
+          "small": [
+            "fail",
+            null
+          ],
+          "negate": [
+            "fail",
+            null
+          ]
+        }
+      },
+      {
+        "op": "fused",
+        "family": "elementwise",
+        "facts": {
+          "anchor": [
+            "pass",
+            "small"
+          ],
+          "tail": [
+            "fail",
+            null
+          ],
+          "layout": [
+            "pass",
+            "small"
+          ],
+          "shift": [
+            "pass",
+            "within_atol"
+          ],
+          "state": [
+            "pass",
+            "small"
+          ],
+          "scale3": [
+            "pass",
+            "small"
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "pass",
+            "small"
+          ]
+        }
+      },
+      {
+        "op": "attention",
+        "family": "attention",
+        "facts": {
+          "anchor": [
+            "pass",
+            "small"
+          ],
+          "tail": [
+            "pass",
+            "small"
+          ],
+          "layout": [
+            "pass",
+            "small"
+          ],
+          "shift": [
+            "pass",
+            "small"
+          ],
+          "state": [
+            "pass",
+            "small"
+          ],
+          "scale3": [
+            "pass",
+            "small"
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "pass",
+            "small"
+          ]
+        }
+      },
+      {
+        "op": "attention",
+        "family": "attention",
+        "facts": {
+          "anchor": [
+            "fail",
+            null
+          ],
+          "tail": [
+            "fail",
+            null
+          ],
+          "layout": [
+            "fail",
+            null
+          ],
+          "shift": [
+            "pass",
+            "small"
+          ],
+          "state": [
+            "fail",
+            null
+          ],
+          "scale3": [
+            "fail",
+            null
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "fail",
+            null
+          ]
+        }
+      },
+      {
+        "op": "attention",
+        "family": "attention",
+        "facts": {
+          "anchor": [
+            "pass",
+            "small"
+          ],
+          "tail": [
+            "pass",
+            "small"
+          ],
+          "layout": [
+            "pass",
+            "small"
+          ],
+          "shift": [
+            "pass",
+            "small"
+          ],
+          "state": [
+            "fail",
+            null
+          ],
+          "scale3": [
+            "pass",
+            "small"
+          ],
+          "small": [
+            "pass",
+            "small"
+          ],
+          "negate": [
+            "pass",
+            "small"
+          ]
+        }
+      }
+    ],
+    "static_order": [
+      "anchor",
+      "tail",
+      "layout",
+      "state",
+      "shift",
+      "negate",
+      "small",
+      "scale3"
+    ],
+    "context_orders": {
+      "rmsnorm": [
+        "anchor",
+        "tail",
+        "layout",
+        "negate",
+        "shift",
+        "scale3",
+        "small",
+        "state"
+      ],
+      "attention": [
+        "anchor",
+        "state",
+        "tail",
+        "layout",
+        "negate",
+        "scale3",
+        "shift",
+        "small"
+      ],
+      "matmul": [
+        "anchor",
+        "tail",
+        "layout",
+        "state",
+        "negate",
+        "shift",
+        "scale3",
+        "small"
+      ],
+      "fused": [
+        "anchor",
+        "tail",
+        "layout",
+        "negate",
+        "shift",
+        "scale3",
+        "small",
+        "state"
+      ],
+      "softmax": [
+        "anchor",
+        "layout",
+        "shift",
+        "tail",
+        "state",
+        "negate",
+        "scale3",
+        "small"
+      ],
+      "relu": [
+        "anchor",
+        "layout",
+        "tail",
+        "negate",
+        "scale3",
+        "small",
+        "state",
+        "shift"
+      ],
+      "add": [
+        "anchor",
+        "tail",
+        "state",
+        "layout",
+        "negate",
+        "shift",
+        "scale3",
+        "small"
+      ],
+      "reduction": [
+        "anchor",
+        "state",
+        "tail",
+        "layout",
+        "negate",
+        "shift",
+        "scale3",
+        "small"
+      ],
+      "layernorm": [
+        "anchor",
+        "shift",
+        "state",
+        "tail",
+        "layout",
+        "negate",
+        "scale3",
+        "small"
+      ]
+    },
+    "family_orders": {
+      "attention": [
+        "anchor",
+        "state",
+        "tail",
+        "layout",
+        "negate",
+        "scale3",
+        "shift",
+        "small"
+      ],
+      "normalization": [
+        "anchor",
+        "shift",
+        "tail",
+        "layout",
+        "state",
+        "negate",
+        "scale3",
+        "small"
+      ],
+      "reduction": [
+        "anchor",
+        "state",
+        "tail",
+        "layout",
+        "negate",
+        "shift",
+        "scale3",
+        "small"
+      ],
+      "elementwise": [
+        "anchor",
+        "tail",
+        "layout",
+        "state",
+        "negate",
+        "scale3",
+        "small",
+        "shift"
+      ],
+      "linear": [
+        "anchor",
+        "tail",
+        "layout",
+        "state",
+        "negate",
+        "shift",
+        "scale3",
+        "small"
+      ]
+    },
+    "fallback_order": [
+      "anchor",
+      "tail",
+      "layout",
+      "state",
+      "shift",
+      "negate",
+      "scale3",
+      "small"
+    ]
+  },
+  "limits_ns": {
+    "quarter": 1299300,
+    "half": 2598600,
+    "typical": 5197200,
+    "unlimited": null
+  },
+  "primary": "half",
+  "selected_fixed": "manual",
+  "calibration_cv_counts": {
+    "manual": [
+      13,
+      0,
+      49367600
+    ],
+    "context_static": [
+      12,
+      0,
+      49625600
+    ],
+    "pooled_static": [
+      12,
+      0,
+      49958100
+    ]
+  },
+  "calibration_probe_wall_ns": 150643000,
+  "calibration_receipts_sha256": "d7d05852cbb7127486872b2011e42a766a6204cbd210d784c0d20c4fee52e8b7"
+}

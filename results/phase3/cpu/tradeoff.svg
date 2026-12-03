@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="610" viewBox="0 0 850 610">
+<title>Budgeted replay: held-out detection versus observed action cost</title>
+<rect width="850" height="610" fill="white"/>
+<g font-family="sans-serif" fill="#222">
+<text x="20" y="25" font-size="18">implementation: held-out detection vs. replayed verification cost</text>
+<text x="20" y="49" font-size="13">Points: quarter, half, full typical calibration cost, and unlimited. Overlapping points can coincide.</text>
+<text x="50" y="77">standard</text>
+<path d="M50 85v65h315" fill="none" stroke="#777"/>
+<polyline points="85.00,117.50 85.00,117.50 85.00,117.50 85.00,117.50" fill="none" stroke="#246093"/>
+<circle cx="85.00" cy="117.50" r="3" fill="#246093"><title>quarter: 2/4; 0.592 ms/candidate</title></circle>
+<circle cx="85.00" cy="117.50" r="3" fill="#246093"><title>half: 2/4; 0.592 ms/candidate</title></circle>
+<circle cx="85.00" cy="117.50" r="3" fill="#246093"><title>full_typical: 2/4; 0.592 ms/candidate</title></circle>
+<circle cx="85.00" cy="117.50" r="3" fill="#246093"><title>unlimited: 2/4; 0.592 ms/candidate</title></circle>
+<text x="462" y="77">fixed</text>
+<path d="M462 85v65h315" fill="none" stroke="#777"/>
+<polyline points="515.04,101.25 539.28,85.00 562.50,85.00 562.50,85.00" fill="none" stroke="#246093"/>
+<circle cx="515.04" cy="101.25" r="3" fill="#246093"><title>quarter: 3/4; 0.897 ms/candidate</title></circle>
+<circle cx="539.28" cy="85.00" r="3" fill="#246093"><title>half: 4/4; 1.307 ms/candidate</title></circle>
+<circle cx="562.50" cy="85.00" r="3" fill="#246093"><title>full_typical: 4/4; 1.700 ms/candidate</title></circle>
+<circle cx="562.50" cy="85.00" r="3" fill="#246093"><title>unlimited: 4/4; 1.700 ms/candidate</title></circle>
+<text x="50" y="197">random</text>
+<path d="M50 205v65h315" fill="none" stroke="#777"/>
+<polyline points="106.38,237.50 139.07,221.25 207.22,205.00 219.18,205.00" fill="none" stroke="#246093"/>
+<circle cx="106.38" cy="237.50" r="3" fill="#246093"><title>quarter: 2/4; 0.954 ms/candidate</title></circle>
+<circle cx="139.07" cy="221.25" r="3" fill="#246093"><title>half: 3/4; 1.507 ms/candidate</title></circle>
+<circle cx="207.22" cy="205.00" r="3" fill="#246093"><title>full_typical: 4/4; 2.660 ms/candidate</title></circle>
+<circle cx="219.18" cy="205.00" r="3" fill="#246093"><title>unlimited: 4/4; 2.862 ms/candidate</title></circle>
+<text x="462" y="197">cheapest_first</text>
+<path d="M462 205v65h315" fill="none" stroke="#777"/>
+<polyline points="515.04,221.25 538.61,205.00 582.24,205.00 599.54,205.00" fill="none" stroke="#246093"/>
+<circle cx="515.04" cy="221.25" r="3" fill="#246093"><title>quarter: 3/4; 0.897 ms/candidate</title></circle>
+<circle cx="538.61" cy="205.00" r="3" fill="#246093"><title>half: 4/4; 1.296 ms/candidate</title></circle>
+<circle cx="582.24" cy="205.00" r="3" fill="#246093"><title>full_typical: 4/4; 2.034 ms/candidate</title></circle>
+<circle cx="599.54" cy="205.00" r="3" fill="#246093"><title>unlimited: 4/4; 2.327 ms/candidate</title></circle>
+<text x="50" y="317">static</text>
+<path d="M50 325v65h315" fill="none" stroke="#777"/>
+<polyline points="104.16,357.50 146.83,357.50 213.43,325.00 219.70,325.00" fill="none" stroke="#246093"/>
+<circle cx="104.16" cy="357.50" r="3" fill="#246093"><title>quarter: 2/4; 0.916 ms/candidate</title></circle>
+<circle cx="146.83" cy="357.50" r="3" fill="#246093"><title>half: 2/4; 1.638 ms/candidate</title></circle>
+<circle cx="213.43" cy="325.00" r="3" fill="#246093"><title>full_typical: 4/4; 2.765 ms/candidate</title></circle>
+<circle cx="219.70" cy="325.00" r="3" fill="#246093"><title>unlimited: 4/4; 2.871 ms/candidate</title></circle>
+<text x="462" y="317">exhaustive</text>
+<path d="M462 325v65h315" fill="none" stroke="#777"/>
+<polyline points="527.57,341.25 577.94,325.00 728.48,325.00 777.00,325.00" fill="none" stroke="#246093"/>
+<circle cx="527.57" cy="341.25" r="3" fill="#246093"><title>quarter: 3/4; 1.109 ms/candidate</title></circle>
+<circle cx="577.94" cy="325.00" r="3" fill="#246093"><title>half: 4/4; 1.961 ms/candidate</title></circle>
+<circle cx="728.48" cy="325.00" r="3" fill="#246093"><title>full_typical: 4/4; 4.508 ms/candidate</title></circle>
+<circle cx="777.00" cy="325.00" r="3" fill="#246093"><title>unlimited: 4/4; 5.329 ms/candidate</title></circle>
+<text x="50" y="437">verified_four</text>
+<path d="M50 445v65h315" fill="none" stroke="#777"/>
+<polyline points="103.88,477.50 136.06,477.50 159.75,477.50 159.75,477.50" fill="none" stroke="#246093"/>
+<circle cx="103.88" cy="477.50" r="3" fill="#246093"><title>quarter: 2/4; 0.912 ms/candidate</title></circle>
+<circle cx="136.06" cy="477.50" r="3" fill="#246093"><title>half: 2/4; 1.456 ms/candidate</title></circle>
+<circle cx="159.75" cy="477.50" r="3" fill="#246093"><title>full_typical: 2/4; 1.857 ms/candidate</title></circle>
+<circle cx="159.75" cy="477.50" r="3" fill="#246093"><title>unlimited: 2/4; 1.857 ms/candidate</title></circle>
+<text x="462" y="437">exhaustive_early_exit</text>
+<path d="M462 445v65h315" fill="none" stroke="#777"/>
+<polyline points="515.04,461.25 539.28,445.00 587.92,445.00 599.54,445.00" fill="none" stroke="#246093"/>
+<circle cx="515.04" cy="461.25" r="3" fill="#246093"><title>quarter: 3/4; 0.897 ms/candidate</title></circle>
+<circle cx="539.28" cy="445.00" r="3" fill="#246093"><title>half: 4/4; 1.307 ms/candidate</title></circle>
+<circle cx="587.92" cy="445.00" r="3" fill="#246093"><title>full_typical: 4/4; 2.130 ms/candidate</title></circle>
+<circle cx="599.54" cy="445.00" r="3" fill="#246093"><title>unlimited: 4/4; 2.327 ms/candidate</title></circle>
+<text x="20" y="583" font-size="13">Shared axes: x = mean action wall per candidate, 0 to 5.329 ms; y = invalid detection, 0 to 100%.</text></g></svg>

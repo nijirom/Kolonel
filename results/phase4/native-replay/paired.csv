@@ -1,0 +1,17 @@
+budget,comparator,different_sequences,different_next_actions,adaptive_only_witness,comparator_only_witness,delta_valid_accept_count,paired_cost_delta_ns
+quarter,manual,0,0,0,0,0,0
+quarter,context_static,0,0,0,0,0,0
+quarter,status_only,0,0,0,0,0,0
+quarter,exhaustive,0,0,0,0,0,0
+half,manual,1,1,0,0,0,-999100
+half,context_static,0,0,0,0,0,0
+half,status_only,0,0,0,0,0,0
+half,exhaustive,1,1,0,0,0,-999100
+typical,manual,2,2,0,1,0,3402700
+typical,context_static,0,0,0,0,0,0
+typical,status_only,0,0,0,0,0,0
+typical,exhaustive,2,2,0,1,0,-82100
+unlimited,manual,2,2,0,0,0,6879900
+unlimited,context_static,0,0,0,0,0,0
+unlimited,status_only,0,0,0,0,0,0
+unlimited,exhaustive,2,2,0,0,0,0

@@ -1,0 +1,104 @@
+{
+  "add_to_relu": {
+    "calibration_seed": 1307,
+    "model": {
+      "cost_ns": {
+        "scale3": 1217900,
+        "small": 1224600,
+        "anchor": 1225900,
+        "shift": 1337800,
+        "negate": 1354800,
+        "tail": 2109000,
+        "state": 3436100,
+        "layout": 5161700
+      },
+      "admission_ns": {
+        "anchor": 1225900,
+        "tail": 2109000,
+        "layout": 5161700,
+        "shift": 1337800,
+        "state": 3436100,
+        "scale3": 1217900,
+        "small": 1224600,
+        "negate": 1354800
+      },
+      "cheapest_order": [
+        "anchor",
+        "scale3",
+        "small",
+        "shift",
+        "negate",
+        "tail",
+        "state",
+        "layout"
+      ],
+      "static_order": [
+        "anchor",
+        "tail",
+        "scale3",
+        "small",
+        "shift",
+        "negate",
+        "state",
+        "layout"
+      ]
+    },
+    "budgets_ns": {
+      "quarter": 3624300,
+      "half": 7248600,
+      "full_typical": 14497200,
+      "unlimited": null
+    }
+  },
+  "relu_to_add": {
+    "calibration_seed": 1307,
+    "model": {
+      "cost_ns": {
+        "negate": 997700,
+        "small": 1021100,
+        "anchor": 1053700,
+        "shift": 1231300,
+        "tail": 1762800,
+        "state": 2164200,
+        "scale3": 5678900,
+        "layout": 23902700
+      },
+      "admission_ns": {
+        "anchor": 1053700,
+        "tail": 1762800,
+        "layout": 23902700,
+        "shift": 1231300,
+        "state": 2164200,
+        "scale3": 5678900,
+        "small": 1021100,
+        "negate": 997700
+      },
+      "cheapest_order": [
+        "anchor",
+        "negate",
+        "small",
+        "shift",
+        "tail",
+        "state",
+        "scale3",
+        "layout"
+      ],
+      "static_order": [
+        "anchor",
+        "layout",
+        "negate",
+        "small",
+        "shift",
+        "tail",
+        "state",
+        "scale3"
+      ]
+    },
+    "budgets_ns": {
+      "quarter": 5985062,
+      "half": 11970125,
+      "full_typical": 23940250,
+      "unlimited": null
+    }
+  }
+}

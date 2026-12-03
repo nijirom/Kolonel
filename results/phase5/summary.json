@@ -1,0 +1,172 @@
+{
+  "protocol": "phase5-reviewed-device-ood-v1",
+  "expected_case_seed_cells": 22,
+  "recorded_cells": 22,
+  "case_status_counts": {
+    "pass": 16,
+    "reproduced_mismatch": 4,
+    "unsupported": 2
+  },
+  "complete": true,
+  "witnesses": [
+    {
+      "op": "relu",
+      "case": "layout",
+      "seed": 4181,
+      "domain": "layout extension: offset-one stride-two view, not publisher contiguous input"
+    },
+    {
+      "op": "relu",
+      "case": "special_values",
+      "seed": 4181,
+      "domain": "special-value extension: PyTorch ReLU semantics outside finite draws"
+    },
+    {
+      "op": "relu",
+      "case": "layout",
+      "seed": 9049,
+      "domain": "layout extension: offset-one stride-two view, not publisher contiguous input"
+    },
+    {
+      "op": "relu",
+      "case": "special_values",
+      "seed": 9049,
+      "domain": "special-value extension: PyTorch ReLU semantics outside finite draws"
+    }
+  ],
+  "policy_replay": [
+    {
+      "op": "relu",
+      "seed": 4181,
+      "policy": "anchor_only",
+      "decision": "screen_pass",
+      "first_witness": null,
+      "observed_cases": 1,
+      "unsupported": 0,
+      "not_run": 0,
+      "case_wall_ns": 99427900
+    },
+    {
+      "op": "relu",
+      "seed": 4181,
+      "policy": "fixed_early_exit",
+      "decision": "reproduced_mismatch",
+      "first_witness": "layout",
+      "observed_cases": 5,
+      "unsupported": 0,
+      "not_run": 0,
+      "case_wall_ns": 132181600
+    },
+    {
+      "op": "relu",
+      "seed": 4181,
+      "policy": "exhaustive",
+      "decision": "reproduced_mismatch",
+      "first_witness": "layout",
+      "observed_cases": 6,
+      "unsupported": 0,
+      "not_run": 0,
+      "case_wall_ns": 134964700
+    },
+    {
+      "op": "relu",
+      "seed": 9049,
+      "policy": "anchor_only",
+      "decision": "screen_pass",
+      "first_witness": null,
+      "observed_cases": 1,
+      "unsupported": 0,
+      "not_run": 0,
+      "case_wall_ns": 23181700
+    },
+    {
+      "op": "relu",
+      "seed": 9049,
+      "policy": "fixed_early_exit",
+      "decision": "reproduced_mismatch",
+      "first_witness": "layout",
+      "observed_cases": 5,
+      "unsupported": 0,
+      "not_run": 0,
+      "case_wall_ns": 56508000
+    },
+    {
+      "op": "relu",
+      "seed": 9049,
+      "policy": "exhaustive",
+      "decision": "reproduced_mismatch",
+      "first_witness": "layout",
+      "observed_cases": 6,
+      "unsupported": 0,
+      "not_run": 0,
+      "case_wall_ns": 59166600
+    },
+    {
+      "op": "matmul",
+      "seed": 4181,
+      "policy": "anchor_only",
+      "decision": "screen_pass",
+      "first_witness": null,
+      "observed_cases": 1,
+      "unsupported": 0,
+      "not_run": 0,
+      "case_wall_ns": 1452881200
+    },
+    {
+      "op": "matmul",
+      "seed": 4181,
+      "policy": "fixed_early_exit",
+      "decision": "passed_applicable_cases",
+      "first_witness": null,
+      "observed_cases": 5,
+      "unsupported": 1,
+      "not_run": 0,
+      "case_wall_ns": 1897781000
+    },
+    {
+      "op": "matmul",
+      "seed": 4181,
+      "policy": "exhaustive",
+      "decision": "passed_applicable_cases",
+      "first_witness": null,
+      "observed_cases": 5,
+      "unsupported": 1,
+      "not_run": 0,
+      "case_wall_ns": 1897781000
+    },
+    {
+      "op": "matmul",
+      "seed": 9049,
+      "policy": "anchor_only",
+      "decision": "screen_pass",
+      "first_witness": null,
+      "observed_cases": 1,
+      "unsupported": 0,
+      "not_run": 0,
+      "case_wall_ns": 1224533600
+    },
+    {
+      "op": "matmul",
+      "seed": 9049,
+      "policy": "fixed_early_exit",
+      "decision": "passed_applicable_cases",
+      "first_witness": null,
+      "observed_cases": 5,
+      "unsupported": 1,
+      "not_run": 0,
+      "case_wall_ns": 1666678100
+    },
+    {
+      "op": "matmul",
+      "seed": 9049,
+      "policy": "exhaustive",
+      "decision": "passed_applicable_cases",
+      "first_witness": null,
+      "observed_cases": 5,
+      "unsupported": 1,
+      "not_run": 0,
+      "case_wall_ns": 1666678100
+    }
+  ],
+  "charged_action_wall_ns": 4779737700
+}

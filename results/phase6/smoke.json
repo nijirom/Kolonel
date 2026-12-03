@@ -1,0 +1,171 @@
+{
+  "hardware": {
+    "wasm": {
+      "available": true,
+      "engine": "wasmtime-51.0.0",
+      "device": "cpu",
+      "architecture": "AMD64",
+      "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+      "contracts": [
+        "wasm-add-fp32-v1",
+        "wasm-relu-fp32-v1"
+      ]
+    },
+    "cuda-vm": {
+      "available": false,
+      "reason": "no_dedicated_gpu_vm_configured",
+      "contracts": [
+        "cuda-vm-add-fp32-v1",
+        "cuda-vm-relu-fp32-v1"
+      ]
+    }
+  },
+  "jobs": [
+    {
+      "artifact_sha256": "42b1600145ef29ac806a7be3c6b823d143efd4ff0356ec0cd0b2e9c6e6e49f14",
+      "status": {
+        "job_id": "3d06526c8ad67c85a2f257edc10e4335",
+        "state": "completed"
+      },
+      "correctness": {
+        "decision": "passed_protocol:wasm-relu-fp32-v1",
+        "contract": "wasm-relu-fp32-v1"
+      },
+      "performance": {
+        "available": true,
+        "metric": "hot_synchronized_step_roundtrip_wall_ns",
+        "contract": "wasm-relu-fp32-v1",
+        "backend": "wasm",
+        "dtype": "float32",
+        "samples_per_implementation": 5,
+        "warmups": 1,
+        "candidate_median_ns": 265700,
+        "baseline_median_ns": 204400,
+        "baseline_sha256": "42b1600145ef29ac806a7be3c6b823d143efd4ff0356ec0cd0b2e9c6e6e49f14",
+        "kernel_speedup": null
+      }
+    },
+    {
+      "artifact_sha256": "cddce28fc16a34aa8d717c51e9d845005a37f15b3c2046cb283d3c4baa65f1e0",
+      "status": {
+        "job_id": "a7eebbf3410d672c603b223e57ef21f8",
+        "state": "completed"
+      },
+      "correctness": {
+        "decision": "passed_protocol:wasm-add-fp32-v1",
+        "contract": "wasm-add-fp32-v1"
+      },
+      "performance": {
+        "available": true,
+        "metric": "hot_synchronized_step_roundtrip_wall_ns",
+        "contract": "wasm-add-fp32-v1",
+        "backend": "wasm",
+        "dtype": "float32",
+        "samples_per_implementation": 5,
+        "warmups": 1,
+        "candidate_median_ns": 238500,
+        "baseline_median_ns": 219300,
+        "baseline_sha256": "cddce28fc16a34aa8d717c51e9d845005a37f15b3c2046cb283d3c4baa65f1e0",
+        "kernel_speedup": null
+      }
+    },
+    {
+      "artifact_sha256": "42b1600145ef29ac806a7be3c6b823d143efd4ff0356ec0cd0b2e9c6e6e49f14",
+      "status": {
+        "job_id": "6369474bc8bcb34a520f6859892f246a",
+        "state": "completed"
+      },
+      "correctness": {
+        "decision": "failed_contract",
+        "contract": "wasm-add-fp32-v1",
+        "finding_kinds": [
+          "value_mismatch"
+        ]
+      },
+      "performance": {
+        "available": false,
+        "reason": "correctness_gates_not_passed"
+      }
+    },
+    {
+      "artifact_sha256": "f8ad09bda54a832f7c435bee751b94d3357da6e4b10fbe208ff91dcfdf2aea0d",
+      "status": {
+        "job_id": "f4935b8897959ea7e40471b9850a48fa",
+        "state": "error"
+      },
+      "correctness": {
+        "decision": "not_verified",
+        "contract": "wasm-relu-fp32-v1",
+        "error_code": "execution_error"
+      },
+      "performance": {
+        "available": false,
+        "reason": "execution_error"
+      }
+    }
+  ],
+  "dashboard": {
+    "counts_by_state": {
+      "queued": 0,
+      "running": 0,
+      "completed": 4,
+      "error": 1,
+      "interrupted": 0
+    },
+    "counts_by_error": {
+      "execution_error": 1
+    },
+    "counts_by_decision": {
+      "failed_contract": 1,
+      "not_verified": 1,
+      "passed_protocol:wasm-add-fp32-v1": 1,
+      "passed_protocol:wasm-relu-fp32-v1": 2
+    },
+    "unknown_cost_attempts": 0,
+    "duration_seconds": {
+      "count": 5,
+      "total": 2.8007044,
+      "mean": 0.56014088,
+      "max": 0.9979737
+    },
+    "retention": {
+      "auto_delete": false,
+      "per_owner_limit": 64,
+      "global_limit": 1024,
+      "jobs": 5,
+      "artifacts": 5
+    }
+  },
+  "replay_output_hashes_matched": true,
+  "environment": {
+    "protocol_sources": {
+      "service_verify.py": "e5dd0c83f00db74e477cd04d1fdace7286d10525afd30d825a6006ea0c61e611",
+      "service_protocol.py": "50bde9b3dbae86106a5bb9c679a7f25960bfb1c39e8e557d5471573c53aae93e",
+      "oracle.py": "519976fdc7ebde8763922d8d4eab3c1cba94082bf0bc06f4f9eab3f05ef1bd76",
+      "wasm_sandbox.py": "4d3767dab977a31c2c0477114ae894cfaf55b608878c589ccbeff2fab45f5c2c",
+      "_wasm_worker.py": "bfb6b124fdab14d6a6e409f20015121f6563aefadfca5770e8f174ae4210e687"
+    },
+    "python": "3.13.3",
+    "torch": "2.7.0+cu126",
+    "numpy": "2.1.2",
+    "os": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+    "backend": "wasm",
+    "runtime": "51.0.0",
+    "hardware": {
+      "available": true,
+      "engine": "wasmtime-51.0.0",
+      "device": "cpu",
+      "architecture": "AMD64",
+      "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD"
+    },
+    "limits": {
+      "job_wall_s": 15,
+      "process_bytes": 536870912,
+      "linear_memory_bytes": 4194304,
+      "fuel_per_call": 2000000
+    },
+    "measured_peak_device_bytes": null
+  }
+}

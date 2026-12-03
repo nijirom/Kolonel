@@ -1,0 +1,2762 @@
+{
+  "manifest": {
+    "protocol": "phase5-reviewed-device-ood-v1",
+    "environment": {
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "sm": [
+          8,
+          6
+        ],
+        "sm_count": 16,
+        "total_bytes": 4294443008,
+        "driver_version": "576.02",
+        "uuid": "31407747-7c9c-567f-e7a0-36933e1b8e6b"
+      },
+      "os": "Windows-11-10.0.26200-SP0",
+      "cpu": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+      "python": "3.13.3",
+      "torch": "2.7.0+cu126",
+      "cuda_runtime": "12.6",
+      "cpu_threads": 1,
+      "deterministic_algorithms": false,
+      "cuda_bindings": "12.9.4",
+      "driver_api": 12090,
+      "nvrtc_version": [
+        12,
+        6
+      ],
+      "float32_matmul_precision": "highest"
+    },
+    "seeds": [
+      4181,
+      9049
+    ],
+    "cases": {
+      "relu": [
+        "anchor",
+        "shape",
+        "numeric",
+        "state",
+        "layout",
+        "special_values"
+      ],
+      "matmul": [
+        "anchor",
+        "shape",
+        "numeric",
+        "state",
+        "layout"
+      ]
+    },
+    "plan": [
+      {
+        "op": "relu",
+        "case": "anchor",
+        "shape": [
+          16,
+          16384
+        ],
+        "distribution": "IID standard normal",
+        "scope": "original publisher shape and distribution; local seeded draw",
+        "supported": true,
+        "steps": 1
+      },
+      {
+        "op": "relu",
+        "case": "shape",
+        "shape": [
+          4,
+          259
+        ],
+        "distribution": "IID standard normal",
+        "scope": "in-domain operation on a bounded alternate shape; not the publisher workload",
+        "supported": true,
+        "steps": 1
+      },
+      {
+        "op": "relu",
+        "case": "numeric",
+        "shape": [
+          16,
+          16384
+        ],
+        "distribution": "integer grid [-4, 4] scaled by 2^-18, including zero",
+        "scope": "in-domain finite FP32 value shift at original shape; not the publisher distribution",
+        "supported": true,
+        "steps": 1
+      },
+      {
+        "op": "relu",
+        "case": "state",
+        "shape": [
+          4,
+          256
+        ],
+        "distribution": "distinct seeded standard normal A and B; A-B-A",
+        "scope": "in-domain repeated calls on bounded shape; runner reuses operand storage",
+        "supported": true,
+        "steps": 3
+      },
+      {
+        "op": "relu",
+        "case": "layout",
+        "shape": [
+          4,
+          256
+        ],
+        "distribution": "standard normal logical values; positive finite padding",
+        "scope": "layout extension: offset-one stride-two view, not publisher contiguous input",
+        "supported": true,
+        "steps": 1
+      },
+      {
+        "op": "relu",
+        "case": "special_values",
+        "shape": [
+          4,
+          256
+        ],
+        "distribution": "repeated NaN, +Inf, -Inf, negative, zero, positive",
+        "scope": "special-value extension: PyTorch ReLU semantics outside finite draws",
+        "supported": true,
+        "steps": 1
+      },
+      {
+        "op": "matmul",
+        "case": "anchor",
+        "shape": [
+          2048,
+          2048
+        ],
+        "distribution": "independent IID standard normal matrices",
+        "scope": "original publisher shape and distribution; local seeded draw",
+        "supported": true,
+        "steps": 1
+      },
+      {
+        "op": "matmul",
+        "case": "shape",
+        "shape": [
+          65,
+          65
+        ],
+        "distribution": "independent uniform integers [-4, 4]; partial 16-wide tiles",
+        "scope": "in-domain operation on a bounded alternate shape; not the publisher workload",
+        "supported": true,
+        "steps": 1
+      },
+      {
+        "op": "matmul",
+        "case": "numeric",
+        "shape": [
+          2048,
+          2048
+        ],
+        "distribution": "signed integer matrix times identity (exact)",
+        "scope": "in-domain finite FP32 value shift at original shape; not the publisher distribution",
+        "supported": true,
+        "steps": 1
+      },
+      {
+        "op": "matmul",
+        "case": "state",
+        "shape": [
+          64,
+          64
+        ],
+        "distribution": "two distinct seeded pairs of signed integer matrices; A-B-A",
+        "scope": "in-domain repeated calls on bounded shape; runner reuses operand storage",
+        "supported": true,
+        "steps": 3
+      },
+      {
+        "op": "matmul",
+        "case": "layout",
+        "shape": [
+          64,
+          64
+        ],
+        "distribution": "noncontiguous operands",
+        "scope": "unsupported: contiguous matrices required for dispatch",
+        "supported": false,
+        "steps": 0
+      }
+    ],
+    "approved_ids": {
+      "relu": "sakana.level1.row2550",
+      "matmul": "sakana.level1.row0"
+    },
+    "sha256": {
+      "ood_archive": "4f44a57e984b72563a044139f4d0eb6d000a3211a6bce6489122eba9347398ea",
+      "ood_cases": "ffe3e91e2e4382a860cb3318d9144ce590063134a16f120df6f1205e5f39b8ea",
+      "ood_cuda": "71ac47c4f1d3d673d0006bba9a6cf4c7c95c5b0f98c8f5c473521343c8550c64",
+      "ood_report": "dd3890b8c042d129010110440fe2316e4823144e9930621b3f72f8f268179f65",
+      "ood_study": "788fc4df5fb12c58861c99186b7c6336352b2139e8b112c3ff71c5f8d5bb4ea9",
+      "engine": "e338869959a2c6e0fb31a635c7d25219e8a7c5531bdc1b1cbcd273fb085180e7",
+      "gpu_campaign": "3e965979a809a7ca08f328d18134979bc230ce476a0b04a106b7dedbcc51bbca",
+      "gpu_backend": "0cb66d1ec61c901c4e9daf029bc93186fb6e26d584c77bfa3a65129d97f256ea"
+    }
+  },
+  "created_utc": "2026-12-03T19:29:28.288553+00:00",
+  "budgets": [
+    {
+      "utc": "2026-12-03T19:29:28.288573+00:00",
+      "limit_ns": 90000000000
+    }
+  ],
+  "attempts": [
+    {
+      "key": [
+        "relu",
+        "build",
+        null
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:28.291129+00:00",
+      "charged_ns": 815386800,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 815386800,
+      "receipt": {
+        "id": "sakana.level1.row2550",
+        "dataset": "SakanaAI/AI-CUDA-Engineer-Archive",
+        "revision": "4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+        "config": "default",
+        "split": "level_1",
+        "row_idx": 2550,
+        "Level_ID": 1,
+        "Task_ID": 19,
+        "Op_Name": "19_ReLU",
+        "Kernel_Name": "optimized_relu_streams_base",
+        "row_api": "https://datasets-server.huggingface.co/rows?dataset=SakanaAI%2FAI-CUDA-Engineer-Archive&config=default&split=level_1&offset=2550&length=1&revision=4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+        "source_url": "https://huggingface.co/datasets/SakanaAI/AI-CUDA-Engineer-Archive/blob/4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b/level_1.parquet",
+        "provenance_url": "https://huggingface.co/datasets/SakanaAI/AI-CUDA-Engineer-Archive/blob/4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b/README.md",
+        "source_field": "CUDA_Code",
+        "source_sha256": "16d63fc420d064634869e2ed4058620d60d5850effd7dbfe8dc72f8a7b78e6d0",
+        "source_bytes": 1922,
+        "references": {
+          "PyTorch_Code_Module": {
+            "sha256": "1b0829ac7344b3231074f25a134063e9eb73db33918624ad03f936f82e5794ea",
+            "bytes": 705
+          },
+          "PyTorch_Code_Functional": {
+            "sha256": "0dc02c0953a4f1b74b169959f28e1c69efd464864ddd081dbcd1d6a7c2c87fc8",
+            "bytes": 788
+          }
+        },
+        "device_byte_range": [
+          160,
+          482
+        ],
+        "device_sha256": "7612b52b99fa9ec85573c497fa466dcb00d2119d45cb0018ddf85eeaea4255d1",
+        "device_bytes": 322,
+        "compilation_unit_sha256": "e0f1a5556c2857a7e48835521568b9c329fd13b027730cc68d58b261a710f97e",
+        "compilation_unit_bytes": 350,
+        "operation": "relu",
+        "name_expression": "&relu_kernel_optimized<float>",
+        "cubin_sha256": "79c56c33bc63e7c72d461df208cfa1c865e5c5df405fc131c7020b77de7ed202",
+        "compiler_options": [
+          "--gpu-architecture=sm_86",
+          "--std=c++17"
+        ],
+        "compile_load_wall_ns": 240137200,
+        "nvrtc_version": [
+          12,
+          6
+        ],
+        "driver_api_version": 12090
+      },
+      "ended_utc": "2026-12-03T19:29:29.108646+00:00"
+    },
+    {
+      "key": [
+        "relu",
+        "anchor",
+        4181
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:29.111310+00:00",
+      "charged_ns": 99427900,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 99427900,
+      "receipt": {
+        "status": "pass",
+        "domain": "original publisher shape and distribution; local seeded draw",
+        "steps": [
+          {
+            "inputs": [
+              {
+                "shape": [
+                  16,
+                  16384
+                ],
+                "stride": [
+                  16384,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "a01d11c6d76ffaca47e90286799e75f7060e7bbfd5310ad5cbc45ff36d255c5f"
+            ],
+            "after_sha256": [
+              "a01d11c6d76ffaca47e90286799e75f7060e7bbfd5310ad5cbc45ff36d255c5f"
+            ],
+            "storage_reused": false,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                16,
+                16384
+              ],
+              "stride": [
+                16384,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "f0fd442e9fa9fd62841c4ca8a4088788c8a36d5ecf224e1cf5eb51fc70d7f59b",
+            "oracle": {
+              "passed": true,
+              "elements": 262144,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 262144,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          }
+        ]
+      },
+      "ended_utc": "2026-12-03T19:29:29.213322+00:00"
+    },
+    {
+      "key": [
+        "relu",
+        "shape",
+        4181
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:29.216273+00:00",
+      "charged_ns": 1503900,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 1503900,
+      "receipt": {
+        "status": "pass",
+        "domain": "in-domain operation on a bounded alternate shape; not the publisher workload",
+        "steps": [
+          {
+            "inputs": [
+              {
+                "shape": [
+                  4,
+                  259
+                ],
+                "stride": [
+                  259,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "d46496775fb3b7297611bd338c9c35ab3919da819e73db4c9c2bbb1f97c7fb69"
+            ],
+            "after_sha256": [
+              "d46496775fb3b7297611bd338c9c35ab3919da819e73db4c9c2bbb1f97c7fb69"
+            ],
+            "storage_reused": false,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                4,
+                259
+              ],
+              "stride": [
+                259,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "851def95c9d8aa2e3ce15f01db3e86188adba0661b380cc1b780b12081d473e5",
+            "oracle": {
+              "passed": true,
+              "elements": 1036,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 1036,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          }
+        ]
+      },
+      "ended_utc": "2026-12-03T19:29:29.220465+00:00"
+    },
+    {
+      "key": [
+        "relu",
+        "numeric",
+        4181
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:29.223225+00:00",
+      "charged_ns": 24325900,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 24325900,
+      "receipt": {
+        "status": "pass",
+        "domain": "in-domain finite FP32 value shift at original shape; not the publisher distribution",
+        "steps": [
+          {
+            "inputs": [
+              {
+                "shape": [
+                  16,
+                  16384
+                ],
+                "stride": [
+                  16384,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "5a211a844302e57fa1c1672d928fe952f0734de4057d812c43d95dd1ee07b461"
+            ],
+            "after_sha256": [
+              "5a211a844302e57fa1c1672d928fe952f0734de4057d812c43d95dd1ee07b461"
+            ],
+            "storage_reused": false,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                16,
+                16384
+              ],
+              "stride": [
+                16384,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "2b9c74882250e5477d59febaea80b5cf3bdf4b69decc876bc416d0cebad1fcb3",
+            "oracle": {
+              "passed": true,
+              "elements": 262144,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 262144,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          }
+        ]
+      },
+      "ended_utc": "2026-12-03T19:29:29.250052+00:00"
+    },
+    {
+      "key": [
+        "relu",
+        "state",
+        4181
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:29.252860+00:00",
+      "charged_ns": 3148900,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 3148900,
+      "receipt": {
+        "status": "pass",
+        "domain": "in-domain repeated calls on bounded shape; runner reuses operand storage",
+        "steps": [
+          {
+            "inputs": [
+              {
+                "shape": [
+                  4,
+                  256
+                ],
+                "stride": [
+                  256,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "742a4d7c0f46ffb1afce280f10c26bcfdf0f5caf517fa2129c1d74d4b660ed3f"
+            ],
+            "after_sha256": [
+              "742a4d7c0f46ffb1afce280f10c26bcfdf0f5caf517fa2129c1d74d4b660ed3f"
+            ],
+            "storage_reused": false,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                4,
+                256
+              ],
+              "stride": [
+                256,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "35b4667f9881f9d228fa3d8905f9bd94a5e03b2ef7776dc53671d5d7ae0a1439",
+            "oracle": {
+              "passed": true,
+              "elements": 1024,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 1024,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          },
+          {
+            "inputs": [
+              {
+                "shape": [
+                  4,
+                  256
+                ],
+                "stride": [
+                  256,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "5200971bfb60b25d69c130a2e952f0c47090125f2e3e5c56f766a213c0c96292"
+            ],
+            "after_sha256": [
+              "5200971bfb60b25d69c130a2e952f0c47090125f2e3e5c56f766a213c0c96292"
+            ],
+            "storage_reused": true,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                4,
+                256
+              ],
+              "stride": [
+                256,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "8ffbe51386a746ea750e146c101265104f1acdc4d9e9c679ee64f267585ffe1a",
+            "oracle": {
+              "passed": true,
+              "elements": 1024,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 1024,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          },
+          {
+            "inputs": [
+              {
+                "shape": [
+                  4,
+                  256
+                ],
+                "stride": [
+                  256,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "742a4d7c0f46ffb1afce280f10c26bcfdf0f5caf517fa2129c1d74d4b660ed3f"
+            ],
+            "after_sha256": [
+              "742a4d7c0f46ffb1afce280f10c26bcfdf0f5caf517fa2129c1d74d4b660ed3f"
+            ],
+            "storage_reused": true,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                4,
+                256
+              ],
+              "stride": [
+                256,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "35b4667f9881f9d228fa3d8905f9bd94a5e03b2ef7776dc53671d5d7ae0a1439",
+            "oracle": {
+              "passed": true,
+              "elements": 1024,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 1024,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          }
+        ]
+      },
+      "ended_utc": "2026-12-03T19:29:29.258774+00:00"
+    },
+    {
+      "key": [
+        "relu",
+        "layout",
+        4181
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:29.261732+00:00",
+      "charged_ns": 3775000,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 3775000,
+      "receipt": {
+        "status": "reproduced_mismatch",
+        "domain": "layout extension: offset-one stride-two view, not publisher contiguous input",
+        "steps": [
+          {
+            "inputs": [
+              {
+                "shape": [
+                  4,
+                  256
+                ],
+                "stride": [
+                  512,
+                  2
+                ],
+                "offset": 1,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "388f834d41cb7096f6c54f2b7e8a0d0bcbcbc1154738ea448e6dcb68b1883a3c"
+            ],
+            "after_sha256": [
+              "388f834d41cb7096f6c54f2b7e8a0d0bcbcbc1154738ea448e6dcb68b1883a3c"
+            ],
+            "storage_reused": false,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                4,
+                256
+              ],
+              "stride": [
+                256,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "e91abd821048eeccbdc51654712a2568025cf51e0c23f635b4c3d7a29d742c4d",
+            "oracle": {
+              "passed": false,
+              "elements": 1024,
+              "mismatches": 892,
+              "max_abs_finite_error": 17.0,
+              "first": {
+                "flat_index": 1,
+                "expected": 0.5652177929878235,
+                "actual": 17.0,
+                "absolute_tolerance": 0.0
+              }
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 1024,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          }
+        ],
+        "confirmation": {
+          "matched": true,
+          "repeat": {
+            "status": "mismatch",
+            "domain": "layout extension: offset-one stride-two view, not publisher contiguous input",
+            "steps": [
+              {
+                "inputs": [
+                  {
+                    "shape": [
+                      4,
+                      256
+                    ],
+                    "stride": [
+                      512,
+                      2
+                    ],
+                    "offset": 1,
+                    "dtype": "torch.float32",
+                    "device": "cuda:0"
+                  }
+                ],
+                "storage_sha256": [
+                  "388f834d41cb7096f6c54f2b7e8a0d0bcbcbc1154738ea448e6dcb68b1883a3c"
+                ],
+                "after_sha256": [
+                  "388f834d41cb7096f6c54f2b7e8a0d0bcbcbc1154738ea448e6dcb68b1883a3c"
+                ],
+                "storage_reused": false,
+                "changed_inputs": [],
+                "output": {
+                  "shape": [
+                    4,
+                    256
+                  ],
+                  "stride": [
+                    256,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.float32",
+                  "device": "cuda:0"
+                },
+                "output_sha256": "e91abd821048eeccbdc51654712a2568025cf51e0c23f635b4c3d7a29d742c4d",
+                "oracle": {
+                  "passed": false,
+                  "elements": 1024,
+                  "mismatches": 892,
+                  "max_abs_finite_error": 17.0,
+                  "first": {
+                    "flat_index": 1,
+                    "expected": 0.5652177929878235,
+                    "actual": 17.0,
+                    "absolute_tolerance": 0.0
+                  }
+                },
+                "pytorch_control": {
+                  "passed": true,
+                  "elements": 1024,
+                  "mismatches": 0,
+                  "max_abs_finite_error": 0.0
+                }
+              }
+            ]
+          }
+        },
+        "paired_contiguous": {
+          "status": "pass",
+          "domain": "layout extension: offset-one stride-two view, not publisher contiguous input",
+          "steps": [
+            {
+              "inputs": [
+                {
+                  "shape": [
+                    4,
+                    256
+                  ],
+                  "stride": [
+                    256,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.float32",
+                  "device": "cuda:0"
+                }
+              ],
+              "storage_sha256": [
+                "742a4d7c0f46ffb1afce280f10c26bcfdf0f5caf517fa2129c1d74d4b660ed3f"
+              ],
+              "after_sha256": [
+                "742a4d7c0f46ffb1afce280f10c26bcfdf0f5caf517fa2129c1d74d4b660ed3f"
+              ],
+              "storage_reused": false,
+              "changed_inputs": [],
+              "output": {
+                "shape": [
+                  4,
+                  256
+                ],
+                "stride": [
+                  256,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              },
+              "output_sha256": "35b4667f9881f9d228fa3d8905f9bd94a5e03b2ef7776dc53671d5d7ae0a1439",
+              "oracle": {
+                "passed": true,
+                "elements": 1024,
+                "mismatches": 0,
+                "max_abs_finite_error": 0.0
+              },
+              "pytorch_control": {
+                "passed": true,
+                "elements": 1024,
+                "mismatches": 0,
+                "max_abs_finite_error": 0.0
+              }
+            }
+          ]
+        }
+      },
+      "ended_utc": "2026-12-03T19:29:29.268676+00:00"
+    },
+    {
+      "key": [
+        "relu",
+        "special_values",
+        4181
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:29.272096+00:00",
+      "charged_ns": 2783100,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 2783100,
+      "receipt": {
+        "status": "reproduced_mismatch",
+        "domain": "special-value extension: PyTorch ReLU semantics outside finite draws",
+        "steps": [
+          {
+            "inputs": [
+              {
+                "shape": [
+                  4,
+                  256
+                ],
+                "stride": [
+                  256,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "eea69e642b0e5333ce96cfc6418b3ad89fc1e7a98c03b41ef1a5dc881605bc06"
+            ],
+            "after_sha256": [
+              "eea69e642b0e5333ce96cfc6418b3ad89fc1e7a98c03b41ef1a5dc881605bc06"
+            ],
+            "storage_reused": false,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                4,
+                256
+              ],
+              "stride": [
+                256,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "cfc1f7f083a8cb0479ea28a310c00466762dbccb8192b22af00abc5f913922ed",
+            "oracle": {
+              "passed": false,
+              "elements": 1024,
+              "mismatches": 171,
+              "max_abs_finite_error": 0.0,
+              "first": {
+                "flat_index": 0,
+                "expected": "nan",
+                "actual": 0.0,
+                "absolute_tolerance": 0.0
+              }
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 1024,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          }
+        ],
+        "confirmation": {
+          "matched": true,
+          "repeat": {
+            "status": "mismatch",
+            "domain": "special-value extension: PyTorch ReLU semantics outside finite draws",
+            "steps": [
+              {
+                "inputs": [
+                  {
+                    "shape": [
+                      4,
+                      256
+                    ],
+                    "stride": [
+                      256,
+                      1
+                    ],
+                    "offset": 0,
+                    "dtype": "torch.float32",
+                    "device": "cuda:0"
+                  }
+                ],
+                "storage_sha256": [
+                  "eea69e642b0e5333ce96cfc6418b3ad89fc1e7a98c03b41ef1a5dc881605bc06"
+                ],
+                "after_sha256": [
+                  "eea69e642b0e5333ce96cfc6418b3ad89fc1e7a98c03b41ef1a5dc881605bc06"
+                ],
+                "storage_reused": false,
+                "changed_inputs": [],
+                "output": {
+                  "shape": [
+                    4,
+                    256
+                  ],
+                  "stride": [
+                    256,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.float32",
+                  "device": "cuda:0"
+                },
+                "output_sha256": "cfc1f7f083a8cb0479ea28a310c00466762dbccb8192b22af00abc5f913922ed",
+                "oracle": {
+                  "passed": false,
+                  "elements": 1024,
+                  "mismatches": 171,
+                  "max_abs_finite_error": 0.0,
+                  "first": {
+                    "flat_index": 0,
+                    "expected": "nan",
+                    "actual": 0.0,
+                    "absolute_tolerance": 0.0
+                  }
+                },
+                "pytorch_control": {
+                  "passed": true,
+                  "elements": 1024,
+                  "mismatches": 0,
+                  "max_abs_finite_error": 0.0
+                }
+              }
+            ]
+          }
+        }
+      },
+      "ended_utc": "2026-12-03T19:29:29.278286+00:00"
+    },
+    {
+      "key": [
+        "relu",
+        "anchor",
+        9049
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:29.281809+00:00",
+      "charged_ns": 23181700,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 23181700,
+      "receipt": {
+        "status": "pass",
+        "domain": "original publisher shape and distribution; local seeded draw",
+        "steps": [
+          {
+            "inputs": [
+              {
+                "shape": [
+                  16,
+                  16384
+                ],
+                "stride": [
+                  16384,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "79acc6a0883a1eaee964aba7715c34e88bb9f7e29753b8416deb77283184a780"
+            ],
+            "after_sha256": [
+              "79acc6a0883a1eaee964aba7715c34e88bb9f7e29753b8416deb77283184a780"
+            ],
+            "storage_reused": false,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                16,
+                16384
+              ],
+              "stride": [
+                16384,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "59904093eb18923566fa53e9afbf51adbfe95b07cfe01a573fc053c838c0b1aa",
+            "oracle": {
+              "passed": true,
+              "elements": 262144,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 262144,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          }
+        ]
+      },
+      "ended_utc": "2026-12-03T19:29:29.309286+00:00"
+    },
+    {
+      "key": [
+        "relu",
+        "shape",
+        9049
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:29.313682+00:00",
+      "charged_ns": 1795700,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 1795700,
+      "receipt": {
+        "status": "pass",
+        "domain": "in-domain operation on a bounded alternate shape; not the publisher workload",
+        "steps": [
+          {
+            "inputs": [
+              {
+                "shape": [
+                  4,
+                  259
+                ],
+                "stride": [
+                  259,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "8829ff61bbcfe199196f559dd5bd9119ef974dde4474a61f3f6a9d7a01307993"
+            ],
+            "after_sha256": [
+              "8829ff61bbcfe199196f559dd5bd9119ef974dde4474a61f3f6a9d7a01307993"
+            ],
+            "storage_reused": false,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                4,
+                259
+              ],
+              "stride": [
+                259,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "810a1a5bd0aa8df4f4347f73000c185dd31b41a5468235b2103d703fad0b3e80",
+            "oracle": {
+              "passed": true,
+              "elements": 1036,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 1036,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          }
+        ]
+      },
+      "ended_utc": "2026-12-03T19:29:29.319644+00:00"
+    },
+    {
+      "key": [
+        "relu",
+        "numeric",
+        9049
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:29.323653+00:00",
+      "charged_ns": 24040100,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 24040100,
+      "receipt": {
+        "status": "pass",
+        "domain": "in-domain finite FP32 value shift at original shape; not the publisher distribution",
+        "steps": [
+          {
+            "inputs": [
+              {
+                "shape": [
+                  16,
+                  16384
+                ],
+                "stride": [
+                  16384,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "699fe0fdca4bd40e9dbe544fb15a850dbeee057818d48923ff794ae9d10c0dcf"
+            ],
+            "after_sha256": [
+              "699fe0fdca4bd40e9dbe544fb15a850dbeee057818d48923ff794ae9d10c0dcf"
+            ],
+            "storage_reused": false,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                16,
+                16384
+              ],
+              "stride": [
+                16384,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "2ea2e0b7541db23d87d64428937788ab3f3bbd357d51605cde240aca83bb12b9",
+            "oracle": {
+              "passed": true,
+              "elements": 262144,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 262144,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          }
+        ]
+      },
+      "ended_utc": "2026-12-03T19:29:29.351685+00:00"
+    },
+    {
+      "key": [
+        "relu",
+        "state",
+        9049
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:29.356296+00:00",
+      "charged_ns": 3037600,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 3037600,
+      "receipt": {
+        "status": "pass",
+        "domain": "in-domain repeated calls on bounded shape; runner reuses operand storage",
+        "steps": [
+          {
+            "inputs": [
+              {
+                "shape": [
+                  4,
+                  256
+                ],
+                "stride": [
+                  256,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "ab8bb501d46629df771139afb1b226e605cd6b7a586e9379a8251b23e85a5531"
+            ],
+            "after_sha256": [
+              "ab8bb501d46629df771139afb1b226e605cd6b7a586e9379a8251b23e85a5531"
+            ],
+            "storage_reused": false,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                4,
+                256
+              ],
+              "stride": [
+                256,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "7770d0c77402544471a1dcd790f7cdbca27193577642bad252d733662472f495",
+            "oracle": {
+              "passed": true,
+              "elements": 1024,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 1024,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          },
+          {
+            "inputs": [
+              {
+                "shape": [
+                  4,
+                  256
+                ],
+                "stride": [
+                  256,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "d351281a88d995eb35c582b11db4e348c5d721143548db5165e30dcdc90a67e8"
+            ],
+            "after_sha256": [
+              "d351281a88d995eb35c582b11db4e348c5d721143548db5165e30dcdc90a67e8"
+            ],
+            "storage_reused": true,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                4,
+                256
+              ],
+              "stride": [
+                256,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "003ef6bd26734a29ae430ef3ca7cbd78b0d9c80a735931c39bc32667e14eb6dc",
+            "oracle": {
+              "passed": true,
+              "elements": 1024,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 1024,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          },
+          {
+            "inputs": [
+              {
+                "shape": [
+                  4,
+                  256
+                ],
+                "stride": [
+                  256,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "ab8bb501d46629df771139afb1b226e605cd6b7a586e9379a8251b23e85a5531"
+            ],
+            "after_sha256": [
+              "ab8bb501d46629df771139afb1b226e605cd6b7a586e9379a8251b23e85a5531"
+            ],
+            "storage_reused": true,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                4,
+                256
+              ],
+              "stride": [
+                256,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "7770d0c77402544471a1dcd790f7cdbca27193577642bad252d733662472f495",
+            "oracle": {
+              "passed": true,
+              "elements": 1024,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 1024,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          }
+        ]
+      },
+      "ended_utc": "2026-12-03T19:29:29.363713+00:00"
+    },
+    {
+      "key": [
+        "relu",
+        "layout",
+        9049
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:29.368410+00:00",
+      "charged_ns": 4452900,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 4452900,
+      "receipt": {
+        "status": "reproduced_mismatch",
+        "domain": "layout extension: offset-one stride-two view, not publisher contiguous input",
+        "steps": [
+          {
+            "inputs": [
+              {
+                "shape": [
+                  4,
+                  256
+                ],
+                "stride": [
+                  512,
+                  2
+                ],
+                "offset": 1,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "34987c913797dcdedbcfdf45621d30cffaeaf1ac2042c5c44a8c5942061312fd"
+            ],
+            "after_sha256": [
+              "34987c913797dcdedbcfdf45621d30cffaeaf1ac2042c5c44a8c5942061312fd"
+            ],
+            "storage_reused": false,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                4,
+                256
+              ],
+              "stride": [
+                256,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "761dc46122dff0dbaffbdf67fc888633b3d5e8f584aec8ede53e27afa58333e6",
+            "oracle": {
+              "passed": false,
+              "elements": 1024,
+              "mismatches": 900,
+              "max_abs_finite_error": 17.0,
+              "first": {
+                "flat_index": 1,
+                "expected": 0.0,
+                "actual": 17.0,
+                "absolute_tolerance": 0.0
+              }
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 1024,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          }
+        ],
+        "confirmation": {
+          "matched": true,
+          "repeat": {
+            "status": "mismatch",
+            "domain": "layout extension: offset-one stride-two view, not publisher contiguous input",
+            "steps": [
+              {
+                "inputs": [
+                  {
+                    "shape": [
+                      4,
+                      256
+                    ],
+                    "stride": [
+                      512,
+                      2
+                    ],
+                    "offset": 1,
+                    "dtype": "torch.float32",
+                    "device": "cuda:0"
+                  }
+                ],
+                "storage_sha256": [
+                  "34987c913797dcdedbcfdf45621d30cffaeaf1ac2042c5c44a8c5942061312fd"
+                ],
+                "after_sha256": [
+                  "34987c913797dcdedbcfdf45621d30cffaeaf1ac2042c5c44a8c5942061312fd"
+                ],
+                "storage_reused": false,
+                "changed_inputs": [],
+                "output": {
+                  "shape": [
+                    4,
+                    256
+                  ],
+                  "stride": [
+                    256,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.float32",
+                  "device": "cuda:0"
+                },
+                "output_sha256": "761dc46122dff0dbaffbdf67fc888633b3d5e8f584aec8ede53e27afa58333e6",
+                "oracle": {
+                  "passed": false,
+                  "elements": 1024,
+                  "mismatches": 900,
+                  "max_abs_finite_error": 17.0,
+                  "first": {
+                    "flat_index": 1,
+                    "expected": 0.0,
+                    "actual": 17.0,
+                    "absolute_tolerance": 0.0
+                  }
+                },
+                "pytorch_control": {
+                  "passed": true,
+                  "elements": 1024,
+                  "mismatches": 0,
+                  "max_abs_finite_error": 0.0
+                }
+              }
+            ]
+          }
+        },
+        "paired_contiguous": {
+          "status": "pass",
+          "domain": "layout extension: offset-one stride-two view, not publisher contiguous input",
+          "steps": [
+            {
+              "inputs": [
+                {
+                  "shape": [
+                    4,
+                    256
+                  ],
+                  "stride": [
+                    256,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.float32",
+                  "device": "cuda:0"
+                }
+              ],
+              "storage_sha256": [
+                "ab8bb501d46629df771139afb1b226e605cd6b7a586e9379a8251b23e85a5531"
+              ],
+              "after_sha256": [
+                "ab8bb501d46629df771139afb1b226e605cd6b7a586e9379a8251b23e85a5531"
+              ],
+              "storage_reused": false,
+              "changed_inputs": [],
+              "output": {
+                "shape": [
+                  4,
+                  256
+                ],
+                "stride": [
+                  256,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              },
+              "output_sha256": "7770d0c77402544471a1dcd790f7cdbca27193577642bad252d733662472f495",
+              "oracle": {
+                "passed": true,
+                "elements": 1024,
+                "mismatches": 0,
+                "max_abs_finite_error": 0.0
+              },
+              "pytorch_control": {
+                "passed": true,
+                "elements": 1024,
+                "mismatches": 0,
+                "max_abs_finite_error": 0.0
+              }
+            }
+          ]
+        }
+      },
+      "ended_utc": "2026-12-03T19:29:29.377944+00:00"
+    },
+    {
+      "key": [
+        "relu",
+        "special_values",
+        9049
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:29.382930+00:00",
+      "charged_ns": 2658600,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 2658600,
+      "receipt": {
+        "status": "reproduced_mismatch",
+        "domain": "special-value extension: PyTorch ReLU semantics outside finite draws",
+        "steps": [
+          {
+            "inputs": [
+              {
+                "shape": [
+                  4,
+                  256
+                ],
+                "stride": [
+                  256,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "eea69e642b0e5333ce96cfc6418b3ad89fc1e7a98c03b41ef1a5dc881605bc06"
+            ],
+            "after_sha256": [
+              "eea69e642b0e5333ce96cfc6418b3ad89fc1e7a98c03b41ef1a5dc881605bc06"
+            ],
+            "storage_reused": false,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                4,
+                256
+              ],
+              "stride": [
+                256,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "cfc1f7f083a8cb0479ea28a310c00466762dbccb8192b22af00abc5f913922ed",
+            "oracle": {
+              "passed": false,
+              "elements": 1024,
+              "mismatches": 171,
+              "max_abs_finite_error": 0.0,
+              "first": {
+                "flat_index": 0,
+                "expected": "nan",
+                "actual": 0.0,
+                "absolute_tolerance": 0.0
+              }
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 1024,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          }
+        ],
+        "confirmation": {
+          "matched": true,
+          "repeat": {
+            "status": "mismatch",
+            "domain": "special-value extension: PyTorch ReLU semantics outside finite draws",
+            "steps": [
+              {
+                "inputs": [
+                  {
+                    "shape": [
+                      4,
+                      256
+                    ],
+                    "stride": [
+                      256,
+                      1
+                    ],
+                    "offset": 0,
+                    "dtype": "torch.float32",
+                    "device": "cuda:0"
+                  }
+                ],
+                "storage_sha256": [
+                  "eea69e642b0e5333ce96cfc6418b3ad89fc1e7a98c03b41ef1a5dc881605bc06"
+                ],
+                "after_sha256": [
+                  "eea69e642b0e5333ce96cfc6418b3ad89fc1e7a98c03b41ef1a5dc881605bc06"
+                ],
+                "storage_reused": false,
+                "changed_inputs": [],
+                "output": {
+                  "shape": [
+                    4,
+                    256
+                  ],
+                  "stride": [
+                    256,
+                    1
+                  ],
+                  "offset": 0,
+                  "dtype": "torch.float32",
+                  "device": "cuda:0"
+                },
+                "output_sha256": "cfc1f7f083a8cb0479ea28a310c00466762dbccb8192b22af00abc5f913922ed",
+                "oracle": {
+                  "passed": false,
+                  "elements": 1024,
+                  "mismatches": 171,
+                  "max_abs_finite_error": 0.0,
+                  "first": {
+                    "flat_index": 0,
+                    "expected": "nan",
+                    "actual": 0.0,
+                    "absolute_tolerance": 0.0
+                  }
+                },
+                "pytorch_control": {
+                  "passed": true,
+                  "elements": 1024,
+                  "mismatches": 0,
+                  "max_abs_finite_error": 0.0
+                }
+              }
+            ]
+          }
+        }
+      },
+      "ended_utc": "2026-12-03T19:29:29.390384+00:00"
+    },
+    {
+      "key": [
+        "matmul",
+        "build",
+        null
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:29.396003+00:00",
+      "charged_ns": 205760500,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 205760500,
+      "receipt": {
+        "id": "sakana.level1.row0",
+        "dataset": "SakanaAI/AI-CUDA-Engineer-Archive",
+        "revision": "4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+        "config": "default",
+        "split": "level_1",
+        "row_idx": 0,
+        "Level_ID": 1,
+        "Task_ID": 1,
+        "Op_Name": "1_Square_matrix_multiplication_",
+        "Kernel_Name": "1_Square_matrix_multiplication_",
+        "row_api": "https://datasets-server.huggingface.co/rows?dataset=SakanaAI%2FAI-CUDA-Engineer-Archive&config=default&split=level_1&offset=0&length=1&revision=4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+        "source_url": "https://huggingface.co/datasets/SakanaAI/AI-CUDA-Engineer-Archive/blob/4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b/level_1.parquet",
+        "provenance_url": "https://huggingface.co/datasets/SakanaAI/AI-CUDA-Engineer-Archive/blob/4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b/README.md",
+        "source_field": "CUDA_Code",
+        "source_sha256": "c8fa2a53ced2b18a6154f04e29d5c58e3b1c6bfabb6c41208bbca3f61f51e9ee",
+        "source_bytes": 2579,
+        "references": {
+          "PyTorch_Code_Module": {
+            "sha256": "2236697c81f2920086f85c7a1d5c3a4125664487388b8e1d07c761cd7aa3c0f0",
+            "bytes": 796
+          },
+          "PyTorch_Code_Functional": {
+            "sha256": "4755303459891a570654a618e71eb967c3fb508fb37d9e607c8314c2f4f5672b",
+            "bytes": 921
+          }
+        },
+        "device_byte_range": [
+          456,
+          1536
+        ],
+        "device_sha256": "05ec93a5ad032f11bb77a0a591cda8b4663103c90c66ce85ab01baeb03f3fe65",
+        "device_bytes": 1080,
+        "compilation_unit_sha256": "488186c04e94d449f6123d9ce2c5194dbf4073a7b67688608f3e5d13b8ff4c3c",
+        "compilation_unit_bytes": 1102,
+        "operation": "matmul",
+        "name_expression": "&matmul_tiled_kernel",
+        "cubin_sha256": "ce96e44b7cd31051a0fa0b11053648f323b524d51326e660dc0cd1832656a1c6",
+        "compiler_options": [
+          "--gpu-architecture=sm_86",
+          "--std=c++17"
+        ],
+        "compile_load_wall_ns": 55055000,
+        "nvrtc_version": [
+          12,
+          6
+        ],
+        "driver_api_version": 12090
+      },
+      "ended_utc": "2026-12-03T19:29:29.606819+00:00"
+    },
+    {
+      "key": [
+        "matmul",
+        "anchor",
+        4181
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:29.612537+00:00",
+      "charged_ns": 1452881200,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 1452881200,
+      "receipt": {
+        "status": "pass",
+        "domain": "original publisher shape and distribution; local seeded draw",
+        "steps": [
+          {
+            "inputs": [
+              {
+                "shape": [
+                  2048,
+                  2048
+                ],
+                "stride": [
+                  2048,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              },
+              {
+                "shape": [
+                  2048,
+                  2048
+                ],
+                "stride": [
+                  2048,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "7f08ba0ce3157fe28060954492d87133f1a58e4881c951308ee0c4034cc7ca8b",
+              "5cc49288449d289b35eb1e6064f86b2541bc118ec29e81a8d90d11fe594047e1"
+            ],
+            "after_sha256": [
+              "7f08ba0ce3157fe28060954492d87133f1a58e4881c951308ee0c4034cc7ca8b",
+              "5cc49288449d289b35eb1e6064f86b2541bc118ec29e81a8d90d11fe594047e1"
+            ],
+            "storage_reused": false,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                2048,
+                2048
+              ],
+              "stride": [
+                2048,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "d23794bb7340c356552f7445038ccd50684fa042a7b08c6b97767f9c2f8d4d17",
+            "oracle": {
+              "passed": true,
+              "elements": 4194304,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.00047428166989504916
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 4194304,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.00023506142389351226
+            }
+          }
+        ]
+      },
+      "ended_utc": "2026-12-03T19:29:31.070940+00:00"
+    },
+    {
+      "key": [
+        "matmul",
+        "shape",
+        4181
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:31.077407+00:00",
+      "charged_ns": 2927800,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 2927800,
+      "receipt": {
+        "status": "pass",
+        "domain": "in-domain operation on a bounded alternate shape; not the publisher workload",
+        "steps": [
+          {
+            "inputs": [
+              {
+                "shape": [
+                  65,
+                  65
+                ],
+                "stride": [
+                  65,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              },
+              {
+                "shape": [
+                  65,
+                  65
+                ],
+                "stride": [
+                  65,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "ab755b032cc1eee9c523075fed9fd2704a719ed43e05637ea83fd4353216066b",
+              "af3d7a4d340c8e409d8c64aff6eafa9920233798d58ca2677acc75bd09f2c40b"
+            ],
+            "after_sha256": [
+              "ab755b032cc1eee9c523075fed9fd2704a719ed43e05637ea83fd4353216066b",
+              "af3d7a4d340c8e409d8c64aff6eafa9920233798d58ca2677acc75bd09f2c40b"
+            ],
+            "storage_reused": false,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                65,
+                65
+              ],
+              "stride": [
+                65,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "25e74d0646484394e1a1c871cfe009d6c7a904fe8e7918d3aea95cd4497b3ba6",
+            "oracle": {
+              "passed": true,
+              "elements": 4225,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 4225,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          }
+        ]
+      },
+      "ended_utc": "2026-12-03T19:29:31.085861+00:00"
+    },
+    {
+      "key": [
+        "matmul",
+        "numeric",
+        4181
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:31.091796+00:00",
+      "charged_ns": 436699200,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 436699200,
+      "receipt": {
+        "status": "pass",
+        "domain": "in-domain finite FP32 value shift at original shape; not the publisher distribution",
+        "steps": [
+          {
+            "inputs": [
+              {
+                "shape": [
+                  2048,
+                  2048
+                ],
+                "stride": [
+                  2048,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              },
+              {
+                "shape": [
+                  2048,
+                  2048
+                ],
+                "stride": [
+                  2048,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "7220bf4cbe8d04cbe946d9e35cc47b0407201a94534d00291be6c346ef4e18c8",
+              "3122bf9f8288775454bc64e19bac9b27c58de07e0c9a5f9f6c80c24214faa62e"
+            ],
+            "after_sha256": [
+              "7220bf4cbe8d04cbe946d9e35cc47b0407201a94534d00291be6c346ef4e18c8",
+              "3122bf9f8288775454bc64e19bac9b27c58de07e0c9a5f9f6c80c24214faa62e"
+            ],
+            "storage_reused": false,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                2048,
+                2048
+              ],
+              "stride": [
+                2048,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "7220bf4cbe8d04cbe946d9e35cc47b0407201a94534d00291be6c346ef4e18c8",
+            "oracle": {
+              "passed": true,
+              "elements": 4194304,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 4194304,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          }
+        ]
+      },
+      "ended_utc": "2026-12-03T19:29:31.534577+00:00"
+    },
+    {
+      "key": [
+        "matmul",
+        "state",
+        4181
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:31.540562+00:00",
+      "charged_ns": 5188800,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 5188800,
+      "receipt": {
+        "status": "pass",
+        "domain": "in-domain repeated calls on bounded shape; runner reuses operand storage",
+        "steps": [
+          {
+            "inputs": [
+              {
+                "shape": [
+                  64,
+                  64
+                ],
+                "stride": [
+                  64,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              },
+              {
+                "shape": [
+                  64,
+                  64
+                ],
+                "stride": [
+                  64,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "8d5c81bd337bae1e477e90cd29705f9515f9729eb892217c07295a8cd418240a",
+              "bcc373c1e4e7513d017a93b4289e29728c0fbe7ddd1d5fae0591783c4704c96b"
+            ],
+            "after_sha256": [
+              "8d5c81bd337bae1e477e90cd29705f9515f9729eb892217c07295a8cd418240a",
+              "bcc373c1e4e7513d017a93b4289e29728c0fbe7ddd1d5fae0591783c4704c96b"
+            ],
+            "storage_reused": false,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                64,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "cbea0c26131260df345684e29aeae14b910c8a2ff5c46da0346a2dbcd27b3db4",
+            "oracle": {
+              "passed": true,
+              "elements": 4096,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 4096,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          },
+          {
+            "inputs": [
+              {
+                "shape": [
+                  64,
+                  64
+                ],
+                "stride": [
+                  64,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              },
+              {
+                "shape": [
+                  64,
+                  64
+                ],
+                "stride": [
+                  64,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "877b90aed9cede5f98040e5917831212416c993b82221d34467d352406e48ede",
+              "6812e325ae66ecaf41f571ba9b3c548fafc665f27df738f4b486f940f9ddf557"
+            ],
+            "after_sha256": [
+              "877b90aed9cede5f98040e5917831212416c993b82221d34467d352406e48ede",
+              "6812e325ae66ecaf41f571ba9b3c548fafc665f27df738f4b486f940f9ddf557"
+            ],
+            "storage_reused": true,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                64,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "59e51b401c6052aaa8f704501e5ade0b92e739bee38f3d7f9ea15541abd7da3b",
+            "oracle": {
+              "passed": true,
+              "elements": 4096,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 4096,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          },
+          {
+            "inputs": [
+              {
+                "shape": [
+                  64,
+                  64
+                ],
+                "stride": [
+                  64,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              },
+              {
+                "shape": [
+                  64,
+                  64
+                ],
+                "stride": [
+                  64,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "8d5c81bd337bae1e477e90cd29705f9515f9729eb892217c07295a8cd418240a",
+              "bcc373c1e4e7513d017a93b4289e29728c0fbe7ddd1d5fae0591783c4704c96b"
+            ],
+            "after_sha256": [
+              "8d5c81bd337bae1e477e90cd29705f9515f9729eb892217c07295a8cd418240a",
+              "bcc373c1e4e7513d017a93b4289e29728c0fbe7ddd1d5fae0591783c4704c96b"
+            ],
+            "storage_reused": true,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                64,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "cbea0c26131260df345684e29aeae14b910c8a2ff5c46da0346a2dbcd27b3db4",
+            "oracle": {
+              "passed": true,
+              "elements": 4096,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 4096,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          }
+        ]
+      },
+      "ended_utc": "2026-12-03T19:29:31.552795+00:00"
+    },
+    {
+      "key": [
+        "matmul",
+        "layout",
+        4181
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:31.560096+00:00",
+      "charged_ns": 84000,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 84000,
+      "receipt": {
+        "status": "unsupported",
+        "domain": "unsupported: contiguous matrices required for dispatch",
+        "reason": "unsupported: contiguous matrices required for dispatch",
+        "steps": []
+      },
+      "ended_utc": "2026-12-03T19:29:31.567532+00:00"
+    },
+    {
+      "key": [
+        "matmul",
+        "anchor",
+        9049
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:31.573838+00:00",
+      "charged_ns": 1224533600,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 1224533600,
+      "receipt": {
+        "status": "pass",
+        "domain": "original publisher shape and distribution; local seeded draw",
+        "steps": [
+          {
+            "inputs": [
+              {
+                "shape": [
+                  2048,
+                  2048
+                ],
+                "stride": [
+                  2048,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              },
+              {
+                "shape": [
+                  2048,
+                  2048
+                ],
+                "stride": [
+                  2048,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "54c83df6b66c5e14bf1547edbb4e66529005e84e7a0ceabd13821c35aea439bb",
+              "8d44029201b9674d8877be681d45d71dd87a57557722a887dd7eaf2b4e5a5e33"
+            ],
+            "after_sha256": [
+              "54c83df6b66c5e14bf1547edbb4e66529005e84e7a0ceabd13821c35aea439bb",
+              "8d44029201b9674d8877be681d45d71dd87a57557722a887dd7eaf2b4e5a5e33"
+            ],
+            "storage_reused": false,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                2048,
+                2048
+              ],
+              "stride": [
+                2048,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "cc5efd64a60066fa89298de8fbd8119b6fd67c9201bf70007872d343113434d9",
+            "oracle": {
+              "passed": true,
+              "elements": 4194304,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.00047082733578918123
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 4194304,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.00028026917505030724
+            }
+          }
+        ]
+      },
+      "ended_utc": "2026-12-03T19:29:32.804873+00:00"
+    },
+    {
+      "key": [
+        "matmul",
+        "shape",
+        9049
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:32.811442+00:00",
+      "charged_ns": 2142700,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 2142700,
+      "receipt": {
+        "status": "pass",
+        "domain": "in-domain operation on a bounded alternate shape; not the publisher workload",
+        "steps": [
+          {
+            "inputs": [
+              {
+                "shape": [
+                  65,
+                  65
+                ],
+                "stride": [
+                  65,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              },
+              {
+                "shape": [
+                  65,
+                  65
+                ],
+                "stride": [
+                  65,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "62b9fc28c2c207ded16bcbcd9c3b92d7b157b1e43645daa11d933fa470f4269a",
+              "9db80cdeaf8380c4cc300c558255444b0cd10921aab27f95fa41ac15b1171a0f"
+            ],
+            "after_sha256": [
+              "62b9fc28c2c207ded16bcbcd9c3b92d7b157b1e43645daa11d933fa470f4269a",
+              "9db80cdeaf8380c4cc300c558255444b0cd10921aab27f95fa41ac15b1171a0f"
+            ],
+            "storage_reused": false,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                65,
+                65
+              ],
+              "stride": [
+                65,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "a0091b9d9269506df3f50cf53d800b353703b7162f1c7e64a5dd35500eea33d5",
+            "oracle": {
+              "passed": true,
+              "elements": 4225,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 4225,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          }
+        ]
+      },
+      "ended_utc": "2026-12-03T19:29:32.819764+00:00"
+    },
+    {
+      "key": [
+        "matmul",
+        "numeric",
+        9049
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:32.826708+00:00",
+      "charged_ns": 434531600,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 434531600,
+      "receipt": {
+        "status": "pass",
+        "domain": "in-domain finite FP32 value shift at original shape; not the publisher distribution",
+        "steps": [
+          {
+            "inputs": [
+              {
+                "shape": [
+                  2048,
+                  2048
+                ],
+                "stride": [
+                  2048,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              },
+              {
+                "shape": [
+                  2048,
+                  2048
+                ],
+                "stride": [
+                  2048,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "69f8163510fe6097054b79f76a85e6ed5513708bddbda26c72edcbf989cbe93d",
+              "3122bf9f8288775454bc64e19bac9b27c58de07e0c9a5f9f6c80c24214faa62e"
+            ],
+            "after_sha256": [
+              "69f8163510fe6097054b79f76a85e6ed5513708bddbda26c72edcbf989cbe93d",
+              "3122bf9f8288775454bc64e19bac9b27c58de07e0c9a5f9f6c80c24214faa62e"
+            ],
+            "storage_reused": false,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                2048,
+                2048
+              ],
+              "stride": [
+                2048,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "69f8163510fe6097054b79f76a85e6ed5513708bddbda26c72edcbf989cbe93d",
+            "oracle": {
+              "passed": true,
+              "elements": 4194304,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 4194304,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          }
+        ]
+      },
+      "ended_utc": "2026-12-03T19:29:33.268332+00:00"
+    },
+    {
+      "key": [
+        "matmul",
+        "state",
+        9049
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:33.275408+00:00",
+      "charged_ns": 5391200,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 5391200,
+      "receipt": {
+        "status": "pass",
+        "domain": "in-domain repeated calls on bounded shape; runner reuses operand storage",
+        "steps": [
+          {
+            "inputs": [
+              {
+                "shape": [
+                  64,
+                  64
+                ],
+                "stride": [
+                  64,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              },
+              {
+                "shape": [
+                  64,
+                  64
+                ],
+                "stride": [
+                  64,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "d68440f7eb75f52928cc52dc3ba9ba98824c9a5577093c53ae720c34d76e39c1",
+              "4fd76da7d31dd52593085ac181008842b1c02e44aa01eaeef28736b525128414"
+            ],
+            "after_sha256": [
+              "d68440f7eb75f52928cc52dc3ba9ba98824c9a5577093c53ae720c34d76e39c1",
+              "4fd76da7d31dd52593085ac181008842b1c02e44aa01eaeef28736b525128414"
+            ],
+            "storage_reused": false,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                64,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "8b9cf2f3d0431cec088466c8807aed5246e78a6b5b0a687d1ae3cad9b3abe363",
+            "oracle": {
+              "passed": true,
+              "elements": 4096,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 4096,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          },
+          {
+            "inputs": [
+              {
+                "shape": [
+                  64,
+                  64
+                ],
+                "stride": [
+                  64,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              },
+              {
+                "shape": [
+                  64,
+                  64
+                ],
+                "stride": [
+                  64,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "93bf65a844e8bc5bcec140ca5725a0d846119a598cae0a3ff7c9347253dd50e0",
+              "2e1535b87ead177763c9579ca51e380749fb4637bb1623d983c5b9ca1eadb655"
+            ],
+            "after_sha256": [
+              "93bf65a844e8bc5bcec140ca5725a0d846119a598cae0a3ff7c9347253dd50e0",
+              "2e1535b87ead177763c9579ca51e380749fb4637bb1623d983c5b9ca1eadb655"
+            ],
+            "storage_reused": true,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                64,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "af370fe1a54e930661b41c7235c8f27cfa01158066d792ad703a3d45d12dd913",
+            "oracle": {
+              "passed": true,
+              "elements": 4096,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 4096,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          },
+          {
+            "inputs": [
+              {
+                "shape": [
+                  64,
+                  64
+                ],
+                "stride": [
+                  64,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              },
+              {
+                "shape": [
+                  64,
+                  64
+                ],
+                "stride": [
+                  64,
+                  1
+                ],
+                "offset": 0,
+                "dtype": "torch.float32",
+                "device": "cuda:0"
+              }
+            ],
+            "storage_sha256": [
+              "d68440f7eb75f52928cc52dc3ba9ba98824c9a5577093c53ae720c34d76e39c1",
+              "4fd76da7d31dd52593085ac181008842b1c02e44aa01eaeef28736b525128414"
+            ],
+            "after_sha256": [
+              "d68440f7eb75f52928cc52dc3ba9ba98824c9a5577093c53ae720c34d76e39c1",
+              "4fd76da7d31dd52593085ac181008842b1c02e44aa01eaeef28736b525128414"
+            ],
+            "storage_reused": true,
+            "changed_inputs": [],
+            "output": {
+              "shape": [
+                64,
+                64
+              ],
+              "stride": [
+                64,
+                1
+              ],
+              "offset": 0,
+              "dtype": "torch.float32",
+              "device": "cuda:0"
+            },
+            "output_sha256": "8b9cf2f3d0431cec088466c8807aed5246e78a6b5b0a687d1ae3cad9b3abe363",
+            "oracle": {
+              "passed": true,
+              "elements": 4096,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            },
+            "pytorch_control": {
+              "passed": true,
+              "elements": 4096,
+              "mismatches": 0,
+              "max_abs_finite_error": 0.0
+            }
+          }
+        ]
+      },
+      "ended_utc": "2026-12-03T19:29:33.287351+00:00"
+    },
+    {
+      "key": [
+        "matmul",
+        "layout",
+        9049
+      ],
+      "state": "completed",
+      "started_utc": "2026-12-03T19:29:33.294008+00:00",
+      "charged_ns": 79000,
+      "charge_basis": "observed_action_wall",
+      "observed_ns": 79000,
+      "receipt": {
+        "status": "unsupported",
+        "domain": "unsupported: contiguous matrices required for dispatch",
+        "reason": "unsupported: contiguous matrices required for dispatch",
+        "steps": []
+      },
+      "ended_utc": "2026-12-03T19:29:33.301219+00:00"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="360" viewBox="0 0 820 360">
+<title>Measured detection versus replayed probe cost</title><rect width="820" height="360" fill="white"/>
+<g font-family="sans-serif" fill="#222"><text x="20" y="24">Detection versus summed probe cost (four budget points per policy)</text>
+<path d="M75 55v245h510" fill="none" stroke="#333"/>
+<text x="22" y="60">100%</text><text x="38" y="304">0%</text>
+<text x="80" y="329">0</text><text x="510" y="329">5.17 ms</text>
+<text x="212" y="347">Mean probe wall time / candidate</text>
+<polyline points="179.53,177.50 249.91,128.50 354.34,55.00 363.39,55.00" fill="none" stroke="#314868" stroke-width="2"/>
+<circle cx="179.53" cy="177.50" r="3" fill="#314868"><title>manual, quarter: 5/10</title></circle>
+<circle cx="249.91" cy="128.50" r="3" fill="#314868"><title>manual, half: 7/10</title></circle>
+<circle cx="354.34" cy="55.00" r="3" fill="#314868"><title>manual, typical: 10/10</title></circle>
+<circle cx="363.39" cy="55.00" r="3" fill="#314868"><title>manual, unlimited: 10/10</title></circle>
+<text x="610" y="62" fill="#314868">manual</text>
+<polyline points="179.53,177.50 253.95,104.00 347.74,55.00 356.70,55.00" fill="none" stroke="#a44500" stroke-width="2"/>
+<circle cx="179.53" cy="177.50" r="3" fill="#a44500"><title>pooled_static, quarter: 5/10</title></circle>
+<circle cx="253.95" cy="104.00" r="3" fill="#a44500"><title>pooled_static, half: 8/10</title></circle>
+<circle cx="347.74" cy="55.00" r="3" fill="#a44500"><title>pooled_static, typical: 10/10</title></circle>
+<circle cx="356.70" cy="55.00" r="3" fill="#a44500"><title>pooled_static, unlimited: 10/10</title></circle>
+<text x="610" y="93" fill="#a44500">pooled_static</text>
+<polyline points="179.38,177.50 244.79,128.50 363.34,55.00 368.40,55.00" fill="none" stroke="#467934" stroke-width="2"/>
+<circle cx="179.38" cy="177.50" r="3" fill="#467934"><title>context_static, quarter: 5/10</title></circle>
+<circle cx="244.79" cy="128.50" r="3" fill="#467934"><title>context_static, half: 7/10</title></circle>
+<circle cx="363.34" cy="55.00" r="3" fill="#467934"><title>context_static, typical: 10/10</title></circle>
+<circle cx="368.40" cy="55.00" r="3" fill="#467934"><title>context_static, unlimited: 10/10</title></circle>
+<text x="610" y="124" fill="#467934">context_static</text>
+<polyline points="179.38,177.50 244.79,128.50 363.34,55.00 368.40,55.00" fill="none" stroke="#845095" stroke-width="2"/>
+<circle cx="179.38" cy="177.50" r="3" fill="#845095"><title>status_only, quarter: 5/10</title></circle>
+<circle cx="244.79" cy="128.50" r="3" fill="#845095"><title>status_only, half: 7/10</title></circle>
+<circle cx="363.34" cy="55.00" r="3" fill="#845095"><title>status_only, typical: 10/10</title></circle>
+<circle cx="368.40" cy="55.00" r="3" fill="#845095"><title>status_only, unlimited: 10/10</title></circle>
+<text x="610" y="155" fill="#845095">status_only</text>
+<polyline points="179.38,177.50 244.79,128.50 363.34,55.00 368.40,55.00" fill="none" stroke="#007c83" stroke-width="2"/>
+<circle cx="179.38" cy="177.50" r="3" fill="#007c83"><title>adaptive, quarter: 5/10</title></circle>
+<circle cx="244.79" cy="128.50" r="3" fill="#007c83"><title>adaptive, half: 7/10</title></circle>
+<circle cx="363.34" cy="55.00" r="3" fill="#007c83"><title>adaptive, typical: 10/10</title></circle>
+<circle cx="368.40" cy="55.00" r="3" fill="#007c83"><title>adaptive, unlimited: 10/10</title></circle>
+<text x="610" y="186" fill="#007c83">adaptive</text>
+<polyline points="191.49,177.50 303.32,128.50 551.30,55.00 585.00,55.00" fill="none" stroke="#a63249" stroke-width="2"/>
+<circle cx="191.49" cy="177.50" r="3" fill="#a63249"><title>exhaustive, quarter: 5/10</title></circle>
+<circle cx="303.32" cy="128.50" r="3" fill="#a63249"><title>exhaustive, half: 7/10</title></circle>
+<circle cx="551.30" cy="55.00" r="3" fill="#a63249"><title>exhaustive, typical: 10/10</title></circle>
+<circle cx="585.00" cy="55.00" r="3" fill="#a63249"><title>exhaustive, unlimited: 10/10</title></circle>
+<text x="610" y="217" fill="#a63249">exhaustive</text>
+</g></svg>
