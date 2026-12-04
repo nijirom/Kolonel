@@ -1,0 +1,118 @@
+{
+  "candidate_id": "kb_samples.llama-3.1-70b.L1.T38.s0",
+  "lineage_id": "kb_samples.L1_T38_38_L1Norm_.lin_a3acaec2a5141d7b",
+  "source_repo": "ScalingIntelligence/kernelbench-samples",
+  "dataset_revision": "b32b70bf2d84c7395a94a214e83183152233f298",
+  "raw_source_sha256": "43ef2fe5f13937ac66e8036b57048309e897d9ddde60042f9b5c987383d90167",
+  "device_unit_sha256": "7a84853b8494b422dc65f9a74ca0c454d1df3c5eafe840be16847c4f17e6dab0",
+  "operator_family": "normalization",
+  "op_name": "38_L1Norm_",
+  "reference_op": "l1_norm",
+  "language": "cuda_nvrtc",
+  "model_or_agent": "meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo",
+  "probe_id": "t2_noncontiguous_layout",
+  "seed": 4181,
+  "verdict": "extended_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "extended_contract_failure",
+    "fresh_seed_verdict": "extended_contract_failure"
+  },
+  "paired_contiguous_control": {
+    "verdict": "passed_tested_protocol",
+    "mismatches": 0
+  },
+  "first_failing_step": {
+    "step_tag": "strided_offset1_stride2",
+    "inputs": [
+      {
+        "shape": [
+          4,
+          128
+        ],
+        "stride": [
+          256,
+          2
+        ],
+        "offset": 1,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "995c5c449bd73873e1eb589d83b5e18d6d9aaaeba5ead64cd5e97edf55c2a850"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "b7e3a0080cf133b23732e96ca281df6b8438bab0dbd1967074394b26a8b8b180",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 512,
+      "mismatches": 512,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.038175725517047905,
+      "max_rel_finite_error": 297.80809920993744,
+      "first": {
+        "flat_index": 0,
+        "expected": -0.0024785391495413455,
+        "actual": -0.0002280560729559511,
+        "tolerance": 2.012392695747707e-05
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 512,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 9.998333029559436e-10,
+      "max_rel_finite_error": 6.327479314899371e-08
+    },
+    "event_ms": 0.2027519941329956,
+    "host_sync_ns": 242000,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        4,
+        128
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        1,
+        7
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          1,
+          7
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 7,
+        "mismatches": 7,
+        "nonfinite_actual": 0,
+        "nonfinite_expected": 0,
+        "max_abs_finite_error": 0.388156776359704,
+        "max_rel_finite_error": 6.4741709404509695,
+        "first": {
+          "flat_index": 0,
+          "expected": -0.17690802012078502,
+          "actual": -0.011596701107919216,
+          "tolerance": 2.8845401006039253e-05
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M2_indexing_or_stride_blind",
+  "root_cause_note": "Device kernel indexes flattened row-major memory assuming contiguous unit inner stride while archived host wrapper omits a .contiguous() check; paired contiguous control passes with 0 mismatches."
+}

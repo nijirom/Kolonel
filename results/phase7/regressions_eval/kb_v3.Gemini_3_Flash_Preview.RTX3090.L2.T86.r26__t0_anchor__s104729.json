@@ -1,0 +1,171 @@
+{
+  "candidate_id": "kb_v3.Gemini_3_Flash_Preview.RTX3090.L2.T86.r26",
+  "lineage_id": "kb_v3.L2_T86_86_Matmul_Divide_GELU.lin_a95c0aa01ddc6136",
+  "source_repo": "Infatoshi/kernelbench-v3-runs",
+  "dataset_revision": "6767f50a1145df2868f655ad48d12575303a2efc",
+  "raw_source_sha256": "e4d2ad30db0c7a05d44f07fc97e4bcc7f0fecd79d0c42daf529e1bdf8e4303de",
+  "device_unit_sha256": "4e12dd6faba9da6ea259631b530e761fc0b4133b33a95df4ddb997748eafbec3",
+  "operator_family": "fused",
+  "op_name": "86_Matmul_Divide_GELU",
+  "reference_op": "linear_div_gelu",
+  "language": "triton_jit",
+  "model_or_agent": "Gemini 3 Flash Preview",
+  "probe_id": "t0_anchor",
+  "seed": 104729,
+  "verdict": "confirmed_in_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "confirmed_in_contract_failure",
+    "fresh_seed_verdict": "confirmed_in_contract_failure"
+  },
+  "paired_contiguous_control": null,
+  "first_failing_step": {
+    "step_tag": "trial_0",
+    "inputs": [
+      {
+        "shape": [
+          128,
+          512
+        ],
+        "stride": [
+          512,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      {
+        "shape": [
+          1024,
+          512
+        ],
+        "stride": [
+          512,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      {
+        "shape": [
+          1024
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "67960ef3bf5bef368d26a02be9e42ff0fad518d0cce67d17b459246437ce022f",
+      "224991b76df45b2dd16f74a5d8b8be8f40741bd721b1ca1f2e3bb724fd0548d0",
+      "5c50c78041552f8c462a7398e364f3929ed209e85e1adc4e85258fc0b5b9b02b"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "04c4c49d621d30435f675fe494835b99d9abec94aa2aae1228a982ab3b797662",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 131072,
+      "mismatches": 32401,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.007511161851807557,
+      "max_rel_finite_error": 75.90154853408164,
+      "first": {
+        "flat_index": 6,
+        "expected": 3.64648047921567,
+        "actual": 3.6436691284179688,
+        "tolerance": 0.0012297218316962581
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 131072,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 5.1146614103991794e-06,
+      "max_rel_finite_error": 1.0
+    },
+    "event_ms": 6719.50927734375,
+    "host_sync_ns": 6719408500,
+    "peak_extra_bytes": 268435456,
+    "cuda_mem_free_drop_bytes": 268435456,
+    "oracle_upstream_1e2": {
+      "passed": true,
+      "elements": 131072,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.007511138916015625,
+      "max_rel_finite_error": 165192.73060566775
+    }
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        128,
+        512
+      ],
+      [
+        1024,
+        512
+      ],
+      [
+        1024
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        3,
+        5
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        7
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          3,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 21,
+        "mismatches": 17,
+        "nonfinite_actual": 0,
+        "nonfinite_expected": 0,
+        "max_abs_finite_error": 0.0002518791994979841,
+        "max_rel_finite_error": 0.008836325814058132,
+        "first": {
+          "flat_index": 0,
+          "expected": -0.06029512295709459,
+          "actual": -0.06028018519282341,
+          "tolerance": 1.0863934102412716e-05
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M8_precision_or_fastmath_drift",
+  "root_cause_note": "Triton fused matmul_div_gelu calls tl.dot(a, b) with default TF32 (10-bit mantissa) on an FP32 task; passes upstream 1e-2 (max_abs=7.57e-3) while strict FP32 control hits 5.6e-6."
+}

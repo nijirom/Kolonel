@@ -8,3 +8,5 @@ __pycache__/
 *.sqlite3-wal
 *.sqlite3-shm
 *.worker-lock
+results/phase7/**/compile_cache/
+results/phase7/**/*.sqlite3

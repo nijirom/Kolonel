@@ -1,0 +1,118 @@
+{
+  "candidate_id": "kb_samples.claude-3.5-sonnet.L1.T23.s0",
+  "lineage_id": "kb_samples.L1_T23_23_Softmax.lin_75f07e032f0b6043",
+  "source_repo": "ScalingIntelligence/kernelbench-samples",
+  "dataset_revision": "b32b70bf2d84c7395a94a214e83183152233f298",
+  "raw_source_sha256": "70254545250aefb539cef51a580d78ff0341b378880d2ec4f480174237ee2435",
+  "device_unit_sha256": "c182be51302ff6bdbfce18455b835d8494cdbd87c10fb319df7bbeb5e7b8fdba",
+  "operator_family": "softmax",
+  "op_name": "23_Softmax",
+  "reference_op": "softmax",
+  "language": "cuda_nvrtc",
+  "model_or_agent": "claude-3-5-sonnet-20241022",
+  "probe_id": "t2_noncontiguous_layout",
+  "seed": 104729,
+  "verdict": "extended_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "extended_contract_failure",
+    "fresh_seed_verdict": "extended_contract_failure"
+  },
+  "paired_contiguous_control": {
+    "verdict": "passed_tested_protocol",
+    "mismatches": 0
+  },
+  "first_failing_step": {
+    "step_tag": "strided_offset1_stride2",
+    "inputs": [
+      {
+        "shape": [
+          4,
+          256
+        ],
+        "stride": [
+          512,
+          2
+        ],
+        "offset": 1,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "1320030d2a9ed4250ee8cc400828d5cc95576fa5e205534bb208d8f648c64e4b"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "a12c6e0dd3612431f602fcc87aea3d93459013723f10ae6ef7730773fb0f9348",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 1024,
+      "mismatches": 1023,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.08450884733451444,
+      "max_rel_finite_error": 67.98283449428824,
+      "first": {
+        "flat_index": 0,
+        "expected": 0.003477471322344123,
+        "actual": 4.543981579896439e-10,
+        "tolerance": 1.0034774713223442e-05
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 1024,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 3.0866794953343657e-09,
+      "max_rel_finite_error": 3.463222399926543e-07
+    },
+    "event_ms": 0.187391996383667,
+    "host_sync_ns": 222700,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        4,
+        256
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        1,
+        7
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          1,
+          7
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 7,
+        "mismatches": 7,
+        "nonfinite_actual": 0,
+        "nonfinite_expected": 0,
+        "max_abs_finite_error": 0.22809285973969703,
+        "max_rel_finite_error": 2.1673496423229506,
+        "first": {
+          "flat_index": 0,
+          "expected": 0.03086553403445229,
+          "actual": 4.246726970080772e-09,
+          "tolerance": 1.0308655340344523e-05
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M2_indexing_or_stride_blind",
+  "root_cause_note": "Assumes unit-stride contiguous layout without consulting tensor strides; packing identical logical values contiguously eliminates 100% of mismatches (paired_contiguous_control.mismatches == 0)."
+}

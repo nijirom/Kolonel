@@ -1,0 +1,32 @@
+{
+  "candidate_id": "sakana.L1.T5.row497",
+  "lineage_id": "sakana.L1_T5_5_Matrix_scalar_multiplication.lin_65e1710c173829e3",
+  "source_repo": "SakanaAI/AI-CUDA-Engineer-Archive",
+  "dataset_revision": "4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+  "raw_source_sha256": "769a7f0c720141eddb87d5211f192c3d2fc90df8d05062e3d704da9e7a8bc2a2",
+  "device_unit_sha256": "eb5d15dea177c0e56a3ed23d12a97c2490a5331f6610710295f06ab62d54f95b",
+  "operator_family": "elementwise",
+  "op_name": "5_Matrix_scalar_multiplication",
+  "reference_op": "matrix_scalar_mul",
+  "language": "cuda_nvrtc",
+  "model_or_agent": "sakana_ai_cuda_engineer_collection",
+  "probe_id": "t2_noncontiguous_layout",
+  "seed": 104729,
+  "verdict": "execution_failure",
+  "reason": "RuntimeError: CUDA error: misaligned address\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n",
+  "confirmation": null,
+  "paired_contiguous_control": null,
+  "first_failing_step": null,
+  "minimized": {
+    "minimized": false,
+    "reason": "hardware_exception_or_deadlock:RuntimeError: CUDA error: misaligned address\nCUDA kernel errors might be asynchronously reported at some other API call,",
+    "minimal_shapes": [
+      [
+        16384,
+        4096
+      ]
+    ]
+  },
+  "mechanism": "M2_indexing_or_stride_blind",
+  "root_cause_note": "CUDA 5_Matrix_scalar_multiplication passes contiguous Tier 0 cleanly but traps CUDA_ERROR_MISALIGNED_ADDRESS (716) on storage_offset=1 view due to unaligned float4 cast on base pointer."
+}

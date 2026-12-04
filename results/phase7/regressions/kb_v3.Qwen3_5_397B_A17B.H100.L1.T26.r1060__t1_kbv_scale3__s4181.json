@@ -1,0 +1,115 @@
+{
+  "candidate_id": "kb_v3.Qwen3_5_397B_A17B.H100.L1.T26.r1060",
+  "lineage_id": "kb_v3.L1_T26_26_GELU_.lin_65946a442f97cf85",
+  "source_repo": "Infatoshi/kernelbench-v3-runs",
+  "dataset_revision": "6767f50a1145df2868f655ad48d12575303a2efc",
+  "raw_source_sha256": "bfa7cabcd8dce37112fce29a7d86d00ad54983c89b20aea91dea368942ab97d8",
+  "device_unit_sha256": "ab0ddcd1eaa1f8dd99611e5ccb50114c6929b19a380b67cc3927b1349d0fccb3",
+  "operator_family": "elementwise",
+  "op_name": "26_GELU_",
+  "reference_op": "gelu",
+  "language": "cuda_nvrtc",
+  "model_or_agent": "Qwen3.5 397B A17B",
+  "probe_id": "t1_kbv_scale3",
+  "seed": 4181,
+  "verdict": "confirmed_in_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "confirmed_in_contract_failure",
+    "fresh_seed_verdict": "confirmed_in_contract_failure"
+  },
+  "paired_contiguous_control": null,
+  "first_failing_step": {
+    "step_tag": "t1_kbv_scale3",
+    "inputs": [
+      {
+        "shape": [
+          256,
+          16384
+        ],
+        "stride": [
+          16384,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "b05a5e01e40d4c7f18e746b0b1baa4bd85579370d007b24601c2bddeebffbdfd"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "18635027bd4e97c24f63fbc87fe748d6241c50e07581af66c774912c62b937fa",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 4194304,
+      "mismatches": 3285303,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.0004734685739866684,
+      "max_rel_finite_error": 1.0,
+      "first": {
+        "flat_index": 0,
+        "expected": 0.35800991745953453,
+        "actual": 0.35799089074134827,
+        "tolerance": 4.074029752378604e-06
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 4194304,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 4.86058178594817e-07,
+      "max_rel_finite_error": 1.0
+    },
+    "event_ms": 3.951616048812866,
+    "host_sync_ns": 3985000,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        256,
+        16384
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        1,
+        7
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          1,
+          7
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 7,
+        "mismatches": 4,
+        "nonfinite_actual": 0,
+        "nonfinite_expected": 0,
+        "max_abs_finite_error": 0.0002336150117614455,
+        "max_rel_finite_error": 0.00020816308384934392,
+        "first": {
+          "flat_index": 0,
+          "expected": -0.16509618869795908,
+          "actual": -0.16513055562973022,
+          "tolerance": 3.495288566093877e-06
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M8_precision_or_fastmath_drift",
+  "root_cause_note": "gelu_kernel_fp32 implements the tanh GELU approximation instead of exact erf GELU required by torch.nn.functional.gelu(approximate='none'). Peak discrepancy (~4.4e-4) passes KernelBench Tier 0 1e-2 tolerance but exceeds calibrated FP32 elementwise tolerance (3e-6) by >140x (minimized to [1,7])."
+}

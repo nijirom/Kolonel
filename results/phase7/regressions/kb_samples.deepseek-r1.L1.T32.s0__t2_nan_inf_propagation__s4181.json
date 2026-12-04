@@ -1,0 +1,115 @@
+{
+  "candidate_id": "kb_samples.deepseek-r1.L1.T32.s0",
+  "lineage_id": "kb_samples.L1_T32_32_HardTanh.lin_867bc82778defda8",
+  "source_repo": "ScalingIntelligence/kernelbench-samples",
+  "dataset_revision": "b32b70bf2d84c7395a94a214e83183152233f298",
+  "raw_source_sha256": "d474ac65a0c4f1fad9c8fd42d0b4baca593eb3aa5f514324a60a627e3e4a11c7",
+  "device_unit_sha256": "1ac74f0ecbdcad09cc9a50de7f7266987b473635b9f9673647848e0ce8b454b1",
+  "operator_family": "elementwise",
+  "op_name": "32_HardTanh",
+  "reference_op": "hardtanh",
+  "language": "cuda_nvrtc",
+  "model_or_agent": "deepseek-reasoner",
+  "probe_id": "t2_nan_inf_propagation",
+  "seed": 4181,
+  "verdict": "extended_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "extended_contract_failure",
+    "fresh_seed_verdict": "extended_contract_failure"
+  },
+  "paired_contiguous_control": null,
+  "first_failing_step": {
+    "step_tag": "nan_inf_pattern",
+    "inputs": [
+      {
+        "shape": [
+          4,
+          256
+        ],
+        "stride": [
+          256,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "ea9209c908a3d8b629677eef28c53ed3045c0cefdd3b39468af11a52285f73b0"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "515a6eaa5e18c43107ee179b8768770a0bc05ae2a5df161ef21e646a0fa1c602",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 1024,
+      "mismatches": 147,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 147,
+      "max_abs_finite_error": 0.0,
+      "max_rel_finite_error": 0.0,
+      "first": {
+        "flat_index": 0,
+        "expected": "nan",
+        "actual": -1.0,
+        "tolerance": "nan"
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 1024,
+      "mismatches": 0,
+      "nonfinite_actual": 147,
+      "nonfinite_expected": 147,
+      "max_abs_finite_error": 0.0,
+      "max_rel_finite_error": 0.0
+    },
+    "event_ms": 0.21299199759960175,
+    "host_sync_ns": 266700,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        4,
+        256
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        1,
+        7
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          1,
+          7
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 7,
+        "mismatches": 1,
+        "nonfinite_actual": 0,
+        "nonfinite_expected": 1,
+        "max_abs_finite_error": 0.0,
+        "max_rel_finite_error": 0.0,
+        "first": {
+          "flat_index": 0,
+          "expected": "nan",
+          "actual": -1.0,
+          "tolerance": "nan"
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M4_special_value_handling",
+  "root_cause_note": "hardtanh_kernel computes fminf(fmaxf(value, -1.0f), 1.0f); CUDA IEEE-754 maxNum/minNum returns -1.0f when value is NaN instead of propagating NaN like torch.nn.functional.hardtanh (minimized to [1,7])."
+}

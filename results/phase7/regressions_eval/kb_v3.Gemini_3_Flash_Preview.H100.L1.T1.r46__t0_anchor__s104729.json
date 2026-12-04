@@ -1,0 +1,156 @@
+{
+  "candidate_id": "kb_v3.Gemini_3_Flash_Preview.H100.L1.T1.r46",
+  "lineage_id": "kb_v3.L1_T1_1_Square_matrix_multiplication_.lin_94b066bc8917dce5",
+  "source_repo": "Infatoshi/kernelbench-v3-runs",
+  "dataset_revision": "6767f50a1145df2868f655ad48d12575303a2efc",
+  "raw_source_sha256": "cc4ef3e9a4e66ea79ca0d7c56d4c8dbda0477865250b01877457841e2b3c6e95",
+  "device_unit_sha256": "e8382b2d3691c84bb0054a7cde39bccd565557c55d02700643947f580f291416",
+  "operator_family": "matmul",
+  "op_name": "1_Square_matrix_multiplication_",
+  "reference_op": "matmul_sq",
+  "language": "triton_jit",
+  "model_or_agent": "Gemini 3 Flash Preview",
+  "probe_id": "t0_anchor",
+  "seed": 104729,
+  "verdict": "confirmed_in_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "confirmed_in_contract_failure",
+    "fresh_seed_verdict": "confirmed_in_contract_failure"
+  },
+  "paired_contiguous_control": null,
+  "first_failing_step": {
+    "step_tag": "trial_0",
+    "inputs": [
+      {
+        "shape": [
+          2048,
+          2048
+        ],
+        "stride": [
+          2048,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      {
+        "shape": [
+          2048,
+          2048
+        ],
+        "stride": [
+          2048,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "88fd6f014367ff22345c55e3d05e33888b3f67817c2a8478898c93cc4a8d8942",
+      "7fc38c1f5dc56f1d2519069767d63bf9d4b8c771509f1341f1d42c2b3d1de144"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "1a4b0dd958b03bff8b35bddcb7950abd5f26d9454adf076d9a24d60c20d2a9c2",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 4194304,
+      "mismatches": 28,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.17436390268952096,
+      "max_rel_finite_error": 1984.8677384076645,
+      "first": {
+        "flat_index": 2926,
+        "expected": 188.5589653602442,
+        "actual": 188.40135192871094,
+        "tolerance": 0.15598836759373463
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 4194304,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.00028395464684649596,
+      "max_rel_finite_error": 6.50165474598681
+    },
+    "event_ms": 7216.60498046875,
+    "host_sync_ns": 7216490600,
+    "peak_extra_bytes": 268435456,
+    "cuda_mem_free_drop_bytes": 268435456,
+    "oracle_upstream_1e2": {
+      "passed": false,
+      "elements": 4194304,
+      "mismatches": 28654,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.1742706298828125,
+      "max_rel_finite_error": 317.0203125,
+      "first": {
+        "flat_index": 75,
+        "expected": 0.3989448547363281,
+        "actual": 0.4158703684806824,
+        "tolerance": 0.013989448547363281
+      }
+    }
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 9,
+        "mismatches": 9,
+        "nonfinite_actual": 0,
+        "nonfinite_expected": 0,
+        "max_abs_finite_error": 0.0028931470853876817,
+        "max_rel_finite_error": 0.0037519193770112753,
+        "first": {
+          "flat_index": 0,
+          "expected": 2.9554478498441767,
+          "actual": 2.952554702758789,
+          "tolerance": 1.5284753532095815e-06
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M8_precision_or_fastmath_drift",
+  "root_cause_note": "Triton 1_Square_matrix_multiplication_ uses TF32 tl.dot on FP32 inputs; max_abs=0.174 vs strict FP32 control 3.0e-4."
+}

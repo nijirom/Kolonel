@@ -1,0 +1,113 @@
+{
+  "candidate_id": "kb_v3.Qwen3_5_397B_A17B.H100.L1.T3.r1062",
+  "lineage_id": "kb_v3.L1_T3_3_Batched_matrix_multiplication.lin_512eced26210a997",
+  "source_repo": "Infatoshi/kernelbench-v3-runs",
+  "dataset_revision": "6767f50a1145df2868f655ad48d12575303a2efc",
+  "raw_source_sha256": "1e21b8a55209d6ee3e4fb5bb4dd13e97bc853ab656cd5e032ea3c659b2a18d34",
+  "device_unit_sha256": "6cb4a065e2d038508e926874cba95c18c8a742ea477a84d42d6bca66341ead4e",
+  "operator_family": "matmul",
+  "op_name": "3_Batched_matrix_multiplication",
+  "reference_op": "bmm",
+  "language": "triton_jit",
+  "model_or_agent": "Qwen3.5 397B A17B",
+  "probe_id": "t0_anchor",
+  "seed": 104729,
+  "verdict": "confirmed_in_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "confirmed_in_contract_failure",
+    "fresh_seed_verdict": "confirmed_in_contract_failure"
+  },
+  "paired_contiguous_control": null,
+  "first_failing_step": {
+    "step_tag": "trial_0",
+    "inputs": [
+      {
+        "shape": [
+          128,
+          128,
+          256
+        ],
+        "stride": [
+          32768,
+          256,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      {
+        "shape": [
+          128,
+          256,
+          512
+        ],
+        "stride": [
+          131072,
+          512,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "88fd6f014367ff22345c55e3d05e33888b3f67817c2a8478898c93cc4a8d8942",
+      "0ed6509f4a28a7cc2c8131a88000ca8a8c40b6157b0f94dfdafdf6e3ceffce0c"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "994bd3e53ce38d5362f56e55310668fca712cc5cad89b74f8262d4c8d320199e",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 8388608,
+      "mismatches": 7049985,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.07079044219257469,
+      "max_rel_finite_error": 16172.475601630835,
+      "first": {
+        "flat_index": 0,
+        "expected": 10.732002451486853,
+        "actual": 10.72536849975586,
+        "tolerance": 0.0022898396770296616
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 8388608,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 6.0377414158097054e-05,
+      "max_rel_finite_error": 3.4185293937059935
+    },
+    "event_ms": 2795.114501953125,
+    "host_sync_ns": 2795101900,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0,
+    "oracle_upstream_1e2": {
+      "passed": false,
+      "elements": 8388608,
+      "mismatches": 3541,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.07079315185546875,
+      "max_rel_finite_error": 3660.92260335903,
+      "first": {
+        "flat_index": 6362,
+        "expected": 0.09540829062461853,
+        "actual": 0.10684698820114136,
+        "tolerance": 0.010954082906246186
+      }
+    }
+  },
+  "minimized": {
+    "minimized": false,
+    "reason": "shrinker_error:RuntimeError:batch1 must be a 3D tensor"
+  },
+  "mechanism": "M8_precision_or_fastmath_drift",
+  "root_cause_note": "Triton 3_Batched_matrix_multiplication calls default-TF32 tl.dot(a, b) on FP32 inputs; max_abs=0.071 vs strict FP32 control 6.5e-5."
+}

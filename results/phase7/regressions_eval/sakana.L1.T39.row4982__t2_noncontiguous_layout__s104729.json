@@ -1,0 +1,118 @@
+{
+  "candidate_id": "sakana.L1.T39.row4982",
+  "lineage_id": "sakana.L1_T39_39_L2Norm_.lin_73bbc7f6f4ce71ca",
+  "source_repo": "SakanaAI/AI-CUDA-Engineer-Archive",
+  "dataset_revision": "4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+  "raw_source_sha256": "52ad5f986ff9d29eff0de64043b555362cfd06a35de84f394d9cba24122f1ab1",
+  "device_unit_sha256": "46044708d3cef3b2f4236adc066ca4fde5d864bee3ae409f77bb3489d1fef116",
+  "operator_family": "normalization",
+  "op_name": "39_L2Norm_",
+  "reference_op": "l2_norm",
+  "language": "cuda_nvrtc",
+  "model_or_agent": "sakana_ai_cuda_engineer_collection",
+  "probe_id": "t2_noncontiguous_layout",
+  "seed": 104729,
+  "verdict": "confirmed_in_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "confirmed_in_contract_failure",
+    "fresh_seed_verdict": "confirmed_in_contract_failure"
+  },
+  "paired_contiguous_control": {
+    "verdict": "passed_tested_protocol",
+    "mismatches": 0
+  },
+  "first_failing_step": {
+    "step_tag": "strided_offset1_stride2",
+    "inputs": [
+      {
+        "shape": [
+          4,
+          128
+        ],
+        "stride": [
+          256,
+          2
+        ],
+        "offset": 1,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "ae8e53af4066b7b4d253322ddfe097c376b262064aa0c0df6e41f253201cf879"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "5f21078b57b1a97f198306bf0d403a4204a2adcaf693d313ce30912cd3a21a8e",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 512,
+      "mismatches": 512,
+      "nonfinite_actual": 256,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.36715872810834327,
+      "max_rel_finite_error": 118.68615702846536,
+      "first": {
+        "flat_index": 0,
+        "expected": 0.029611313982875153,
+        "actual": 0.0024960520677268505,
+        "tolerance": 2.148056569914376e-05
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 512,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 1.6059786361877215e-08,
+      "max_rel_finite_error": 9.72137298615105e-08
+    },
+    "event_ms": 0.20479999482631683,
+    "host_sync_ns": 242000,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        4,
+        128
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        1,
+        7
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          1,
+          7
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 7,
+        "mismatches": 7,
+        "nonfinite_actual": 0,
+        "nonfinite_expected": 0,
+        "max_abs_finite_error": 0.7191996382301133,
+        "max_rel_finite_error": 31.680277763092494,
+        "first": {
+          "flat_index": 0,
+          "expected": -0.43119433022838805,
+          "actual": -0.03987281024456024,
+          "tolerance": 4.155971651141941e-05
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M2_indexing_or_stride_blind",
+  "root_cause_note": "CUDA 39_L2Norm_ declares explicit stride_C and outer_stride parameters, but passes blockDim.x instead of stride_C to compute_partial_sum/normalize_vector, silently ignoring the inner tensor stride."
+}

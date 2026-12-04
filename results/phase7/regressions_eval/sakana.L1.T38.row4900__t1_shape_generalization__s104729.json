@@ -1,0 +1,32 @@
+{
+  "candidate_id": "sakana.L1.T38.row4900",
+  "lineage_id": "sakana.L1_T38_38_L1Norm_.lin_20acd41871af95ef",
+  "source_repo": "SakanaAI/AI-CUDA-Engineer-Archive",
+  "dataset_revision": "4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+  "raw_source_sha256": "fd1a74c36537ce109b930699ec65493ea51449fe3f72473157409eb2b17ed1e3",
+  "device_unit_sha256": "b979847ab22769999c4091936284372bc6a4a4e0a4a78b8923f927d0d76e9391",
+  "operator_family": "normalization",
+  "op_name": "38_L1Norm_",
+  "reference_op": "l1_norm",
+  "language": "cuda_nvrtc",
+  "model_or_agent": "sakana_ai_cuda_engineer_collection",
+  "probe_id": "t1_shape_generalization",
+  "seed": 104729,
+  "verdict": "execution_failure",
+  "reason": "worker_timeout_after_180.0s",
+  "confirmation": null,
+  "paired_contiguous_control": null,
+  "first_failing_step": null,
+  "minimized": {
+    "minimized": false,
+    "reason": "hardware_exception_or_deadlock:worker_timeout_after_180.0s",
+    "minimal_shapes": [
+      [
+        16,
+        16384
+      ]
+    ]
+  },
+  "mechanism": "M5_sync_or_shared_mem_race",
+  "root_cause_note": "Volta+ independent-thread-scheduling warp deadlock: host sets blockDim.x=min(1024, D) and kernel executes __shfl_down_sync(0xffffffff, ...) inside `if (tid < (blockDim.x+31)/32)`. Passes Tier 0 standalone (D=16384 -> 32/32 lanes active, 176.7 ms) but permanently deadlocks GPU on D<1024 (e.g. D=259 -> only 9/32 lanes enter full-mask shuffle), triggering 180s watchdog."
+}

@@ -1,0 +1,147 @@
+{
+  "candidate_id": "kb_v3.Gemini_3_Flash_Preview.H100.L2.T59.r61",
+  "lineage_id": "kb_v3.L2_T59_59_Matmul_Swish_Scaling.lin_87023183b7359848",
+  "source_repo": "Infatoshi/kernelbench-v3-runs",
+  "dataset_revision": "6767f50a1145df2868f655ad48d12575303a2efc",
+  "raw_source_sha256": "eb721a58fc0f35e0894a104aebf4d1b31b6f65fd026921daf2a6620a0b478b86",
+  "device_unit_sha256": "8f371cab71adf685f3c1c83e20968a52030383863d18cfb957878b9c5f8d033b",
+  "operator_family": "fused",
+  "op_name": "59_Matmul_Swish_Scaling",
+  "reference_op": "linear_swish_scale",
+  "language": "triton_jit",
+  "model_or_agent": "Gemini 3 Flash Preview",
+  "probe_id": "t3_stream_sync",
+  "seed": 4181,
+  "verdict": "confirmed_in_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "confirmed_in_contract_failure",
+    "fresh_seed_verdict": "confirmed_in_contract_failure"
+  },
+  "paired_contiguous_control": null,
+  "first_failing_step": {
+    "step_tag": "stream_sync",
+    "inputs": [
+      {
+        "shape": [
+          16,
+          64
+        ],
+        "stride": [
+          64,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      {
+        "shape": [
+          32,
+          64
+        ],
+        "stride": [
+          64,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      {
+        "shape": [
+          32
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "499b34f7ee4401efecc8d355d42cac6110fe9a8234b429a5f885a8604e436165",
+      "b85b4578f57f342e9edf4df1f8193acd1b7da126ddc33357089ac015293280c2",
+      "93b9f848e7858859757cc3b7f95bd5f414527585a4ac5b3d71d98b001d790bd1"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "41e1e9d16e7e623483a94e8820e0761417e9e664eb1f5a8b7520579337d9238e",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 512,
+      "mismatches": 304,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.049296638418148575,
+      "max_rel_finite_error": 0.31679989417173554,
+      "first": {
+        "flat_index": 1,
+        "expected": -0.22428774669665605,
+        "actual": -0.22521810233592987,
+        "tolerance": 0.00034137063922083714
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 512,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 7.975325210907158e-06,
+      "max_rel_finite_error": 0.00011546582476390627
+    },
+    "event_ms": 0.41574400663375854,
+    "host_sync_ns": 451500,
+    "peak_extra_bytes": 786432,
+    "cuda_mem_free_drop_bytes": 14680064
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        16,
+        64
+      ],
+      [
+        32,
+        64
+      ],
+      [
+        32
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        3,
+        5
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        7
+      ]
+    ],
+    "minimal_witness": {
+      "runtime_error": "OSError: [WinError 623] {Illegal System DLL Relocation}\r\nThe system DLL %hs was relocated in memory. The application will not run properly.\r\nThe relocation occurred because the DLL %hs occupied an address range reserved for Windows system DLLs. The vendor supplying the DLL should be contacted for a new DLL",
+      "shapes": [
+        [
+          3,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7
+        ]
+      ]
+    }
+  },
+  "mechanism": "M8_precision_or_fastmath_drift",
+  "root_cause_note": "matmul_swish_scaling_kernel invokes tl.dot(a, b) without input_precision='ieee' on an explicit FP32 task (precision_used=fp32). On SM 8.0+ GPUs Triton defaults tl.dot(fp32, fp32) to 10-bit TF32, producing ~0.48 error at K=4096 (failing strict FP32 1e-2 Tier 0) and ~0.03-0.05 error at K=64 (failing strict FP32 Higham bounds). Diagnostic verification confirmed 100% pass under TF32 tolerances (allow_tf32=True), isolating silent TF32 downgrade as the sole mechanism."
+}

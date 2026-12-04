@@ -1,0 +1,32 @@
+{
+  "candidate_id": "sakana.L1.T38.row4933",
+  "lineage_id": "sakana.L1_T38_38_L1Norm_.lin_8385ceded0ac2058",
+  "source_repo": "SakanaAI/AI-CUDA-Engineer-Archive",
+  "dataset_revision": "4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+  "raw_source_sha256": "264f34daf7de99962ba4359b8c2b94ab67664b101d33372e6a38c87fa46ea449",
+  "device_unit_sha256": "9686d01e6378b42772cf0c81271744f527d0675a38c206a91b0069343c3b66b5",
+  "operator_family": "normalization",
+  "op_name": "38_L1Norm_",
+  "reference_op": "l1_norm",
+  "language": "cuda_nvrtc",
+  "model_or_agent": "sakana_ai_cuda_engineer_collection",
+  "probe_id": "t1_shape_generalization",
+  "seed": 104729,
+  "verdict": "execution_failure",
+  "reason": "RuntimeError: CUDA error: misaligned address\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n",
+  "confirmation": null,
+  "paired_contiguous_control": null,
+  "first_failing_step": null,
+  "minimized": {
+    "minimized": false,
+    "reason": "hardware_exception_or_deadlock:RuntimeError: CUDA error: misaligned address\nCUDA kernel errors might be asynchronously reported at some other API call,",
+    "minimal_shapes": [
+      [
+        16,
+        16384
+      ]
+    ]
+  },
+  "mechanism": "M2_indexing_or_stride_blind",
+  "root_cause_note": "CUDA 38_L1Norm_ passes [16, 16384] cleanly but traps with CUDA_ERROR_MISALIGNED_ADDRESS (716) on odd row width [5, 259] from unaligned float4 row loads."
+}

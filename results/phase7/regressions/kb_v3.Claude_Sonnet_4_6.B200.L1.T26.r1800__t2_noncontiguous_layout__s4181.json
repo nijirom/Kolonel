@@ -1,0 +1,103 @@
+{
+  "candidate_id": "kb_v3.Claude_Sonnet_4_6.B200.L1.T26.r1800",
+  "lineage_id": "kb_v3.L1_T26_26_GELU_.lin_10df586f47077018",
+  "source_repo": "Infatoshi/kernelbench-v3-runs",
+  "dataset_revision": "6767f50a1145df2868f655ad48d12575303a2efc",
+  "raw_source_sha256": "237ca672824571aefd0af9dd7a334cb3d3796dd9de4e336efb327f57a6350fa8",
+  "device_unit_sha256": "641beac39bd8a4b9c3dd21f33db0c8cc44c3c041e6e8cadd096fc4ce61b654c8",
+  "operator_family": "elementwise",
+  "op_name": "26_GELU_",
+  "reference_op": "gelu",
+  "language": "triton_jit",
+  "model_or_agent": "Claude Sonnet 4.6",
+  "probe_id": "t2_noncontiguous_layout",
+  "seed": 4181,
+  "verdict": "extended_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "extended_contract_failure",
+    "fresh_seed_verdict": "extended_contract_failure"
+  },
+  "paired_contiguous_control": {
+    "verdict": "passed_tested_protocol",
+    "mismatches": 0
+  },
+  "first_failing_step": {
+    "step_tag": "strided_offset1_stride2",
+    "inputs": [
+      {
+        "shape": [
+          4,
+          256
+        ],
+        "stride": [
+          512,
+          2
+        ],
+        "offset": 1,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "9899bffacf9d71f58bc4709b72ec45fbda92ba5abe1c1d27e1951ae3a254c720"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "b88ab4ab46e08c04db8c5441989c8a141848b1060384fcf5f3b3e93bad42f8fb",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 1024,
+      "mismatches": 1023,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 17.16996489414738,
+      "max_rel_finite_error": 148721.10500711095,
+      "first": {
+        "flat_index": 1,
+        "expected": 0.22395063347182478,
+        "actual": 17.0,
+        "tolerance": 3.6718519004154747e-06
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 1024,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 1.7664635931780026e-07,
+      "max_rel_finite_error": 0.0007892429709388698
+    },
+    "event_ms": 269.0559997558594,
+    "host_sync_ns": 269122300,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        4,
+        256
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        1,
+        7
+      ]
+    ],
+    "minimal_witness": {
+      "runtime_error": "OSError: [WinError 623] {Illegal System DLL Relocation}\r\nThe system DLL %hs was relocated in memory. The application will not run properly.\r\nThe relocation occurred because the DLL %hs occupied an address range reserved for Windows system DLLs. The vendor supplying the DLL should be contacted for a new DLL",
+      "shapes": [
+        [
+          1,
+          7
+        ]
+      ]
+    }
+  },
+  "mechanism": "M2_indexing_or_stride_blind",
+  "root_cause_note": "Device kernel indexes flattened row-major memory assuming contiguous unit inner stride while archived host wrapper omits a .contiguous() check; paired contiguous control passes with 0 mismatches."
+}

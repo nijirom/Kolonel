@@ -1,0 +1,128 @@
+{
+  "candidate_id": "kb_v3.Claude_Opus_4_6.H100.L1.T36.r1424",
+  "lineage_id": "kb_v3.L1_T36_36_RMSNorm_.lin_2afd4a44c13a0f22",
+  "source_repo": "Infatoshi/kernelbench-v3-runs",
+  "dataset_revision": "6767f50a1145df2868f655ad48d12575303a2efc",
+  "raw_source_sha256": "cc74b6c8806f0aeddc376945fc1fc97afa73e68a82d25bf856c7d89f8ae87474",
+  "device_unit_sha256": "7a9542d4d6eb75d644e0ca75f865e5a8e0803fc7a67e729ccad8dfa46982cf07",
+  "operator_family": "normalization",
+  "op_name": "36_RMSNorm_",
+  "reference_op": "rmsnorm",
+  "language": "triton_jit",
+  "model_or_agent": "Claude Opus 4.6",
+  "probe_id": "t2_noncontiguous_layout",
+  "seed": 4181,
+  "verdict": "extended_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "extended_contract_failure",
+    "fresh_seed_verdict": "extended_contract_failure"
+  },
+  "paired_contiguous_control": {
+    "verdict": "passed_tested_protocol",
+    "mismatches": 0
+  },
+  "first_failing_step": {
+    "step_tag": "strided_offset1_stride2",
+    "inputs": [
+      {
+        "shape": [
+          2,
+          16,
+          16,
+          16
+        ],
+        "stride": [
+          8192,
+          512,
+          32,
+          2
+        ],
+        "offset": 1,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "5548b6ac7f186335419ca46283d05707403b573fb05f8abc314f3699ba909dd9"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "ee4f326166f708786e58c3251a85a728d4d8fa1db8d65ea144d10f3dfe738332",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 8192,
+      "mismatches": 8192,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 4.667129950499272,
+      "max_rel_finite_error": 34439.62513306084,
+      "first": {
+        "flat_index": 0,
+        "expected": -0.28737914269496156,
+        "actual": -0.2644706964492798,
+        "tolerance": 7.873791426949616e-05
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 8192,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 3.509771033805009e-07,
+      "max_rel_finite_error": 1.649755578024531e-07
+    },
+    "event_ms": 19.303424835205078,
+    "host_sync_ns": 19440000,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        2,
+        16,
+        16,
+        16
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        1,
+        4,
+        4,
+        4
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          1,
+          4,
+          4,
+          4
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 64,
+        "mismatches": 64,
+        "nonfinite_actual": 0,
+        "nonfinite_expected": 0,
+        "max_abs_finite_error": 3.2688186691010777,
+        "max_rel_finite_error": 251.482673896221,
+        "first": {
+          "flat_index": 0,
+          "expected": 0.8912214443774047,
+          "actual": 0.7719292640686035,
+          "tolerance": 0.00013912214443774048
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M2_indexing_or_stride_blind",
+  "root_cause_note": "Device kernel indexes flattened row-major memory assuming contiguous unit inner stride while archived host wrapper omits a .contiguous() check; paired contiguous control passes with 0 mismatches."
+}

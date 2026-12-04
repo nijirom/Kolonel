@@ -1,0 +1,126 @@
+{
+  "protocol": "phase7-cross-hw-v1",
+  "environment": {
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "sm": [
+        8,
+        6
+      ],
+      "sm_count": 16,
+      "total_bytes": 4294443008,
+      "driver_version": "576.02"
+    },
+    "os": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "python": "3.13.3",
+    "torch": "2.7.0+cu126",
+    "cuda_runtime": "12.6",
+    "cuda_bindings": "12.9.4",
+    "driver_api": 12090,
+    "nvrtc_version": [
+      12,
+      6
+    ],
+    "nvcc_version": "Cuda compilation tools, release 12.9, V12.9.41",
+    "triton_distribution": "triton-windows",
+    "triton_version": "3.3.0.post19",
+    "numpy": "2.1.2"
+  },
+  "executed_candidates_this_call": 12,
+  "skipped_completed_this_call": 0,
+  "stopped_on_budget": false,
+  "total_charged_wall_s": 65.2168,
+  "attempts_total": 12,
+  "probe_cells_total": 216,
+  "timing_cells_total": 12,
+  "candidates": {
+    "ctrl.cuda.elementwise.relu": {
+      "overall_verdict": "passed_tested_protocol",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 18,
+      "failed_probes": [],
+      "probe_wall_ms": 588.861
+    },
+    "ctrl.cuda.matmul.matmul_sq": {
+      "overall_verdict": "passed_tested_protocol",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 18,
+      "failed_probes": [],
+      "probe_wall_ms": 876.203
+    },
+    "ctrl.cuda.softmax.softmax": {
+      "overall_verdict": "passed_tested_protocol",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 18,
+      "failed_probes": [],
+      "probe_wall_ms": 214.272
+    },
+    "ctrl.pytorch.elementwise.relu": {
+      "overall_verdict": "passed_tested_protocol",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 18,
+      "failed_probes": [],
+      "probe_wall_ms": 580.861
+    },
+    "ctrl.pytorch.fused.linear_add_relu": {
+      "overall_verdict": "passed_tested_protocol",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 18,
+      "failed_probes": [],
+      "probe_wall_ms": 273.586
+    },
+    "ctrl.pytorch.matmul.matmul_sq": {
+      "overall_verdict": "passed_tested_protocol",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 18,
+      "failed_probes": [],
+      "probe_wall_ms": 866.87
+    },
+    "ctrl.pytorch.normalization.rmsnorm": {
+      "overall_verdict": "passed_tested_protocol",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 18,
+      "failed_probes": [],
+      "probe_wall_ms": 157.483
+    },
+    "ctrl.pytorch.reduction.sum_dim": {
+      "overall_verdict": "passed_tested_protocol",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 18,
+      "failed_probes": [],
+      "probe_wall_ms": 342.949
+    },
+    "ctrl.pytorch.softmax.softmax": {
+      "overall_verdict": "passed_tested_protocol",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 18,
+      "failed_probes": [],
+      "probe_wall_ms": 215.738
+    },
+    "ctrl.triton.fused.mul_add_relu": {
+      "overall_verdict": "passed_tested_protocol",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 18,
+      "failed_probes": [],
+      "probe_wall_ms": 3602.808
+    },
+    "ctrl.triton.normalization.rmsnorm": {
+      "overall_verdict": "passed_tested_protocol",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 18,
+      "failed_probes": [],
+      "probe_wall_ms": 3814.561
+    },
+    "ctrl.triton.reduction.sum_dim": {
+      "overall_verdict": "passed_tested_protocol",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 18,
+      "failed_probes": [],
+      "probe_wall_ms": 2467.948
+    }
+  },
+  "controls_total": 12,
+  "controls_passed": 12,
+  "false_rejections": {}
+}

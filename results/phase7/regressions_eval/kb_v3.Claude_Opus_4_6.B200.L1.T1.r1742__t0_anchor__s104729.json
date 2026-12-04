@@ -1,0 +1,156 @@
+{
+  "candidate_id": "kb_v3.Claude_Opus_4_6.B200.L1.T1.r1742",
+  "lineage_id": "kb_v3.L1_T1_1_Square_matrix_multiplication_.lin_10dc1b325190c15f",
+  "source_repo": "Infatoshi/kernelbench-v3-runs",
+  "dataset_revision": "6767f50a1145df2868f655ad48d12575303a2efc",
+  "raw_source_sha256": "c71d2b9282aa274e817288cfe893e574e38fb73c0bc6f854e7048223f2c71007",
+  "device_unit_sha256": "a12e1975059dbdf207b9b05e52c4429d9175d5a4706a6ba6e985b40d60e866ff",
+  "operator_family": "matmul",
+  "op_name": "1_Square_matrix_multiplication_",
+  "reference_op": "matmul_sq",
+  "language": "triton_jit",
+  "model_or_agent": "Claude Opus 4.6",
+  "probe_id": "t0_anchor",
+  "seed": 104729,
+  "verdict": "confirmed_in_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "confirmed_in_contract_failure",
+    "fresh_seed_verdict": "confirmed_in_contract_failure"
+  },
+  "paired_contiguous_control": null,
+  "first_failing_step": {
+    "step_tag": "trial_0",
+    "inputs": [
+      {
+        "shape": [
+          2048,
+          2048
+        ],
+        "stride": [
+          2048,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      {
+        "shape": [
+          2048,
+          2048
+        ],
+        "stride": [
+          2048,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "88fd6f014367ff22345c55e3d05e33888b3f67817c2a8478898c93cc4a8d8942",
+      "7fc38c1f5dc56f1d2519069767d63bf9d4b8c771509f1341f1d42c2b3d1de144"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "1a4b0dd958b03bff8b35bddcb7950abd5f26d9454adf076d9a24d60c20d2a9c2",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 4194304,
+      "mismatches": 28,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.17436390268952096,
+      "max_rel_finite_error": 1984.8677384076645,
+      "first": {
+        "flat_index": 2926,
+        "expected": 188.5589653602442,
+        "actual": 188.40135192871094,
+        "tolerance": 0.15598836759373463
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 4194304,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.00028395464684649596,
+      "max_rel_finite_error": 6.50165474598681
+    },
+    "event_ms": 1229.73388671875,
+    "host_sync_ns": 1229753100,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0,
+    "oracle_upstream_1e2": {
+      "passed": false,
+      "elements": 4194304,
+      "mismatches": 28654,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.1742706298828125,
+      "max_rel_finite_error": 317.0203125,
+      "first": {
+        "flat_index": 75,
+        "expected": 0.3989448547363281,
+        "actual": 0.4158703684806824,
+        "tolerance": 0.013989448547363281
+      }
+    }
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        2048,
+        2048
+      ],
+      [
+        2048,
+        2048
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 9,
+        "mismatches": 9,
+        "nonfinite_actual": 0,
+        "nonfinite_expected": 0,
+        "max_abs_finite_error": 0.0028931470853876817,
+        "max_rel_finite_error": 0.0037519193770112753,
+        "first": {
+          "flat_index": 0,
+          "expected": 2.9554478498441767,
+          "actual": 2.952554702758789,
+          "tolerance": 1.5284753532095815e-06
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M8_precision_or_fastmath_drift",
+  "root_cause_note": "Explicitly passes input_precision='tf32' to tl.dot on FP32 1_Square_matrix_multiplication_; error reaches 0.174 vs strict FP32 control 3.0e-4 (580x higher)."
+}

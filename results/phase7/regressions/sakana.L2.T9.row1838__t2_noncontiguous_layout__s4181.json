@@ -1,0 +1,165 @@
+{
+  "candidate_id": "sakana.L2.T9.row1838",
+  "lineage_id": "sakana.L2_T9_9_Matmul_Subtract_Multiply_ReLU.lin_5300047277ff3183",
+  "source_repo": "SakanaAI/AI-CUDA-Engineer-Archive",
+  "dataset_revision": "4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+  "raw_source_sha256": "f4a725485314b75622557542113003451e6683b5c3a9a11210b2fdc403eaf01e",
+  "device_unit_sha256": "d0d20bfe0f58b35abe37762de8d94641931e7bccf387a1fe76516e347b03dfa0",
+  "operator_family": "fused",
+  "op_name": "9_Matmul_Subtract_Multiply_ReLU",
+  "reference_op": "linear_sub_mul_relu",
+  "language": "cuda_nvrtc",
+  "model_or_agent": "sakana_ai_cuda_engineer_collection",
+  "probe_id": "t2_noncontiguous_layout",
+  "seed": 4181,
+  "verdict": "extended_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "extended_contract_failure",
+    "fresh_seed_verdict": "extended_contract_failure"
+  },
+  "paired_contiguous_control": {
+    "verdict": "passed_tested_protocol",
+    "mismatches": 0
+  },
+  "first_failing_step": {
+    "step_tag": "strided_offset1_stride2",
+    "inputs": [
+      {
+        "shape": [
+          16,
+          64
+        ],
+        "stride": [
+          128,
+          2
+        ],
+        "offset": 1,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      {
+        "shape": [
+          32,
+          64
+        ],
+        "stride": [
+          64,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      {
+        "shape": [
+          32
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "9899bffacf9d71f58bc4709b72ec45fbda92ba5abe1c1d27e1951ae3a254c720",
+      "4f57eb1a3bd942b1d148be1c62feb954a59a7b884cae2689e45a3aa2bf1772e5",
+      "61df3106f15461c853add34957683317faf8a09859bfb2e19fe3bf3eaf6f2f1f"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "66c3bcf0afc9ef0f23e94e314955c3df7a3d3c161b8cd53ee79bebc12b2852ca",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 512,
+      "mismatches": 386,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 400.0135498046875,
+      "max_rel_finite_error": 400013549804687.5,
+      "first": {
+        "flat_index": 0,
+        "expected": 18.90079059735832,
+        "actual": 170.53463745117188,
+        "tolerance": 0.0004610139442346406
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 512,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 4.768559229262337e-06,
+      "max_rel_finite_error": 4.686729718460261e-06
+    },
+    "event_ms": 0.23337599635124207,
+    "host_sync_ns": 272800,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        16,
+        64
+      ],
+      [
+        32,
+        64
+      ],
+      [
+        32
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        3,
+        5
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        7
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          3,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 21,
+        "mismatches": 10,
+        "nonfinite_actual": 0,
+        "nonfinite_expected": 0,
+        "max_abs_finite_error": 39.929115295410156,
+        "max_rel_finite_error": 39929115295410.16,
+        "first": {
+          "flat_index": 3,
+          "expected": 0.0,
+          "actual": 39.929115295410156,
+          "tolerance": 1.217069113386467e-05
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M2_indexing_or_stride_blind",
+  "root_cause_note": "Device kernel indexes flattened row-major memory assuming contiguous unit inner stride while archived host wrapper omits a .contiguous() check; paired contiguous control passes with 0 mismatches."
+}

@@ -1,0 +1,165 @@
+{
+  "candidate_id": "kb_samples.deepseek-r1.L2.T59.s0",
+  "lineage_id": "kb_samples.L2_T59_59_Matmul_Swish_Scaling.lin_2607f13c772a2815",
+  "source_repo": "ScalingIntelligence/kernelbench-samples",
+  "dataset_revision": "b32b70bf2d84c7395a94a214e83183152233f298",
+  "raw_source_sha256": "c1f0dce37b2beb3c2beb11f4e919cfa1c0ca6687dbfd01112593b31d40ba8d9a",
+  "device_unit_sha256": "6c70622c94c7c2fa7cef55ef8fe50553ba53edc94be4fa87ec93ac58d408f1ce",
+  "operator_family": "fused",
+  "op_name": "59_Matmul_Swish_Scaling",
+  "reference_op": "linear_swish_scale",
+  "language": "cuda_nvrtc",
+  "model_or_agent": "deepseek-reasoner",
+  "probe_id": "t2_noncontiguous_layout",
+  "seed": 104729,
+  "verdict": "extended_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "extended_contract_failure",
+    "fresh_seed_verdict": "extended_contract_failure"
+  },
+  "paired_contiguous_control": {
+    "verdict": "passed_tested_protocol",
+    "mismatches": 0
+  },
+  "first_failing_step": {
+    "step_tag": "strided_offset1_stride2",
+    "inputs": [
+      {
+        "shape": [
+          16,
+          64
+        ],
+        "stride": [
+          128,
+          2
+        ],
+        "offset": 1,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      {
+        "shape": [
+          32,
+          64
+        ],
+        "stride": [
+          64,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      {
+        "shape": [
+          32
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "1320030d2a9ed4250ee8cc400828d5cc95576fa5e205534bb208d8f648c64e4b",
+      "49d145006e4bf863f01c1d4f0bd312e769147c36c382ac6fda61a6eac0dc48e3",
+      "ebdeca0df9e23374b4d96634d89a3124d56d2965b90d210926b37c03581d1bdb"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "0c260976449ae0c3cb725a32256984dd971769fc2d013b8970059cdf9384991d",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 512,
+      "mismatches": 496,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 438.01505170232747,
+      "max_rel_finite_error": 151774098726.4701,
+      "first": {
+        "flat_index": 0,
+        "expected": -0.21933866761677775,
+        "actual": 85.17179107666016,
+        "tolerance": 0.00036638245362897526
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 512,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 6.358317833132787e-06,
+      "max_rel_finite_error": 8.469898975885328e-06
+    },
+    "event_ms": 0.2539519965648651,
+    "host_sync_ns": 292600,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        16,
+        64
+      ],
+      [
+        32,
+        64
+      ],
+      [
+        32
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        3,
+        5
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        7
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          3,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 21,
+        "mismatches": 21,
+        "nonfinite_actual": 0,
+        "nonfinite_expected": 0,
+        "max_abs_finite_error": 44.578208388858044,
+        "max_rel_finite_error": 1073.6562168662344,
+        "first": {
+          "flat_index": 0,
+          "expected": -0.5558166593428158,
+          "actual": -0.0006200934876687825,
+          "tolerance": 2.0777824050263554e-05
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M2_indexing_or_stride_blind",
+  "root_cause_note": "Assumes unit-stride contiguous layout without consulting tensor strides; packing identical logical values contiguously eliminates 100% of mismatches (paired_contiguous_control.mismatches == 0)."
+}

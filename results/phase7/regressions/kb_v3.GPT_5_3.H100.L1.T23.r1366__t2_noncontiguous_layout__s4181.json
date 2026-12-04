@@ -1,0 +1,118 @@
+{
+  "candidate_id": "kb_v3.GPT_5_3.H100.L1.T23.r1366",
+  "lineage_id": "kb_v3.L1_T23_23_Softmax.lin_45cee92cec29f4a1",
+  "source_repo": "Infatoshi/kernelbench-v3-runs",
+  "dataset_revision": "6767f50a1145df2868f655ad48d12575303a2efc",
+  "raw_source_sha256": "f004a3b0fd33d49918d6a76cdf95799520bee2faf87e7f135e0eb6ceda40194f",
+  "device_unit_sha256": "4e1670d1815726982ec9fc80453bf470505d49be4327213bdffe24bb8e37abe8",
+  "operator_family": "softmax",
+  "op_name": "23_Softmax",
+  "reference_op": "softmax",
+  "language": "triton_jit",
+  "model_or_agent": "GPT-5.3",
+  "probe_id": "t2_noncontiguous_layout",
+  "seed": 4181,
+  "verdict": "extended_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "extended_contract_failure",
+    "fresh_seed_verdict": "extended_contract_failure"
+  },
+  "paired_contiguous_control": {
+    "verdict": "passed_tested_protocol",
+    "mismatches": 0
+  },
+  "first_failing_step": {
+    "step_tag": "strided_offset1_stride2",
+    "inputs": [
+      {
+        "shape": [
+          4,
+          256
+        ],
+        "stride": [
+          512,
+          2
+        ],
+        "offset": 1,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "9899bffacf9d71f58bc4709b72ec45fbda92ba5abe1c1d27e1951ae3a254c720"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "6e5d2ed40d7bdd8e4cfbdae1314b41b60991e0bd70146c8242b0f86331226aad",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 1024,
+      "mismatches": 1024,
+      "nonfinite_actual": 512,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.028290146699965144,
+      "max_rel_finite_error": 36.35002523227238,
+      "first": {
+        "flat_index": 0,
+        "expected": 0.001840145796379867,
+        "actual": 2.4948698662541346e-10,
+        "tolerance": 1.00184014579638e-05
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 1024,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 3.14985977578619e-09,
+      "max_rel_finite_error": 3.6644042484573973e-07
+    },
+    "event_ms": 266.5461730957031,
+    "host_sync_ns": 266600000,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        4,
+        256
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        1,
+        7
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          1,
+          7
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 7,
+        "mismatches": 7,
+        "nonfinite_actual": 0,
+        "nonfinite_expected": 0,
+        "max_abs_finite_error": 0.37530680865930294,
+        "max_rel_finite_error": 3.2229450100111876,
+        "first": {
+          "flat_index": 0,
+          "expected": 0.052701815449894655,
+          "actual": 7.51665218956532e-09,
+          "tolerance": 1.0527018154498947e-05
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M2_indexing_or_stride_blind",
+  "root_cause_note": "Triton softmax_kernel assumes unit inner column stride (X_ptr + cols) and reuses input row stride for contiguous output Y (Y_ptr = Y + row * stride) without a wrapper .contiguous() guard; paired contiguous control passes with 0 mismatches (minimized to [1,7])."
+}

@@ -1,0 +1,141 @@
+{
+  "candidate_id": "kb_v3.GLM_5.B200.L1.T8.r266",
+  "lineage_id": "kb_v3.L1_T8_8_Matmul_with_irregular_shapes_.lin_05400f07c88841f6",
+  "source_repo": "Infatoshi/kernelbench-v3-runs",
+  "dataset_revision": "6767f50a1145df2868f655ad48d12575303a2efc",
+  "raw_source_sha256": "05dee7dc24d677c0615c35da58b63194c94681a2cf32eada991eca65da28f2c0",
+  "device_unit_sha256": "e2e9420472ef62da7134a1a32dc78328e91f50a9dc907892d615fd8088cc40ad",
+  "operator_family": "matmul",
+  "op_name": "8_Matmul_with_irregular_shapes_",
+  "reference_op": "matmul_rect",
+  "language": "triton_jit",
+  "model_or_agent": "GLM-5",
+  "probe_id": "t1_shape_generalization",
+  "seed": 104729,
+  "verdict": "confirmed_in_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "confirmed_in_contract_failure",
+    "fresh_seed_verdict": "confirmed_in_contract_failure"
+  },
+  "paired_contiguous_control": null,
+  "first_failing_step": {
+    "step_tag": "odd_shape",
+    "inputs": [
+      {
+        "shape": [
+          33,
+          67
+        ],
+        "stride": [
+          67,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      {
+        "shape": [
+          67,
+          19
+        ],
+        "stride": [
+          19,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "f09c7f64d0a534513c80dacc155938b2b90d62fde4fe84869223a368e82274b5",
+      "2ba7045be1a4973f3680400e7a37191cd943582c31ba955bc182ae8633f7ef31"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "187c5b607451a22622792be4df7cd178f80c92ec9910730f38ff8e666022f204",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 627,
+      "mismatches": 617,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.02135416066838758,
+      "max_rel_finite_error": 0.15161575439692823,
+      "first": {
+        "flat_index": 0,
+        "expected": -5.3488125387579455,
+        "actual": -5.345141887664795,
+        "tolerance": 0.00019332608605522286
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 627,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 2.9291220577931654e-06,
+      "max_rel_finite_error": 1.9526148605894065e-05
+    },
+    "event_ms": 1.1182080507278442,
+    "host_sync_ns": 1146400,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        33,
+        67
+      ],
+      [
+        67,
+        19
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          3,
+          5
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 21,
+        "mismatches": 21,
+        "nonfinite_actual": 0,
+        "nonfinite_expected": 0,
+        "max_abs_finite_error": 0.0036629643272734214,
+        "max_rel_finite_error": 0.002035456406488798,
+        "first": {
+          "flat_index": 0,
+          "expected": -2.5581737995886895,
+          "actual": -2.5562751293182373,
+          "tolerance": 2.605383700242714e-06
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M8_precision_or_fastmath_drift",
+  "root_cause_note": "Triton 8_Matmul_with_irregular_shapes_ calls default-TF32 tl.dot(a, b) on FP32 inputs; exceeds strict FP32 tolerance on both anchor (exceeds upstream 1e-2) and odd shapes (max_abs=0.0214 vs tol 1.9e-4)."
+}

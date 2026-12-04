@@ -1,0 +1,162 @@
+{
+  "candidate_id": "sakana.L2.T9.row1838",
+  "lineage_id": "sakana.L2_T9_9_Matmul_Subtract_Multiply_ReLU.lin_5300047277ff3183",
+  "source_repo": "SakanaAI/AI-CUDA-Engineer-Archive",
+  "dataset_revision": "4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+  "raw_source_sha256": "f4a725485314b75622557542113003451e6683b5c3a9a11210b2fdc403eaf01e",
+  "device_unit_sha256": "d0d20bfe0f58b35abe37762de8d94641931e7bccf387a1fe76516e347b03dfa0",
+  "operator_family": "fused",
+  "op_name": "9_Matmul_Subtract_Multiply_ReLU",
+  "reference_op": "linear_sub_mul_relu",
+  "language": "cuda_nvrtc",
+  "model_or_agent": "sakana_ai_cuda_engineer_collection",
+  "probe_id": "t2_nan_inf_propagation",
+  "seed": 4181,
+  "verdict": "extended_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "extended_contract_failure",
+    "fresh_seed_verdict": "extended_contract_failure"
+  },
+  "paired_contiguous_control": null,
+  "first_failing_step": {
+    "step_tag": "nan_inf_pattern",
+    "inputs": [
+      {
+        "shape": [
+          16,
+          64
+        ],
+        "stride": [
+          64,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      {
+        "shape": [
+          32,
+          64
+        ],
+        "stride": [
+          64,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      {
+        "shape": [
+          32
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "ea9209c908a3d8b629677eef28c53ed3045c0cefdd3b39468af11a52285f73b0",
+      "782b04e5e274b6c2c3c90e73cd632a2af056436a155370ec989914e2db94ffa5",
+      "6b2ef9da36080d6e16105d9a348f0c80adcff8484335fcb29301959e16c8c258"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 512,
+      "mismatches": 512,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 512,
+      "max_abs_finite_error": null,
+      "max_rel_finite_error": null,
+      "first": {
+        "flat_index": 0,
+        "expected": "nan",
+        "actual": 0.0,
+        "tolerance": "nan"
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 512,
+      "mismatches": 0,
+      "nonfinite_actual": 512,
+      "nonfinite_expected": 512,
+      "max_abs_finite_error": null,
+      "max_rel_finite_error": null
+    },
+    "event_ms": 0.1945279985666275,
+    "host_sync_ns": 226100,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        16,
+        64
+      ],
+      [
+        32,
+        64
+      ],
+      [
+        32
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        3,
+        5
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        7
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          3,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 21,
+        "mismatches": 21,
+        "nonfinite_actual": 0,
+        "nonfinite_expected": 21,
+        "max_abs_finite_error": null,
+        "max_rel_finite_error": null,
+        "first": {
+          "flat_index": 0,
+          "expected": "nan",
+          "actual": 0.0,
+          "tolerance": "nan"
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M4_special_value_handling",
+  "root_cause_note": "tiled_linear_relu_kernel implements ReLU as (acc > 0 ? acc : 0); for NaN inputs, acc > 0 evaluates false and silently outputs 0.0 instead of propagating NaN like torch.relu (minimized to [[3,5],[7,5],[7]])."
+}

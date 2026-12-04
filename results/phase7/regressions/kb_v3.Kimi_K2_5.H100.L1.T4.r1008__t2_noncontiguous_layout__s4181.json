@@ -1,0 +1,144 @@
+{
+  "candidate_id": "kb_v3.Kimi_K2_5.H100.L1.T4.r1008",
+  "lineage_id": "kb_v3.L1_T4_4_Matrix_vector_multiplication_.lin_5fed1e11aae2eca2",
+  "source_repo": "Infatoshi/kernelbench-v3-runs",
+  "dataset_revision": "6767f50a1145df2868f655ad48d12575303a2efc",
+  "raw_source_sha256": "0588adb6aec002b1687d2e383e07e0ad7ba61f3770f73bfa1a51a0b7d32f3725",
+  "device_unit_sha256": "5b0c8e7f833fee76e7fac1abef2ccbe46982033505fd2b6d053455b3b14253b9",
+  "operator_family": "matmul",
+  "op_name": "4_Matrix_vector_multiplication_",
+  "reference_op": "gemv",
+  "language": "cuda_nvrtc",
+  "model_or_agent": "Kimi K2.5",
+  "probe_id": "t2_noncontiguous_layout",
+  "seed": 4181,
+  "verdict": "extended_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "extended_contract_failure",
+    "fresh_seed_verdict": "extended_contract_failure"
+  },
+  "paired_contiguous_control": {
+    "verdict": "passed_tested_protocol",
+    "mismatches": 0
+  },
+  "first_failing_step": {
+    "step_tag": "strided_offset1_stride2",
+    "inputs": [
+      {
+        "shape": [
+          32,
+          128
+        ],
+        "stride": [
+          256,
+          2
+        ],
+        "offset": 1,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      {
+        "shape": [
+          128,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "6fa7f7081349bee825d8f595999961bc5ad70ce0b4f996957a7eae4e113261ac",
+      "7a3ad8cb01b7164afedcee782b463e0428b5a9bed95ebbe71bba8192898d6355"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "2d28fc287de3168e3d1cdffb430189ebc9cc95499f5e9e11204b7a1e70d09798",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 32,
+      "mismatches": 32,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 74.92240992677308,
+      "max_rel_finite_error": 25.260082267709777,
+      "first": {
+        "flat_index": 0,
+        "expected": -8.44814244661428,
+        "actual": 49.385093688964844,
+        "tolerance": 0.0006636908191141093
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 32,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 2.4536509943828833e-06,
+      "max_rel_finite_error": 1.532061365345001e-06
+    },
+    "event_ms": 0.20582400262355804,
+    "host_sync_ns": 261200,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        32,
+        128
+      ],
+      [
+        128,
+        1
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        1,
+        5
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 1,
+        "mismatches": 1,
+        "nonfinite_actual": 0,
+        "nonfinite_expected": 0,
+        "max_abs_finite_error": 58.11000551985446,
+        "max_rel_finite_error": 60.12024098804227,
+        "first": {
+          "flat_index": 0,
+          "expected": 0.9665630836611643,
+          "actual": 59.076568603515625,
+          "tolerance": 1.397272842054754e-06
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M2_indexing_or_stride_blind",
+  "root_cause_note": "Device kernel indexes flattened row-major memory assuming contiguous unit inner stride while archived host wrapper omits a .contiguous() check; paired contiguous control passes with 0 mismatches."
+}

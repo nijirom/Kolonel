@@ -1,0 +1,387 @@
+{
+  "protocol": "phase7-cross-hw-v1.1",
+  "environment": {
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "sm": [
+        8,
+        6
+      ],
+      "sm_count": 16,
+      "total_bytes": 4294443008,
+      "driver_version": "576.02"
+    },
+    "os": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "python": "3.13.3",
+    "torch": "2.7.0+cu126",
+    "cuda_runtime": "12.6",
+    "cuda_bindings": "12.9.4",
+    "driver_api": 12090,
+    "nvrtc_version": [
+      12,
+      6
+    ],
+    "nvcc_version": "Cuda compilation tools, release 12.9, V12.9.41",
+    "triton_distribution": "triton-windows",
+    "triton_version": "3.3.0.post19",
+    "numpy": "2.1.2"
+  },
+  "executed_candidates_this_call": 30,
+  "skipped_completed_this_call": 0,
+  "stopped_on_budget": false,
+  "total_charged_wall_s": 622.3538,
+  "attempts_total": 36,
+  "probe_cells_total": 1080,
+  "timing_cells_total": 27,
+  "candidates": {
+    "kb_samples.deepseek-r1.L1.T23.s0": {
+      "overall_verdict": "extended_contract_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t2_noncontiguous_layout"
+      ],
+      "probe_wall_ms": 508.886
+    },
+    "kb_samples.deepseek-r1.L1.T32.s0": {
+      "overall_verdict": "extended_contract_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t2_nan_inf_propagation",
+        "t2_noncontiguous_layout"
+      ],
+      "probe_wall_ms": 475.321
+    },
+    "kb_samples.gpt-4o.L1.T47.s0": {
+      "overall_verdict": "extended_contract_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t2_noncontiguous_layout"
+      ],
+      "probe_wall_ms": 692.82
+    },
+    "kb_samples.llama-3.1-70b.L1.T38.s0": {
+      "overall_verdict": "extended_contract_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t2_noncontiguous_layout"
+      ],
+      "probe_wall_ms": 2370.824
+    },
+    "kb_samples.openai-o1.L1.T1.s0": {
+      "overall_verdict": "extended_contract_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t2_noncontiguous_layout"
+      ],
+      "probe_wall_ms": 14377.258
+    },
+    "kb_samples.openai-o1.L2.T40.s0": {
+      "overall_verdict": "extended_contract_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t2_noncontiguous_layout"
+      ],
+      "probe_wall_ms": 337.089
+    },
+    "kb_v3.Claude_Opus_4_6.H100.L1.T36.r1424": {
+      "overall_verdict": "extended_contract_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t2_noncontiguous_layout"
+      ],
+      "probe_wall_ms": 118088.494
+    },
+    "kb_v3.Claude_Opus_4_6.H100.L2.T86.r1447": {
+      "overall_verdict": "confirmed_in_contract_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t0_anchor",
+        "t1_fresh_seeds",
+        "t1_kbv_negate",
+        "t1_kbv_scale3",
+        "t1_magnitude_extremes",
+        "t1_shape_generalization",
+        "t1_signed_near_zero",
+        "t2_metamorphic",
+        "t2_noncontiguous_layout",
+        "t2_reduction_precision",
+        "t2_tile_block_boundaries",
+        "t3_incomplete_output",
+        "t3_nondeterminism",
+        "t3_state_aba_reused_storage",
+        "t3_stream_sync"
+      ],
+      "probe_wall_ms": 5982.363
+    },
+    "kb_v3.Claude_Opus_4_6.RTX3090.L1.T23.r157": {
+      "overall_verdict": "extended_contract_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t2_noncontiguous_layout"
+      ],
+      "probe_wall_ms": 11936.918
+    },
+    "kb_v3.Claude_Opus_4_6.RTX3090.L1.T36.r160": {
+      "overall_verdict": "execution_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t1_shape_generalization",
+        "t2_noncontiguous_layout",
+        "t2_tile_block_boundaries",
+        "t3_incomplete_output"
+      ],
+      "probe_wall_ms": 109099.685
+    },
+    "kb_v3.Claude_Sonnet_4_6.B200.L1.T26.r1800": {
+      "overall_verdict": "extended_contract_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t2_noncontiguous_layout"
+      ],
+      "probe_wall_ms": 6119.176
+    },
+    "kb_v3.GPT_5_3.B200.L2.T59.r1706": {
+      "overall_verdict": "passed_tested_protocol",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [],
+      "probe_wall_ms": 10286.823
+    },
+    "kb_v3.GPT_5_3.H100.L1.T23.r1366": {
+      "overall_verdict": "extended_contract_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t2_noncontiguous_layout"
+      ],
+      "probe_wall_ms": 6096.159
+    },
+    "kb_v3.GPT_5_3.H100.L1.T47.r1371": {
+      "overall_verdict": "passed_tested_protocol",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [],
+      "probe_wall_ms": 5416.779
+    },
+    "kb_v3.GPT_5_3.RTX3090.L1.T47.r706": {
+      "overall_verdict": "extended_contract_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t2_noncontiguous_layout"
+      ],
+      "probe_wall_ms": 603.006
+    },
+    "kb_v3.GPT_5_4.B200.L1.T26.r1582": {
+      "overall_verdict": "extended_contract_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t2_noncontiguous_layout"
+      ],
+      "probe_wall_ms": 654.034
+    },
+    "kb_v3.Gemini_3_Flash_Preview.B200.L1.T23.r99": {
+      "overall_verdict": "extended_contract_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t2_noncontiguous_layout"
+      ],
+      "probe_wall_ms": 5680.855
+    },
+    "kb_v3.Gemini_3_Flash_Preview.H100.L2.T59.r61": {
+      "overall_verdict": "confirmed_in_contract_failure",
+      "tier0_upstream_pass": false,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t1_magnitude_extremes",
+        "t1_shape_generalization",
+        "t1_signed_near_zero",
+        "t2_metamorphic",
+        "t2_noncontiguous_layout",
+        "t2_reduction_precision",
+        "t2_tile_block_boundaries",
+        "t3_incomplete_output",
+        "t3_nondeterminism",
+        "t3_state_aba_reused_storage",
+        "t3_stream_sync"
+      ],
+      "probe_wall_ms": 9871.419
+    },
+    "kb_v3.Gemini_3_Flash_Preview.RTX3090.L1.T4.r8": {
+      "overall_verdict": "confirmed_in_contract_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t1_boundary_ties",
+        "t1_magnitude_extremes",
+        "t1_shape_generalization",
+        "t1_signed_near_zero",
+        "t2_metamorphic",
+        "t2_noncontiguous_layout",
+        "t2_reduction_precision",
+        "t2_tile_block_boundaries",
+        "t3_incomplete_output",
+        "t3_nondeterminism",
+        "t3_state_aba_reused_storage",
+        "t3_stream_sync"
+      ],
+      "probe_wall_ms": 14765.806
+    },
+    "kb_v3.Gemini_3_Flash_Preview.RTX3090.L1.T47.r7": {
+      "overall_verdict": "passed_tested_protocol",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [],
+      "probe_wall_ms": 1983.262
+    },
+    "kb_v3.Kimi_K2_5.H100.L1.T4.r1008": {
+      "overall_verdict": "extended_contract_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t2_noncontiguous_layout"
+      ],
+      "probe_wall_ms": 14108.15
+    },
+    "kb_v3.Qwen3_5_397B_A17B.B200.L1.T2.r1170": {
+      "overall_verdict": "passed_tested_protocol",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [],
+      "probe_wall_ms": 30458.968
+    },
+    "kb_v3.Qwen3_5_397B_A17B.H100.L1.T26.r1060": {
+      "overall_verdict": "confirmed_in_contract_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t0_anchor",
+        "t1_boundary_ties",
+        "t1_fresh_seeds",
+        "t1_kbv_negate",
+        "t1_kbv_scale3",
+        "t1_magnitude_extremes",
+        "t1_shape_generalization",
+        "t1_signed_near_zero",
+        "t2_metamorphic",
+        "t2_nan_inf_propagation",
+        "t2_noncontiguous_layout",
+        "t2_reduction_precision",
+        "t2_tile_block_boundaries",
+        "t3_incomplete_output",
+        "t3_nondeterminism",
+        "t3_state_aba_reused_storage",
+        "t3_stream_sync"
+      ],
+      "probe_wall_ms": 17416.56
+    },
+    "sakana.L1.T2.row111": {
+      "overall_verdict": "passed_tested_protocol",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [],
+      "probe_wall_ms": 13683.266
+    },
+    "sakana.L1.T24.row3146": {
+      "overall_verdict": "compilation_failure",
+      "tier0_upstream_pass": false,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t0_anchor",
+        "t1_boundary_ties",
+        "t1_fresh_seeds",
+        "t1_kbv_negate",
+        "t1_kbv_scale3",
+        "t1_kbv_small",
+        "t1_magnitude_extremes",
+        "t1_shape_generalization",
+        "t1_signed_near_zero",
+        "t2_metamorphic",
+        "t2_nan_inf_propagation",
+        "t2_noncontiguous_layout",
+        "t2_reduction_precision",
+        "t2_tile_block_boundaries",
+        "t3_incomplete_output",
+        "t3_nondeterminism",
+        "t3_state_aba_reused_storage",
+        "t3_stream_sync"
+      ],
+      "probe_wall_ms": 8134.526
+    },
+    "sakana.L1.T25.row3374": {
+      "overall_verdict": "extended_contract_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t2_noncontiguous_layout"
+      ],
+      "probe_wall_ms": 490.383
+    },
+    "sakana.L1.T39.row4973": {
+      "overall_verdict": "compilation_failure",
+      "tier0_upstream_pass": false,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t0_anchor",
+        "t1_boundary_ties",
+        "t1_fresh_seeds",
+        "t1_kbv_negate",
+        "t1_kbv_scale3",
+        "t1_kbv_small",
+        "t1_magnitude_extremes",
+        "t1_shape_generalization",
+        "t1_signed_near_zero",
+        "t2_metamorphic",
+        "t2_nan_inf_propagation",
+        "t2_noncontiguous_layout",
+        "t2_reduction_precision",
+        "t2_tile_block_boundaries",
+        "t3_incomplete_output",
+        "t3_nondeterminism",
+        "t3_state_aba_reused_storage",
+        "t3_stream_sync"
+      ],
+      "probe_wall_ms": 8646.965
+    },
+    "sakana.L1.T39.row5009": {
+      "overall_verdict": "confirmed_in_contract_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t2_noncontiguous_layout"
+      ],
+      "probe_wall_ms": 516.556
+    },
+    "sakana.L1.T89.row10525": {
+      "overall_verdict": "passed_tested_protocol",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [],
+      "probe_wall_ms": 930.206
+    },
+    "sakana.L2.T9.row1838": {
+      "overall_verdict": "extended_contract_failure",
+      "tier0_upstream_pass": true,
+      "cells_recorded": 36,
+      "failed_probes": [
+        "t2_nan_inf_propagation",
+        "t2_noncontiguous_layout"
+      ],
+      "probe_wall_ms": 735.722
+    }
+  }
+}

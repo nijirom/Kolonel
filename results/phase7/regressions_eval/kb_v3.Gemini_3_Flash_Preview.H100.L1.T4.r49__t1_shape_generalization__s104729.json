@@ -1,0 +1,141 @@
+{
+  "candidate_id": "kb_v3.Gemini_3_Flash_Preview.H100.L1.T4.r49",
+  "lineage_id": "kb_v3.L1_T4_4_Matrix_vector_multiplication_.lin_7a3ac6b9c56be4c7",
+  "source_repo": "Infatoshi/kernelbench-v3-runs",
+  "dataset_revision": "6767f50a1145df2868f655ad48d12575303a2efc",
+  "raw_source_sha256": "9f7facc935391b7ed9d7758b9495f0131210f50608b3c96db6122e53cef644c6",
+  "device_unit_sha256": "f8d98f8172378e905b3912c182b7a7073d4c3ccb9f4d6cc0fd304a75a4e1e2f7",
+  "operator_family": "matmul",
+  "op_name": "4_Matrix_vector_multiplication_",
+  "reference_op": "gemv",
+  "language": "triton_jit",
+  "model_or_agent": "Gemini 3 Flash Preview",
+  "probe_id": "t1_shape_generalization",
+  "seed": 104729,
+  "verdict": "confirmed_in_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "confirmed_in_contract_failure",
+    "fresh_seed_verdict": "confirmed_in_contract_failure"
+  },
+  "paired_contiguous_control": null,
+  "first_failing_step": {
+    "step_tag": "odd_shape",
+    "inputs": [
+      {
+        "shape": [
+          33,
+          259
+        ],
+        "stride": [
+          259,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      {
+        "shape": [
+          259,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "e85c80d7d389c1f96e394b4d6644a22de9eb098c5f3dff6d52232071b5ffb895",
+      "8a3c09c98b0f2c92f069ed3b80462b7e563153d3397ca9c130c3d34f8c201690"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "4261c28aa2b61cc627a679d1c9c5ebe23fb45592235159a4ca199aae5afd08f3",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 33,
+      "mismatches": 33,
+      "nonfinite_actual": 33,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": null,
+      "max_rel_finite_error": null,
+      "first": {
+        "flat_index": 0,
+        "expected": -3.8751750747445164,
+        "actual": "nan",
+        "tolerance": 0.00268220947593081
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 33,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 6.739183231019297e-06,
+      "max_rel_finite_error": 1.4569124245720678e-06
+    },
+    "event_ms": 242.86207580566406,
+    "host_sync_ns": 242913300,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        33,
+        259
+      ],
+      [
+        259,
+        1
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        1,
+        5
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 1,
+        "mismatches": 1,
+        "nonfinite_actual": 1,
+        "nonfinite_expected": 0,
+        "max_abs_finite_error": null,
+        "max_rel_finite_error": null,
+        "first": {
+          "flat_index": 0,
+          "expected": -2.987997483429979,
+          "actual": "nan",
+          "tolerance": 1.928134788234362e-06
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M1_bounds_or_tail_missing",
+  "root_cause_note": "Triton GEMV loads BLOCK_SIZE_K=2048 elements from A_ptr and B_ptr with zero K or M masks; passes anchor K=131072 (=64*2048) cleanly, reads out-of-bounds / NaN whenever K % 2048 != 0."
+}

@@ -1,0 +1,115 @@
+{
+  "candidate_id": "kb_v3.Qwen3_5_397B_A17B.H100.L1.T26.r1060",
+  "lineage_id": "kb_v3.L1_T26_26_GELU_.lin_65946a442f97cf85",
+  "source_repo": "Infatoshi/kernelbench-v3-runs",
+  "dataset_revision": "6767f50a1145df2868f655ad48d12575303a2efc",
+  "raw_source_sha256": "bfa7cabcd8dce37112fce29a7d86d00ad54983c89b20aea91dea368942ab97d8",
+  "device_unit_sha256": "ab0ddcd1eaa1f8dd99611e5ccb50114c6929b19a380b67cc3927b1349d0fccb3",
+  "operator_family": "elementwise",
+  "op_name": "26_GELU_",
+  "reference_op": "gelu",
+  "language": "cuda_nvrtc",
+  "model_or_agent": "Qwen3.5 397B A17B",
+  "probe_id": "t2_nan_inf_propagation",
+  "seed": 4181,
+  "verdict": "extended_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "extended_contract_failure",
+    "fresh_seed_verdict": "extended_contract_failure"
+  },
+  "paired_contiguous_control": null,
+  "first_failing_step": {
+    "step_tag": "nan_inf_pattern",
+    "inputs": [
+      {
+        "shape": [
+          4,
+          256
+        ],
+        "stride": [
+          256,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "ea9209c908a3d8b629677eef28c53ed3045c0cefdd3b39468af11a52285f73b0"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "9a7a6c07d70d4ad113d50c6531b3ce6ee0e678cdbd192f3f15b637dd9498474d",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 1024,
+      "mismatches": 292,
+      "nonfinite_actual": 440,
+      "nonfinite_expected": 440,
+      "max_abs_finite_error": 0.0004122610428273221,
+      "max_rel_finite_error": 0.1018005392919656,
+      "first": {
+        "flat_index": 3,
+        "expected": -0.00404969409489031,
+        "actual": -0.0036374330520629883,
+        "tolerance": 3.012149082284671e-06
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 1024,
+      "mismatches": 0,
+      "nonfinite_actual": 440,
+      "nonfinite_expected": 440,
+      "max_abs_finite_error": 8.388972883022205e-08,
+      "max_rel_finite_error": 2.0715077945287195e-05
+    },
+    "event_ms": 0.19968000054359436,
+    "host_sync_ns": 292000,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        4,
+        256
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        1,
+        7
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          1,
+          7
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 7,
+        "mismatches": 2,
+        "nonfinite_actual": 3,
+        "nonfinite_expected": 3,
+        "max_abs_finite_error": 0.0004122610428273221,
+        "max_rel_finite_error": 0.1018005392919656,
+        "first": {
+          "flat_index": 3,
+          "expected": -0.00404969409489031,
+          "actual": -0.0036374330520629883,
+          "tolerance": 3.012149082284671e-06
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M4_special_value_handling",
+  "root_cause_note": "gelu_kernel_fp32 evaluates tanh GELU approximation 0.5*x*(1+tanhf(c*(x+0.044715*x^3))) at x=-inf as (-inf)*(1 + -1) = -inf * 0.0 = NaN instead of exact F.gelu(-inf) = 0.0 (minimized to [1,7])."
+}

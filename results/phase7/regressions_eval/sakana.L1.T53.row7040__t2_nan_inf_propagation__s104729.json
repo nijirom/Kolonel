@@ -1,0 +1,120 @@
+{
+  "candidate_id": "sakana.L1.T53.row7040",
+  "lineage_id": "sakana.L1_T53_53_Min_reduction_over_a_dimension.lin_f8b436f07fb553b4",
+  "source_repo": "SakanaAI/AI-CUDA-Engineer-Archive",
+  "dataset_revision": "4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+  "raw_source_sha256": "df8a93585d7f64e484d7fc60d8c6ed051835b722b7a1ff30c5465465f8e9af67",
+  "device_unit_sha256": "a6cd217bc1bbd3b885d6d100cf7f8f040147ab05c73a06ec6bdef2c3d39ab4af",
+  "operator_family": "reduction",
+  "op_name": "53_Min_reduction_over_a_dimension",
+  "reference_op": "min_dim",
+  "language": "cuda_nvrtc",
+  "model_or_agent": "sakana_ai_cuda_engineer_collection",
+  "probe_id": "t2_nan_inf_propagation",
+  "seed": 104729,
+  "verdict": "extended_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "extended_contract_failure",
+    "fresh_seed_verdict": "extended_contract_failure"
+  },
+  "paired_contiguous_control": null,
+  "first_failing_step": {
+    "step_tag": "nan_inf_pattern",
+    "inputs": [
+      {
+        "shape": [
+          4,
+          32,
+          32
+        ],
+        "stride": [
+          1024,
+          32,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "54cbecdf4881f5b3e1d9d693bab70fa0b08c76ae08dbc4cc0dfd8e7c45f1e4ab"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "1df786bc0959371dde7681745f3b3f2f62b5ef9af12214913a143fbd9ec39381",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 128,
+      "mismatches": 109,
+      "nonfinite_actual": 128,
+      "nonfinite_expected": 128,
+      "max_abs_finite_error": null,
+      "max_rel_finite_error": null,
+      "first": {
+        "flat_index": 1,
+        "expected": "nan",
+        "actual": "-inf",
+        "tolerance": 0.0
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 128,
+      "mismatches": 0,
+      "nonfinite_actual": 128,
+      "nonfinite_expected": 128,
+      "max_abs_finite_error": null,
+      "max_rel_finite_error": null
+    },
+    "event_ms": 0.33792001008987427,
+    "host_sync_ns": 414400,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        4,
+        32,
+        32
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        1,
+        5,
+        3
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          1,
+          5,
+          3
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 3,
+        "mismatches": 2,
+        "nonfinite_actual": 2,
+        "nonfinite_expected": 3,
+        "max_abs_finite_error": null,
+        "max_rel_finite_error": null,
+        "first": {
+          "flat_index": 1,
+          "expected": "nan",
+          "actual": -3.0,
+          "tolerance": 0.0
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M4_special_value_handling",
+  "root_cause_note": "NaN/Inf dropped or clamped to finite value (e.g. `x > 0 ? x : 0` or `fminf`/`fmaxf` suppressing IEEE-754 NaN propagation) under extended non-finite contract."
+}

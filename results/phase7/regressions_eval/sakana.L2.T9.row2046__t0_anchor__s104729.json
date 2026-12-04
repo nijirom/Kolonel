@@ -1,0 +1,177 @@
+{
+  "candidate_id": "sakana.L2.T9.row2046",
+  "lineage_id": "sakana.L2_T9_9_Matmul_Subtract_Multiply_ReLU.lin_26f3b81813f3c79d",
+  "source_repo": "SakanaAI/AI-CUDA-Engineer-Archive",
+  "dataset_revision": "4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+  "raw_source_sha256": "a575c272129038cb77342dd5a42b047ebecc0f5415e482131ea7ec07c07b18cc",
+  "device_unit_sha256": "8d5e0dfcfa1a409251c33bbfe1e07cbbb531c46c3e5cf8f317f22cfd63d9463d",
+  "operator_family": "fused",
+  "op_name": "9_Matmul_Subtract_Multiply_ReLU",
+  "reference_op": "linear_sub_mul_relu",
+  "language": "cuda_nvrtc",
+  "model_or_agent": "sakana_ai_cuda_engineer_collection",
+  "probe_id": "t0_anchor",
+  "seed": 104729,
+  "verdict": "confirmed_in_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "confirmed_in_contract_failure",
+    "fresh_seed_verdict": "confirmed_in_contract_failure"
+  },
+  "paired_contiguous_control": null,
+  "first_failing_step": {
+    "step_tag": "trial_0",
+    "inputs": [
+      {
+        "shape": [
+          128,
+          1024
+        ],
+        "stride": [
+          1024,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      {
+        "shape": [
+          512,
+          1024
+        ],
+        "stride": [
+          1024,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      {
+        "shape": [
+          512
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "b415f6de93cab8b889f0957e54b6ac68113258200950fcde9242f9604bd20e9a",
+      "3066a78c17a9d24750f332e7e0d961e154a6cc829b5c177db374e6b6ecadb017",
+      "c4d2675c731b1a91cf4100848093d1031c7733434c76a557af623a200aa91d0d"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "9cb4c556f5b70a10d3896c62497c630c41e3b446c49652be9ae0dedb4f1c2eb6",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 65536,
+      "mismatches": 47324,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 195.82528100034494,
+      "max_rel_finite_error": 191271377563476.56,
+      "first": {
+        "flat_index": 1,
+        "expected": 32.45804033978978,
+        "actual": 0.0,
+        "tolerance": 0.058684148975077004
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 65536,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.00014764050144577823,
+      "max_rel_finite_error": 0.019024116539677092
+    },
+    "event_ms": 0.6686720252037048,
+    "host_sync_ns": 710000,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0,
+    "oracle_upstream_1e2": {
+      "passed": false,
+      "elements": 65536,
+      "mismatches": 47272,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 195.8252124786377,
+      "max_rel_finite_error": 191271377563476.56,
+      "first": {
+        "flat_index": 1,
+        "expected": 32.45803451538086,
+        "actual": 0.0,
+        "tolerance": 0.33458034515380863
+      }
+    }
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        128,
+        1024
+      ],
+      [
+        512,
+        1024
+      ],
+      [
+        512
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        3,
+        5
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        7
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          3,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 21,
+        "mismatches": 3,
+        "nonfinite_actual": 0,
+        "nonfinite_expected": 0,
+        "max_abs_finite_error": 3.2021957366036577,
+        "max_rel_finite_error": 701313972473.1445,
+        "first": {
+          "flat_index": 2,
+          "expected": 1.2566825509418331,
+          "actual": 1.930841088294983,
+          "tolerance": 2.5634747185112358e-05
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M2_indexing_or_stride_blind",
+  "root_cause_note": "Sakana L2.T9 kernel indexes weight[feature_idx * out_features + col] (expecting KxN) without transposing nn.Linear's NxK weight matrix in the host wrapper."
+}

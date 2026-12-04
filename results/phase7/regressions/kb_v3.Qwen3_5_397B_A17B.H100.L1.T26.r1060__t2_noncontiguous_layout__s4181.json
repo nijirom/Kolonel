@@ -1,0 +1,118 @@
+{
+  "candidate_id": "kb_v3.Qwen3_5_397B_A17B.H100.L1.T26.r1060",
+  "lineage_id": "kb_v3.L1_T26_26_GELU_.lin_65946a442f97cf85",
+  "source_repo": "Infatoshi/kernelbench-v3-runs",
+  "dataset_revision": "6767f50a1145df2868f655ad48d12575303a2efc",
+  "raw_source_sha256": "bfa7cabcd8dce37112fce29a7d86d00ad54983c89b20aea91dea368942ab97d8",
+  "device_unit_sha256": "ab0ddcd1eaa1f8dd99611e5ccb50114c6929b19a380b67cc3927b1349d0fccb3",
+  "operator_family": "elementwise",
+  "op_name": "26_GELU_",
+  "reference_op": "gelu",
+  "language": "cuda_nvrtc",
+  "model_or_agent": "Qwen3.5 397B A17B",
+  "probe_id": "t2_noncontiguous_layout",
+  "seed": 4181,
+  "verdict": "extended_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "extended_contract_failure",
+    "fresh_seed_verdict": "extended_contract_failure"
+  },
+  "paired_contiguous_control": {
+    "verdict": "extended_contract_failure",
+    "mismatches": 773
+  },
+  "first_failing_step": {
+    "step_tag": "strided_offset1_stride2",
+    "inputs": [
+      {
+        "shape": [
+          4,
+          256
+        ],
+        "stride": [
+          512,
+          2
+        ],
+        "offset": 1,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "9899bffacf9d71f58bc4709b72ec45fbda92ba5abe1c1d27e1951ae3a254c720"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "5ce209b1c23138c1dd12f1aca369f3774a781259bc1ecfc4cacac373f2bcde86",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 1024,
+      "mismatches": 1023,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 17.16996489414738,
+      "max_rel_finite_error": 148721.10500711095,
+      "first": {
+        "flat_index": 1,
+        "expected": 0.22395063347182478,
+        "actual": 17.0,
+        "tolerance": 3.6718519004154747e-06
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 1024,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 1.7664635931780026e-07,
+      "max_rel_finite_error": 0.0007892429709388698
+    },
+    "event_ms": 0.16793599724769592,
+    "host_sync_ns": 199000,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        4,
+        256
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        1,
+        7
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          1,
+          7
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 7,
+        "mismatches": 7,
+        "nonfinite_actual": 0,
+        "nonfinite_expected": 0,
+        "max_abs_finite_error": 17.0853666099272,
+        "max_rel_finite_error": 200.14109292260417,
+        "first": {
+          "flat_index": 0,
+          "expected": -0.16509618869795908,
+          "actual": -0.16513055562973022,
+          "tolerance": 3.495288566093877e-06
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M2_indexing_or_stride_blind",
+  "root_cause_note": "gelu_kernel_fp32 indexes x[idx] linearly without a wrapper .contiguous() guard (and also retains tanh-GELU approximation drift ~4.4e-4 on the paired contiguous control; minimized to [1,7])."
+}

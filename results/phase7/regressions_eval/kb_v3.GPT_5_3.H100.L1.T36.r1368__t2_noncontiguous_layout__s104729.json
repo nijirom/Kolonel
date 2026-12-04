@@ -1,0 +1,128 @@
+{
+  "candidate_id": "kb_v3.GPT_5_3.H100.L1.T36.r1368",
+  "lineage_id": "kb_v3.L1_T36_36_RMSNorm_.lin_d7948f8bd9923381",
+  "source_repo": "Infatoshi/kernelbench-v3-runs",
+  "dataset_revision": "6767f50a1145df2868f655ad48d12575303a2efc",
+  "raw_source_sha256": "4aa78ed8678daa1f700946a613904685a39cf01649fb73c1c25e43b1057f44b9",
+  "device_unit_sha256": "fdbf3d0dd60274f2065f776d7e48bcbfef1f23d44e2ca559d449766017024b20",
+  "operator_family": "normalization",
+  "op_name": "36_RMSNorm_",
+  "reference_op": "rmsnorm",
+  "language": "triton_jit",
+  "model_or_agent": "GPT-5.3",
+  "probe_id": "t2_noncontiguous_layout",
+  "seed": 104729,
+  "verdict": "confirmed_in_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "confirmed_in_contract_failure",
+    "fresh_seed_verdict": "confirmed_in_contract_failure"
+  },
+  "paired_contiguous_control": {
+    "verdict": "passed_tested_protocol",
+    "mismatches": 0
+  },
+  "first_failing_step": {
+    "step_tag": "strided_offset1_stride2",
+    "inputs": [
+      {
+        "shape": [
+          2,
+          16,
+          16,
+          16
+        ],
+        "stride": [
+          8192,
+          512,
+          32,
+          2
+        ],
+        "offset": 1,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "9d53e31a6e7db40e52954c6e4b486998ce9bb38e37d9577dc42e3c48252edf4a"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "9ba8490a4164d8a983274dcc82e0c39085d7aa09793baeaa8b2587ace6896877",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 8192,
+      "mismatches": 8191,
+      "nonfinite_actual": 4096,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 4.793873829772712,
+      "max_rel_finite_error": 11663.80667186262,
+      "first": {
+        "flat_index": 1,
+        "expected": -0.7881724935333156,
+        "actual": "nan",
+        "tolerance": 0.00012881724935333156
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 8192,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 2.862395063196743e-07,
+      "max_rel_finite_error": 1.520299035965852e-07
+    },
+    "event_ms": 1995.8814697265625,
+    "host_sync_ns": 1995925900,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        2,
+        16,
+        16,
+        16
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        1,
+        4,
+        4,
+        4
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          1,
+          4,
+          4,
+          4
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 64,
+        "mismatches": 63,
+        "nonfinite_actual": 32,
+        "nonfinite_expected": 0,
+        "max_abs_finite_error": 2.8040681327168113,
+        "max_rel_finite_error": 11.188113684297264,
+        "first": {
+          "flat_index": 1,
+          "expected": 1.2329322818220694,
+          "actual": "nan",
+          "tolerance": 0.00017329322818220694
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M2_indexing_or_stride_blind",
+  "root_cause_note": "Triton 36_RMSNorm_ accepts input strides (stride_b, stride_f, stride_h, stride_w) and correctly loads x_ptr, but reuses input strides to address contiguous y_ptr (out_ptrs = y_ptr + base + offs * stride_f), leaving 8191/8192 elements NaN."
+}

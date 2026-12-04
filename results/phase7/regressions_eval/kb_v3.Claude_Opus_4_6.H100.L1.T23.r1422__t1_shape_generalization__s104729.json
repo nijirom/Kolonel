@@ -1,0 +1,32 @@
+{
+  "candidate_id": "kb_v3.Claude_Opus_4_6.H100.L1.T23.r1422",
+  "lineage_id": "kb_v3.L1_T23_23_Softmax.lin_04a46a58301a5381",
+  "source_repo": "Infatoshi/kernelbench-v3-runs",
+  "dataset_revision": "6767f50a1145df2868f655ad48d12575303a2efc",
+  "raw_source_sha256": "6d4162788c1ec083934ae35aadd92ad4594bc8dd9be6b4b6081aa813c7ec4937",
+  "device_unit_sha256": "76bb6ce44544129682a50b36132b9bad0149711e827f84f6bedfe8f8d6be37f3",
+  "operator_family": "softmax",
+  "op_name": "23_Softmax",
+  "reference_op": "softmax",
+  "language": "cuda_nvrtc",
+  "model_or_agent": "Claude Opus 4.6",
+  "probe_id": "t1_shape_generalization",
+  "seed": 104729,
+  "verdict": "execution_failure",
+  "reason": "RuntimeError: CUDA error: misaligned address\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n",
+  "confirmation": null,
+  "paired_contiguous_control": null,
+  "first_failing_step": null,
+  "minimized": {
+    "minimized": false,
+    "reason": "hardware_exception_or_deadlock:RuntimeError: CUDA error: misaligned address\nCUDA kernel errors might be asynchronously reported at some other API call,",
+    "minimal_shapes": [
+      [
+        16,
+        16384
+      ]
+    ]
+  },
+  "mechanism": "M2_indexing_or_stride_blind",
+  "root_cause_note": "CUDA 23_Softmax passes [16, 16384] cleanly but traps with CUDA_ERROR_MISALIGNED_ADDRESS (716) on odd row width [5, 259] due to unaligned 16-byte float4 vector load on odd row base pointers."
+}

@@ -1,0 +1,115 @@
+{
+  "candidate_id": "sakana.L1.T23.row3101",
+  "lineage_id": "sakana.L1_T23_23_Softmax.lin_96ecca3b280cb137",
+  "source_repo": "SakanaAI/AI-CUDA-Engineer-Archive",
+  "dataset_revision": "4edbe8d6d0b417e05aaf8ec7e23f78aecdc5516b",
+  "raw_source_sha256": "9238cfd0c1215bc8b914474c667ef575f875b8050eda178c8054aed0babe2375",
+  "device_unit_sha256": "57e6dfad5bebb580e60d2b73f274b1f51f5d16417505fe07b950b895b18a8179",
+  "operator_family": "softmax",
+  "op_name": "23_Softmax",
+  "reference_op": "softmax",
+  "language": "cuda_nvrtc",
+  "model_or_agent": "sakana_ai_cuda_engineer_collection",
+  "probe_id": "t1_shape_generalization",
+  "seed": 104729,
+  "verdict": "confirmed_in_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "confirmed_in_contract_failure",
+    "fresh_seed_verdict": "confirmed_in_contract_failure"
+  },
+  "paired_contiguous_control": null,
+  "first_failing_step": {
+    "step_tag": "odd_shape",
+    "inputs": [
+      {
+        "shape": [
+          5,
+          259
+        ],
+        "stride": [
+          259,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "840643fa87d3ba23bc4889944b312d80fd2ec019d751a0e30c08b62d128121dd"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "0d0baa9efef65ccae2f3bf6ca9781920306343c6282a309d82793e7eb761dac1",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 1295,
+      "mismatches": 479,
+      "nonfinite_actual": 4,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.0013033835908668537,
+      "max_rel_finite_error": 0.11624793767381723,
+      "first": {
+        "flat_index": 259,
+        "expected": 0.0007070625280119169,
+        "actual": "nan",
+        "tolerance": 1.000707062528012e-05
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 1295,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 4.58816006715379e-09,
+      "max_rel_finite_error": 3.4414655771940173e-07
+    },
+    "event_ms": 0.1740799993276596,
+    "host_sync_ns": 209600,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        5,
+        259
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        2,
+        17
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          2,
+          17
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 34,
+        "mismatches": 17,
+        "nonfinite_actual": 3,
+        "nonfinite_expected": 0,
+        "max_abs_finite_error": 0.013823975747073752,
+        "max_rel_finite_error": 0.0867041994967643,
+        "first": {
+          "flat_index": 17,
+          "expected": 0.14859522557388874,
+          "actual": "nan",
+          "tolerance": 1.1485952255738888e-05
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M7_hardcoded_shape_or_assumption",
+  "root_cause_note": "CUDA 23_Softmax computes row base pointer as batch_idx * ((num_features + 3) & ~3), rounding packed row stride up to a multiple of 4; passes D=16384 (%4==0) cleanly, shifts rows off-by-1..3 and leaves pre-poisoned NaNs on odd D=259."
+}

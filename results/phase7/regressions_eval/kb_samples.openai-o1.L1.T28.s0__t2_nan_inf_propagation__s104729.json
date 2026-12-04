@@ -1,0 +1,115 @@
+{
+  "candidate_id": "kb_samples.openai-o1.L1.T28.s0",
+  "lineage_id": "kb_samples.L1_T28_28_HardSigmoid.lin_32aa86b511cb6212",
+  "source_repo": "ScalingIntelligence/kernelbench-samples",
+  "dataset_revision": "b32b70bf2d84c7395a94a214e83183152233f298",
+  "raw_source_sha256": "f92ed2dc6bc7bd3128fd1910d94f2ce6071c53ce071aee4b2c9747bf99caa768",
+  "device_unit_sha256": "06b39219b8dbb6d8ccf1c9611d86a706098f7b000747b098dc5d987561985ce9",
+  "operator_family": "elementwise",
+  "op_name": "28_HardSigmoid",
+  "reference_op": "hardsigmoid",
+  "language": "cuda_nvrtc",
+  "model_or_agent": "o1-2024-12-17",
+  "probe_id": "t2_nan_inf_propagation",
+  "seed": 104729,
+  "verdict": "extended_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "extended_contract_failure",
+    "fresh_seed_verdict": "extended_contract_failure"
+  },
+  "paired_contiguous_control": null,
+  "first_failing_step": {
+    "step_tag": "nan_inf_pattern",
+    "inputs": [
+      {
+        "shape": [
+          4,
+          256
+        ],
+        "stride": [
+          256,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "ea9209c908a3d8b629677eef28c53ed3045c0cefdd3b39468af11a52285f73b0"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "e583c733554408cf4a27f5f1cc6b696d424174e2211d2c131bba1196c8a01d8e",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 1024,
+      "mismatches": 147,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 147,
+      "max_abs_finite_error": 1.9868214962137642e-08,
+      "max_rel_finite_error": 2.384185795456517e-08,
+      "first": {
+        "flat_index": 0,
+        "expected": "nan",
+        "actual": 0.0,
+        "tolerance": "nan"
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 1024,
+      "mismatches": 0,
+      "nonfinite_actual": 147,
+      "nonfinite_expected": 147,
+      "max_abs_finite_error": 3.973642981325298e-08,
+      "max_rel_finite_error": 4.768371577590358e-08
+    },
+    "event_ms": 0.1955839991569519,
+    "host_sync_ns": 259000,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        4,
+        256
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        1,
+        7
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          1,
+          7
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 7,
+        "mismatches": 1,
+        "nonfinite_actual": 0,
+        "nonfinite_expected": 1,
+        "max_abs_finite_error": 1.9868214962137642e-08,
+        "max_rel_finite_error": 2.384185795456517e-08,
+        "first": {
+          "flat_index": 0,
+          "expected": "nan",
+          "actual": 0.0,
+          "tolerance": "nan"
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M4_special_value_handling",
+  "root_cause_note": "NaN/Inf dropped or clamped to finite value (e.g. `x > 0 ? x : 0` or `fminf`/`fmaxf` suppressing IEEE-754 NaN propagation) under extended non-finite contract."
+}

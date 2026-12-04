@@ -1,0 +1,37 @@
+{
+  "protocol": "phase7-cross-hw-v1",
+  "sampling_seed": 20261203,
+  "admitted_count": 22,
+  "review_excluded_count": 4,
+  "pilot_candidate_ids": [
+    "sakana.L1.T25.row3374",
+    "kb_samples.deepseek-r1.L1.T32.s0",
+    "kb_v3.Qwen3_5_397B_A17B.H100.L1.T26.r1060",
+    "kb_v3.Claude_Sonnet_4_6.B200.L1.T26.r1800",
+    "sakana.L1.T89.row10525",
+    "kb_samples.gpt-4o.L1.T47.s0",
+    "kb_v3.Gemini_3_Flash_Preview.RTX3090.L1.T47.r7",
+    "sakana.L1.T39.row4973",
+    "kb_samples.llama-3.1-70b.L1.T38.s0",
+    "kb_v3.Claude_Opus_4_6.H100.L1.T36.r1424",
+    "sakana.L1.T2.row111",
+    "kb_samples.openai-o1.L1.T1.s0",
+    "kb_v3.Kimi_K2_5.H100.L1.T4.r1008",
+    "kb_v3.Gemini_3_Flash_Preview.RTX3090.L1.T4.r8",
+    "sakana.L1.T24.row3146",
+    "kb_samples.deepseek-r1.L1.T23.s0",
+    "kb_v3.Gemini_3_Flash_Preview.B200.L1.T23.r99",
+    "kb_v3.GPT_5_3.H100.L1.T23.r1366",
+    "sakana.L2.T9.row1838",
+    "kb_samples.openai-o1.L2.T40.s0",
+    "kb_v3.GPT_5_3.B200.L2.T59.r1706",
+    "kb_v3.Gemini_3_Flash_Preview.H100.L2.T59.r61"
+  ],
+  "review_excluded_ids": [
+    "sakana.L1.T36.row4610",
+    "sakana.L1.T37.row4725",
+    "kb_samples.deepseek-r1.L2.T40.s0",
+    "sakana.L2.T76.row10206"
+  ],
+  "manifest_sha256": "24572b4f4bec5afe4a542369767f0014c9aa4a01354f30a6f1ab5c522981256a"
+}

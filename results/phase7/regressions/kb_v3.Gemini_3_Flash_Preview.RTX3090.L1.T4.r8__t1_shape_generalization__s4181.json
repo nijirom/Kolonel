@@ -1,0 +1,126 @@
+{
+  "candidate_id": "kb_v3.Gemini_3_Flash_Preview.RTX3090.L1.T4.r8",
+  "lineage_id": "kb_v3.L1_T4_4_Matrix_vector_multiplication_.lin_f0a22643fca58151",
+  "source_repo": "Infatoshi/kernelbench-v3-runs",
+  "dataset_revision": "6767f50a1145df2868f655ad48d12575303a2efc",
+  "raw_source_sha256": "748fae5c22a5e4572242fae4ed458b2c84df2590f0e171e691dfdb4d5af20c49",
+  "device_unit_sha256": "a73b3245ab498498a26c240fcd25a62452e8b41b55b15979b70ff58a454a3597",
+  "operator_family": "matmul",
+  "op_name": "4_Matrix_vector_multiplication_",
+  "reference_op": "gemv",
+  "language": "triton_jit",
+  "model_or_agent": "Gemini 3 Flash Preview",
+  "probe_id": "t1_shape_generalization",
+  "seed": 4181,
+  "verdict": "confirmed_in_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "confirmed_in_contract_failure",
+    "fresh_seed_verdict": "confirmed_in_contract_failure"
+  },
+  "paired_contiguous_control": null,
+  "first_failing_step": {
+    "step_tag": "odd_shape",
+    "inputs": [
+      {
+        "shape": [
+          33,
+          259
+        ],
+        "stride": [
+          259,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      },
+      {
+        "shape": [
+          259,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "90c2fe5a3a5f652c93909b512adefec542500137dfc3a627bd54023b4b6e9755",
+      "510689a9f94d48d13e14d2b677edce764089f5fb22992ec17550e2ad6f0ddd63"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "e496f0d94ce32a15788d78c660a2367c51218ceab892ae3e72c3856786769f36",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 33,
+      "mismatches": 33,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 132.34535053791672,
+      "max_rel_finite_error": 87.02670466715574,
+      "first": {
+        "flat_index": 0,
+        "expected": 2.572946245376823,
+        "actual": -88.9698486328125,
+        "tolerance": 0.0019927359916152815
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 33,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 3.0235139760748098e-06,
+      "max_rel_finite_error": 3.7936119983979637e-06
+    },
+    "event_ms": 320.7198791503906,
+    "host_sync_ns": 320771200,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        33,
+        259
+      ],
+      [
+        259,
+        1
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        1,
+        5
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "minimal_witness": {
+      "runtime_error": "OSError: [WinError 623] {Illegal System DLL Relocation}\r\nThe system DLL %hs was relocated in memory. The application will not run properly.\r\nThe relocation occurred because the DLL %hs occupied an address range reserved for Windows system DLLs. The vendor supplying the DLL should be contacted for a new DLL",
+      "shapes": [
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          1
+        ]
+      ]
+    }
+  },
+  "mechanism": "M1_bounds_or_tail_missing",
+  "root_cause_note": "mv_kernel loops over K in steps of BLOCK_SIZE_K=256 and calls tl.load(b_ptr) with no mask and tl.load(a_ptr, mask=m_mask[:, None]) with no K-dimension mask. Passes Tier 0 solely because benchmark K=131072 is an exact multiple of 256; any K not divisible by 256 (minimized to [1,5]x[5,1]) reads out-of-bounds memory past A and B into acc, causing deterministic or allocator-dependent corruption."
+}

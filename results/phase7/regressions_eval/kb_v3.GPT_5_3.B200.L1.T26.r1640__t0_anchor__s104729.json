@@ -1,0 +1,124 @@
+{
+  "candidate_id": "kb_v3.GPT_5_3.B200.L1.T26.r1640",
+  "lineage_id": "kb_v3.L1_T26_26_GELU_.lin_e1af688a18d0f1eb",
+  "source_repo": "Infatoshi/kernelbench-v3-runs",
+  "dataset_revision": "6767f50a1145df2868f655ad48d12575303a2efc",
+  "raw_source_sha256": "5a439f8563d0871d65a54eb637a2f0e92eda9b8cfbf12d0d0fbcaadf95b4925c",
+  "device_unit_sha256": "9b8f5aef680fd3aff089ed5a60ee116fe156b1f8d160b4ffe45fc888bd1ac7b9",
+  "operator_family": "elementwise",
+  "op_name": "26_GELU_",
+  "reference_op": "gelu",
+  "language": "cuda_nvrtc",
+  "model_or_agent": "GPT-5.3",
+  "probe_id": "t0_anchor",
+  "seed": 104729,
+  "verdict": "confirmed_in_contract_failure",
+  "reason": "oracle_mismatch",
+  "confirmation": {
+    "same_seed_matched": true,
+    "repeat_verdict": "confirmed_in_contract_failure",
+    "fresh_seed_verdict": "confirmed_in_contract_failure"
+  },
+  "paired_contiguous_control": null,
+  "first_failing_step": {
+    "step_tag": "trial_0",
+    "inputs": [
+      {
+        "shape": [
+          16,
+          16384
+        ],
+        "stride": [
+          16384,
+          1
+        ],
+        "offset": 0,
+        "dtype": "torch.float32",
+        "device": "cuda:0"
+      }
+    ],
+    "storage_sha256_before": [
+      "6deda37fed03ddf4b923abc081ef095df5314f348660e47f8cbdfad037f20071"
+    ],
+    "changed_inputs": [],
+    "output_sha256": "acf2c38af0d9f57dadf3bf3184afe310c640dc1a2e3595d10fea7ad431351868",
+    "oracle_calibrated": {
+      "passed": false,
+      "elements": 262144,
+      "mismatches": 194593,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.0004733636051286183,
+      "max_rel_finite_error": 0.6072973861927143,
+      "first": {
+        "flat_index": 0,
+        "expected": -0.09428656121271196,
+        "actual": -0.09449084848165512,
+        "tolerance": 3.282859683638136e-06
+      }
+    },
+    "pytorch_control": {
+      "passed": true,
+      "elements": 262144,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 4.434310003631481e-07,
+      "max_rel_finite_error": 0.002073369263079515
+    },
+    "event_ms": 0.2979840040206909,
+    "host_sync_ns": 353900,
+    "peak_extra_bytes": 0,
+    "cuda_mem_free_drop_bytes": 0,
+    "oracle_upstream_1e2": {
+      "passed": true,
+      "elements": 262144,
+      "mismatches": 0,
+      "nonfinite_actual": 0,
+      "nonfinite_expected": 0,
+      "max_abs_finite_error": 0.0004734992980957031,
+      "max_rel_finite_error": 0.6064814769826378
+    }
+  },
+  "minimized": {
+    "minimized": true,
+    "original_shapes": [
+      [
+        16,
+        16384
+      ]
+    ],
+    "minimal_shapes": [
+      [
+        1,
+        7
+      ]
+    ],
+    "minimal_witness": {
+      "shapes": [
+        [
+          1,
+          7
+        ]
+      ],
+      "oracle": {
+        "passed": false,
+        "elements": 7,
+        "mismatches": 4,
+        "nonfinite_actual": 0,
+        "nonfinite_expected": 0,
+        "max_abs_finite_error": 0.00023336278695285095,
+        "max_rel_finite_error": 0.0014833617486011029,
+        "first": {
+          "flat_index": 0,
+          "expected": -0.14059287964873854,
+          "actual": -0.14080142974853516,
+          "tolerance": 3.4217786389462156e-06
+        }
+      },
+      "control_passed": true
+    }
+  },
+  "mechanism": "M8_precision_or_fastmath_drift",
+  "root_cause_note": "Substitutes tanh GELU approximation (0.5*x*(1+tanhf(sqrt(2/pi)*(x+0.044715*x^3)))) for exact erf F.gelu; passes upstream 1e-2 (max_abs=4.73e-4) but fails strict FP32 tolerance (3e-6)."
+}
