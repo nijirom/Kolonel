@@ -173,5 +173,5 @@
     }
   },
   "mechanism": "M8_precision_or_fastmath_drift",
-  "root_cause_note": "Triton 86_Matmul_Divide_GELU calls default-TF32 tl.dot(a, b) on FP32 inputs; max_abs=7.51e-3 vs strict FP32 control 5.6e-6."
+  "root_cause_note": "Dual defect: (1) ModelNew.forward unpacks K_weight, N = self.linear.weight.shape backwards (invisible on square 4096x4096, leaving 65,536/131,072 right-half columns unwritten NaN on rectangular 128x512 x 1024x512, M7_hardcoded_shape_or_assumption); (2) default TF32 tl.dot causes 852x higher finite error on SM 8.6/8.9 (7.51e-3) than SM 7.5 (8.82e-6), M8_precision_or_fastmath_drift."
 }

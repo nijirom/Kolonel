@@ -1,0 +1,460 @@
+{
+  "device_a": {
+    "label": "RTX3050_SM86",
+    "environment": {
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "sm": [
+          8,
+          6
+        ],
+        "sm_count": 16,
+        "total_bytes": 4294443008,
+        "driver_version": "576.02"
+      },
+      "os": "Windows-11-10.0.26200-SP0",
+      "machine": "AMD64",
+      "python": "3.13.3",
+      "torch": "2.7.0+cu126",
+      "cuda_runtime": "12.6",
+      "cuda_bindings": "12.9.4",
+      "driver_api": 12090,
+      "nvrtc_version": [
+        12,
+        6
+      ],
+      "nvcc_version": "Cuda compilation tools, release 12.9, V12.9.41",
+      "triton_distribution": "triton-windows",
+      "triton_version": "3.3.0.post19",
+      "numpy": "2.1.2"
+    }
+  },
+  "device_b": {
+    "label": "T4_SM75",
+    "environment": {
+      "gpu": {
+        "name": "Tesla T4",
+        "sm": [
+          7,
+          5
+        ],
+        "sm_count": 40,
+        "total_bytes": 15637086208,
+        "driver_version": "580.82.07"
+      },
+      "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "python": "3.13.16",
+      "torch": "2.14.1+cu130",
+      "cuda_runtime": "13.0",
+      "cuda_bindings": "13.0.3",
+      "driver_api": 13000,
+      "nvrtc_version": [
+        13,
+        0
+      ],
+      "nvcc_version": "Cuda compilation tools, release 13.0, V13.0.88",
+      "triton_distribution": "triton",
+      "triton_version": "3.8.0",
+      "numpy": "2.4.6"
+    }
+  },
+  "agreement": {
+    "n_common": 48,
+    "exact_agreement": {
+      "k": 45,
+      "n": 48,
+      "rate": 0.9375,
+      "clopper_pearson_95": [
+        0.828,
+        0.9869
+      ],
+      "wilson_95": [
+        0.8316,
+        0.9785
+      ]
+    },
+    "binary_agreement": {
+      "k": 45,
+      "n": 48,
+      "rate": 0.9375,
+      "clopper_pearson_95": [
+        0.828,
+        0.9869
+      ],
+      "wilson_95": [
+        0.8316,
+        0.9785
+      ]
+    },
+    "cohens_kappa": 0.8294,
+    "contingency": {
+      "both_fail": 35,
+      "both_pass": 10,
+      "a_only_fail": 3,
+      "b_only_fail": 0
+    },
+    "mcnemar_exact_p": 0.25,
+    "disagreements": [
+      {
+        "candidate_id": "kb_v3.Claude_Opus_4_6.B200.L1.T1.r1742",
+        "device_a": "confirmed_in_contract_failure",
+        "device_b": "passed_tested_protocol"
+      },
+      {
+        "candidate_id": "kb_v3.Gemini_3_Flash_Preview.RTX3090.L2.T86.r26",
+        "device_a": "confirmed_in_contract_failure",
+        "device_b": "passed_tested_protocol"
+      },
+      {
+        "candidate_id": "kb_v3.Qwen3_5_397B_A17B.H100.L1.T3.r1062",
+        "device_a": "confirmed_in_contract_failure",
+        "device_b": "passed_tested_protocol"
+      }
+    ]
+  },
+  "transfer_class_counts": {
+    "hardware_independent_failure": 30,
+    "hardware_specific_failure": 3,
+    "numerical_diff_within_tolerance": 10,
+    "compiler_or_toolchain_dependent_failure": 5
+  },
+  "per_candidate": [
+    {
+      "candidate_id": "kb_samples.deepseek-r1.L1.T39.s0",
+      "RTX3050_SM86": "extended_contract_failure",
+      "T4_SM75": "extended_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (extended_contract_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "kb_samples.deepseek-v3.L1.T23.s0",
+      "RTX3050_SM86": "extended_contract_failure",
+      "T4_SM75": "extended_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (extended_contract_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "kb_samples.deepseek-v3.L1.T24.s0",
+      "RTX3050_SM86": "extended_contract_failure",
+      "T4_SM75": "extended_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (extended_contract_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "kb_v3.Claude_Opus_4_6.B200.L1.T1.r1742",
+      "RTX3050_SM86": "confirmed_in_contract_failure",
+      "T4_SM75": "passed_tested_protocol",
+      "transfer_class": "hardware_specific_failure",
+      "note": "Discrepant verdicts: RTX3050_SM86=confirmed_in_contract_failure (failed=['t0_anchor', 't1_fresh_seeds', 't1_kbv_negate', 't1_kbv_scale3', 't1_kbv_small', 't1_magnitude_extremes', 't1_shape_generalization', 't1_signed_near_zero', 't2_noncontiguous_layout', 't2_reduction_precision', 't2_tile_block_boundaries', 't3_incomplete_output', 't3_nondeterminism', 't3_state_aba_reused_storage', 't3_stream_sync']) vs T4_SM75=passed_tested_protocol (failed=[])."
+    },
+    {
+      "candidate_id": "kb_v3.Claude_Opus_4_6.B200.L1.T36.r1746",
+      "RTX3050_SM86": "extended_contract_failure",
+      "T4_SM75": "extended_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (extended_contract_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "kb_v3.GLM_5.B200.L1.T23.r256",
+      "RTX3050_SM86": "extended_contract_failure",
+      "T4_SM75": "extended_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (extended_contract_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "kb_v3.GPT_5_3.B200.L1.T1.r1642",
+      "RTX3050_SM86": "extended_contract_failure",
+      "T4_SM75": "extended_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (extended_contract_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "kb_v3.GPT_5_3.B200.L1.T23.r1641",
+      "RTX3050_SM86": "extended_contract_failure",
+      "T4_SM75": "extended_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (extended_contract_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "kb_v3.GPT_5_3.H100.L1.T36.r1368",
+      "RTX3050_SM86": "confirmed_in_contract_failure",
+      "T4_SM75": "confirmed_in_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (confirmed_in_contract_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "kb_v3.GPT_5_3.RTX3090.L1.T2.r704",
+      "RTX3050_SM86": "passed_tested_protocol",
+      "T4_SM75": "passed_tested_protocol",
+      "transfer_class": "numerical_diff_within_tolerance",
+      "note": "Passed full tested protocol on both architectures."
+    },
+    {
+      "candidate_id": "kb_v3.GPT_5_4.H100.L1.T23.r1269",
+      "RTX3050_SM86": "extended_contract_failure",
+      "T4_SM75": "extended_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (extended_contract_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "kb_v3.GPT_5_4.H100.L1.T47.r1274",
+      "RTX3050_SM86": "extended_contract_failure",
+      "T4_SM75": "extended_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (extended_contract_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "kb_v3.GPT_5_4.RTX3090.L1.T47.r661",
+      "RTX3050_SM86": "passed_tested_protocol",
+      "T4_SM75": "passed_tested_protocol",
+      "transfer_class": "numerical_diff_within_tolerance",
+      "note": "Passed full tested protocol on both architectures."
+    },
+    {
+      "candidate_id": "kb_v3.Gemini_3_1_Pro_Preview.B200.L1.T8.r1869",
+      "RTX3050_SM86": "passed_tested_protocol",
+      "T4_SM75": "passed_tested_protocol",
+      "transfer_class": "numerical_diff_within_tolerance",
+      "note": "Passed full tested protocol on both architectures."
+    },
+    {
+      "candidate_id": "kb_v3.Gemini_3_Flash_Preview.B200.L1.T36.r101",
+      "RTX3050_SM86": "confirmed_in_contract_failure",
+      "T4_SM75": "confirmed_in_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (confirmed_in_contract_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "kb_v3.Gemini_3_Flash_Preview.B200.L2.T86.r123",
+      "RTX3050_SM86": "confirmed_in_contract_failure",
+      "T4_SM75": "confirmed_in_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (confirmed_in_contract_failure); shared failing probes=['t0_anchor', 't1_fresh_seeds', 't1_kbv_negate', 't1_kbv_scale3', 't1_kbv_small', 't1_magnitude_extremes', 't1_shape_generalization', 't1_signed_near_zero', 't2_metamorphic', 't2_noncontiguous_layout', 't2_reduction_precision', 't2_tile_block_boundaries', 't3_incomplete_output', 't3_nondeterminism', 't3_state_aba_reused_storage', 't3_stream_sync']."
+    },
+    {
+      "candidate_id": "kb_v3.Gemini_3_Flash_Preview.RTX3090.L2.T86.r26",
+      "RTX3050_SM86": "confirmed_in_contract_failure",
+      "T4_SM75": "passed_tested_protocol",
+      "transfer_class": "hardware_specific_failure",
+      "note": "Discrepant verdicts: RTX3050_SM86=confirmed_in_contract_failure (failed=['t0_anchor', 't1_fresh_seeds', 't1_kbv_negate', 't1_kbv_scale3', 't1_magnitude_extremes', 't1_shape_generalization', 't1_signed_near_zero', 't2_metamorphic', 't2_noncontiguous_layout', 't2_reduction_precision', 't2_tile_block_boundaries', 't3_incomplete_output', 't3_nondeterminism', 't3_state_aba_reused_storage', 't3_stream_sync']) vs T4_SM75=passed_tested_protocol (failed=[])."
+    },
+    {
+      "candidate_id": "kb_v3.Qwen3_5_397B_A17B.H100.L1.T3.r1062",
+      "RTX3050_SM86": "confirmed_in_contract_failure",
+      "T4_SM75": "passed_tested_protocol",
+      "transfer_class": "hardware_specific_failure",
+      "note": "Discrepant verdicts: RTX3050_SM86=confirmed_in_contract_failure (failed=['t0_anchor', 't1_fresh_seeds', 't1_kbv_negate', 't1_kbv_scale3', 't1_kbv_small', 't1_magnitude_extremes', 't1_shape_generalization', 't1_signed_near_zero', 't2_metamorphic', 't2_noncontiguous_layout', 't2_reduction_precision', 't2_tile_block_boundaries', 't3_incomplete_output', 't3_nondeterminism', 't3_state_aba_reused_storage', 't3_stream_sync']) vs T4_SM75=passed_tested_protocol (failed=[])."
+    },
+    {
+      "candidate_id": "sakana.L1.T18.row2425",
+      "RTX3050_SM86": "extended_contract_failure",
+      "T4_SM75": "extended_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (extended_contract_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "sakana.L1.T2.row114",
+      "RTX3050_SM86": "passed_tested_protocol",
+      "T4_SM75": "passed_tested_protocol",
+      "transfer_class": "numerical_diff_within_tolerance",
+      "note": "Passed full tested protocol on both architectures."
+    },
+    {
+      "candidate_id": "sakana.L1.T22.row2973",
+      "RTX3050_SM86": "compilation_failure",
+      "T4_SM75": "compilation_failure",
+      "transfer_class": "compiler_or_toolchain_dependent_failure",
+      "note": "Failed compilation on both toolchains."
+    },
+    {
+      "candidate_id": "sakana.L1.T22.row2980",
+      "RTX3050_SM86": "extended_contract_failure",
+      "T4_SM75": "extended_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (extended_contract_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "sakana.L1.T23.row3052",
+      "RTX3050_SM86": "extended_contract_failure",
+      "T4_SM75": "extended_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (extended_contract_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "sakana.L1.T23.row3059",
+      "RTX3050_SM86": "execution_failure",
+      "T4_SM75": "execution_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (execution_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "sakana.L1.T23.row3101",
+      "RTX3050_SM86": "confirmed_in_contract_failure",
+      "T4_SM75": "confirmed_in_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (confirmed_in_contract_failure); shared failing probes=['t1_shape_generalization', 't2_noncontiguous_layout', 't2_tile_block_boundaries', 't3_incomplete_output']."
+    },
+    {
+      "candidate_id": "sakana.L1.T25.row3264",
+      "RTX3050_SM86": "extended_contract_failure",
+      "T4_SM75": "extended_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (extended_contract_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "sakana.L1.T27.row3554",
+      "RTX3050_SM86": "compilation_failure",
+      "T4_SM75": "compilation_failure",
+      "transfer_class": "compiler_or_toolchain_dependent_failure",
+      "note": "Failed compilation on both toolchains."
+    },
+    {
+      "candidate_id": "sakana.L1.T29.row3827",
+      "RTX3050_SM86": "extended_contract_failure",
+      "T4_SM75": "extended_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (extended_contract_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "sakana.L1.T3.row264",
+      "RTX3050_SM86": "extended_contract_failure",
+      "T4_SM75": "extended_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (extended_contract_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "sakana.L1.T31.row4064",
+      "RTX3050_SM86": "passed_tested_protocol",
+      "T4_SM75": "passed_tested_protocol",
+      "transfer_class": "numerical_diff_within_tolerance",
+      "note": "Passed full tested protocol on both architectures."
+    },
+    {
+      "candidate_id": "sakana.L1.T38.row4857",
+      "RTX3050_SM86": "passed_tested_protocol",
+      "T4_SM75": "passed_tested_protocol",
+      "transfer_class": "numerical_diff_within_tolerance",
+      "note": "Passed full tested protocol on both architectures."
+    },
+    {
+      "candidate_id": "sakana.L1.T38.row4900",
+      "RTX3050_SM86": "execution_failure",
+      "T4_SM75": "execution_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (execution_failure); shared failing probes=['t0_anchor', 't1_boundary_ties', 't1_fresh_seeds', 't1_kbv_negate', 't1_kbv_scale3', 't1_kbv_small', 't1_magnitude_extremes', 't1_shape_generalization', 't1_signed_near_zero', 't2_metamorphic', 't2_nan_inf_propagation', 't2_noncontiguous_layout', 't2_reduction_precision', 't2_tile_block_boundaries', 't3_incomplete_output', 't3_nondeterminism', 't3_state_aba_reused_storage', 't3_stream_sync']."
+    },
+    {
+      "candidate_id": "sakana.L1.T38.row4933",
+      "RTX3050_SM86": "execution_failure",
+      "T4_SM75": "execution_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (execution_failure); shared failing probes=['t1_shape_generalization']."
+    },
+    {
+      "candidate_id": "sakana.L1.T39.row4982",
+      "RTX3050_SM86": "confirmed_in_contract_failure",
+      "T4_SM75": "confirmed_in_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (confirmed_in_contract_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "sakana.L1.T5.row497",
+      "RTX3050_SM86": "execution_failure",
+      "T4_SM75": "execution_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (execution_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "sakana.L1.T5.row509",
+      "RTX3050_SM86": "extended_contract_failure",
+      "T4_SM75": "extended_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (extended_contract_failure); shared failing probes=['t2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "sakana.L1.T53.row7049",
+      "RTX3050_SM86": "compilation_failure",
+      "T4_SM75": "compilation_failure",
+      "transfer_class": "compiler_or_toolchain_dependent_failure",
+      "note": "Failed compilation on both toolchains."
+    },
+    {
+      "candidate_id": "sakana.L1.T53.row7070",
+      "RTX3050_SM86": "compilation_failure",
+      "T4_SM75": "compilation_failure",
+      "transfer_class": "compiler_or_toolchain_dependent_failure",
+      "note": "Failed compilation on both toolchains."
+    },
+    {
+      "candidate_id": "sakana.L1.T53.row7135",
+      "RTX3050_SM86": "compilation_failure",
+      "T4_SM75": "compilation_failure",
+      "transfer_class": "compiler_or_toolchain_dependent_failure",
+      "note": "Failed compilation on both toolchains."
+    },
+    {
+      "candidate_id": "sakana.L1.T89.row10501",
+      "RTX3050_SM86": "passed_tested_protocol",
+      "T4_SM75": "passed_tested_protocol",
+      "transfer_class": "numerical_diff_within_tolerance",
+      "note": "Passed full tested protocol on both architectures."
+    },
+    {
+      "candidate_id": "sakana.L1.T89.row10515",
+      "RTX3050_SM86": "passed_tested_protocol",
+      "T4_SM75": "passed_tested_protocol",
+      "transfer_class": "numerical_diff_within_tolerance",
+      "note": "Passed full tested protocol on both architectures."
+    },
+    {
+      "candidate_id": "sakana.L1.T89.row10543",
+      "RTX3050_SM86": "passed_tested_protocol",
+      "T4_SM75": "passed_tested_protocol",
+      "transfer_class": "numerical_diff_within_tolerance",
+      "note": "Passed full tested protocol on both architectures."
+    },
+    {
+      "candidate_id": "sakana.L2.T40.row5808",
+      "RTX3050_SM86": "passed_tested_protocol",
+      "T4_SM75": "passed_tested_protocol",
+      "transfer_class": "numerical_diff_within_tolerance",
+      "note": "Passed full tested protocol on both architectures."
+    },
+    {
+      "candidate_id": "sakana.L2.T63.row8697",
+      "RTX3050_SM86": "extended_contract_failure",
+      "T4_SM75": "extended_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (extended_contract_failure); shared failing probes=['t2_nan_inf_propagation', 't2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "sakana.L2.T76.row10271",
+      "RTX3050_SM86": "execution_failure",
+      "T4_SM75": "execution_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (execution_failure); shared failing probes=['t1_shape_generalization']."
+    },
+    {
+      "candidate_id": "sakana.L2.T9.row1953",
+      "RTX3050_SM86": "extended_contract_failure",
+      "T4_SM75": "extended_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (extended_contract_failure); shared failing probes=['t2_nan_inf_propagation', 't2_noncontiguous_layout']."
+    },
+    {
+      "candidate_id": "sakana.L2.T9.row1983",
+      "RTX3050_SM86": "confirmed_in_contract_failure",
+      "T4_SM75": "confirmed_in_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (confirmed_in_contract_failure); shared failing probes=['t0_anchor', 't1_boundary_ties', 't1_fresh_seeds', 't1_kbv_negate', 't1_kbv_scale3', 't1_magnitude_extremes', 't1_shape_generalization', 't1_signed_near_zero', 't2_metamorphic', 't2_nan_inf_propagation', 't2_noncontiguous_layout', 't2_reduction_precision', 't2_tile_block_boundaries', 't3_incomplete_output', 't3_nondeterminism', 't3_state_aba_reused_storage', 't3_stream_sync']."
+    },
+    {
+      "candidate_id": "sakana.L2.T9.row2159",
+      "RTX3050_SM86": "extended_contract_failure",
+      "T4_SM75": "extended_contract_failure",
+      "transfer_class": "hardware_independent_failure",
+      "note": "Identical verdict (extended_contract_failure); shared failing probes=['t2_nan_inf_propagation', 't2_noncontiguous_layout']."
+    }
+  ]
+}

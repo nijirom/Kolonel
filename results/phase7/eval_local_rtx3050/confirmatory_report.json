@@ -4639,5 +4639,98 @@
       }
     }
   },
-  "cross_hardware_agreement": {}
+  "cross_hardware_agreement": {
+    "Colab_L4_SM89": {
+      "n_common": 48,
+      "exact_agreement": {
+        "k": 48,
+        "n": 48,
+        "rate": 1.0,
+        "clopper_pearson_95": [
+          0.926,
+          1.0
+        ],
+        "wilson_95": [
+          0.9259,
+          1.0
+        ]
+      },
+      "binary_agreement": {
+        "k": 48,
+        "n": 48,
+        "rate": 1.0,
+        "clopper_pearson_95": [
+          0.926,
+          1.0
+        ],
+        "wilson_95": [
+          0.9259,
+          1.0
+        ]
+      },
+      "cohens_kappa": 1.0,
+      "contingency": {
+        "both_fail": 38,
+        "both_pass": 10,
+        "a_only_fail": 0,
+        "b_only_fail": 0
+      },
+      "mcnemar_exact_p": 1.0,
+      "disagreements": []
+    },
+    "Colab_T4_SM75": {
+      "n_common": 48,
+      "exact_agreement": {
+        "k": 45,
+        "n": 48,
+        "rate": 0.9375,
+        "clopper_pearson_95": [
+          0.828,
+          0.9869
+        ],
+        "wilson_95": [
+          0.8316,
+          0.9785
+        ]
+      },
+      "binary_agreement": {
+        "k": 45,
+        "n": 48,
+        "rate": 0.9375,
+        "clopper_pearson_95": [
+          0.828,
+          0.9869
+        ],
+        "wilson_95": [
+          0.8316,
+          0.9785
+        ]
+      },
+      "cohens_kappa": 0.8294,
+      "contingency": {
+        "both_fail": 35,
+        "both_pass": 10,
+        "a_only_fail": 3,
+        "b_only_fail": 0
+      },
+      "mcnemar_exact_p": 0.25,
+      "disagreements": [
+        {
+          "candidate_id": "kb_v3.Claude_Opus_4_6.B200.L1.T1.r1742",
+          "device_a": "confirmed_in_contract_failure",
+          "device_b": "passed_tested_protocol"
+        },
+        {
+          "candidate_id": "kb_v3.Gemini_3_Flash_Preview.RTX3090.L2.T86.r26",
+          "device_a": "confirmed_in_contract_failure",
+          "device_b": "passed_tested_protocol"
+        },
+        {
+          "candidate_id": "kb_v3.Qwen3_5_397B_A17B.H100.L1.T3.r1062",
+          "device_a": "confirmed_in_contract_failure",
+          "device_b": "passed_tested_protocol"
+        }
+      ]
+    }
+  }
 }
